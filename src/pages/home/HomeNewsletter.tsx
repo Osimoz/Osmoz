@@ -173,7 +173,7 @@ export function HomeNewsletterPopup() {
 
   return (
     <div className={`nlp${visible ? ' on' : ''}`} ref={card} role="dialog" aria-labelledby="nlp-titre" aria-hidden={!visible}>
-      {!phone && <Photo name="actualite-osmoz" sizes="(max-width:1400px) 150px, 180px" loading="lazy" className="ph" />}
+      {!phone && <Photo name="actualite-osmoz" sizes="(max-width:1500px) 270px, 310px" loading="lazy" className="ph" />}
       <button className="x" type="button" aria-label={n.close} onClick={dismiss}>
         <svg viewBox="0 0 14 14" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13" /></svg>
       </button>

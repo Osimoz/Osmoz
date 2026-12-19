@@ -188,13 +188,14 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 }
 @media (prefers-reduced-motion:reduce){.ho .rv,.ho .clipin{transition:none;opacity:1;transform:none}}
 /* Pop-up newsletter : carte posée en bas à droite, sans voile sur la page, pour ne jamais bloquer la mosaïque */
-.ho .nlp{position:fixed;z-index:60;right:2vw;bottom:2.3vh;width:min(440px,calc(100vw - 24px));display:grid;grid-template-columns:180px 1fr;align-items:center;background:#f4f1ed;color:var(--navy);box-shadow:0 24px 60px rgba(1,20,42,.16);
+.ho .nlp{position:fixed;z-index:60;right:2vw;bottom:2.3vh;width:500px;max-width:calc(100% - 4vw);max-height:calc(100vh - 4.6vh);display:grid;grid-template-columns:240px minmax(0,1fr);background:#f4f1ed;color:var(--navy);box-shadow:0 24px 60px rgba(1,20,42,.16);
   opacity:0;translate:0 24px;visibility:hidden;transition:opacity .5s ease,translate .6s cubic-bezier(.2,.7,.2,1),visibility 0s .6s}
 .ho .nlp.on{opacity:1;translate:0 0;visibility:visible;transition:opacity .5s ease,translate .6s cubic-bezier(.2,.7,.2,1)}
-.ho .nlp .ph{display:block;width:100%;height:auto;aspect-ratio:1054/1492;align-self:center}   /* photo entière : le journal n'est jamais coupé */
+/* Photo bord à bord : elle suit la hauteur du texte (height:0 + min-height) ; seul le mur vide de gauche est recadré. */
+.ho .nlp .ph{display:block;width:100%;height:0;min-height:100%;object-fit:cover;object-position:88% 50%}
 .ho .nlp .x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(1,20,42,.18);transition:background .25s,color .25s}
 .ho .nlp .x:hover{background:var(--navy);color:#fff}.ho .nlp .x svg{width:14px;height:14px}
-.ho .nlp .bd{padding:18px 20px 16px}.ho .nlp h2{padding-right:34px}
+.ho .nlp .bd{padding:18px 20px 16px;max-height:inherit;overflow-y:auto;overflow-wrap:break-word}.ho .nlp h2{padding-right:34px}
 .ho .nlp .k{font-size:var(--tiny);color:var(--taupe-dark);display:flex;align-items:center;gap:10px;margin:0 0 12px}.ho .nlp .k:before{content:"";width:22px;border-top:1px solid var(--beige)}
 .ho .nlp h2{font-size:clamp(20px,1.55vw,26px);line-height:1.15;margin:0 0 8px;font-weight:inherit}
 .ho .nlp .ds{font-size:14px;line-height:1.45;color:var(--taupe-dark);margin:0 0 18px}
@@ -205,7 +206,11 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho .nlp .msg{font-size:11.5px;line-height:1.45;color:var(--taupe-dark);margin:12px 0 0}.ho .nlp .msg a{text-decoration:underline}.ho .nlp .msg a:hover{color:var(--accent)}
 .ho .nlp .msg.err{color:var(--accent)}.ho .nlp .msg.ok{color:var(--navy)}
 @media (prefers-reduced-motion:reduce){.ho .nlp,.ho .nlp.on{transition:none}}
-@media (min-width:761px) and (max-width:1400px){.ho .nlp{width:380px;grid-template-columns:150px 1fr}.ho .nlp .bd{padding:14px 16px 12px}.ho .nlp h2{font-size:18px}.ho .nlp .ds{font-size:13px;margin-bottom:12px}}
+/* Tablette : le bouton « Réserver » se centre dans l'espace laissé libre par le pop-up. */
+@media (min-width:761px) and (max-width:1060px){body:has(.ho .nlp.on) .ho.ho .cta{translate:calc(-215px - 1vw) 0}}
+@media (min-width:761px) and (max-width:1500px){.ho .nlp{width:430px;grid-template-columns:200px minmax(0,1fr)}.ho .nlp .bd{padding:14px 16px 12px}.ho .nlp h2{font-size:18px}.ho .nlp .ds{font-size:13px;margin-bottom:12px}}
+/* Petits écrans : plus étroit, pour laisser libres les liens de l'accueil. */
+@media (min-width:1001px) and (max-width:1240px){.ho .nlp{right:12px;width:390px;grid-template-columns:180px minmax(0,1fr)}.ho .nlp .ph{object-position:50% 50%}.ho .nlp .bd{padding:14px 14px 12px}}
 /* ══ Boutons fins : du texte, un fin soulignement, une petite flèche. Aucun fond, aucun bloc. ══ */
 .ho.ho.ho.ho :where(.pill,.vr .more,.nlp button.go){position:relative;display:inline-flex;align-items:center;gap:.6em;min-height:44px;padding:0;margin-inline:0;background:none;border:0;border-radius:0;box-shadow:none;color:var(--navy);font:400 clamp(14px,1.08vw,18px)/1 var(--f-text);letter-spacing:0;white-space:nowrap;transition:none;width:auto}
 .ho.ho.ho.ho :where(.pill,.vr .more,.nlp button.go):is(:hover,:focus-visible){background:none;color:var(--navy)}
@@ -300,11 +305,11 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
   .ho.ho .cta{translate:0 calc(-1*var(--nlp,0px));transition:opacity .2s,translate .4s cubic-bezier(.2,.7,.2,1),background-color .3s,border-color .3s}
   .ho.ho .cta.away:not(:focus-visible){opacity:0;pointer-events:none}
   /* Newsletter : bandeau fin en bas ; la mention s'ouvre quand on touche le champ */
-  .ho.ho .nlp{left:0;right:0;bottom:0;width:auto;display:block;padding:9px 5vw calc(3px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px -12px rgba(1,20,42,.18)}
+  .ho.ho .nlp{left:0;right:0;bottom:0;width:auto;max-width:none;display:block;padding:9px 5vw calc(3px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px -12px rgba(1,20,42,.18)}
   .ho.ho .nlp.on{transition-delay:.3s}   /* le bouton « Réserver » se lève d'abord */
-  .ho.ho .nlp .bd{padding:0}.ho.ho .nlp :is(.k,.ds){display:none}
+  .ho.ho .nlp .bd{padding:0;overflow:visible}.ho.ho .nlp :is(.k,.ds){display:none}
   .ho.ho .nlp h2{font-size:14px;margin:0;padding-right:40px}
-  .ho.ho .nlp .x{top:-4px;right:calc(5vw - 14px);width:44px;height:38px;background:none;box-shadow:none;color:var(--navy)}.ho.ho .nlp .x svg{width:11px;height:11px}
+  .ho.ho .nlp .x{top:0;right:calc(5vw - 14px);width:44px;height:34px;background:none;box-shadow:none;color:var(--navy)}.ho.ho .nlp .x svg{width:11px;height:11px}
   .ho.ho .nlp form{flex-direction:row;align-items:center;gap:14px;margin:0}
   .ho.ho .nlp input{flex:1;width:auto;font-size:16px;padding:5px 0}
   .ho.ho .nlp .msg{display:none;font-size:11px;margin:6px 0}.ho.ho .nlp:focus-within .msg,.ho.ho .nlp .msg:is(.err,.ok){display:block}
