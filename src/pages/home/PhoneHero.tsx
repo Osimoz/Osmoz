@@ -4,27 +4,24 @@ import { Arrow, Photo } from './Photo';
 import { PHOTOS, type PhotoName } from './photos';
 import { MOMENTS } from './moments';
 
-// Collage en deux grappes, au-dessus et en dessous du titre. Les photos se touchent
-// et se chevauchent ; la dernière de chaque liste est au-dessus des autres.
+// Collage en deux grappes de quatre photos, au-dessus et en dessous du titre. Elles ne
+// se recouvrent que par un bord ou un coin, avec un fin liseré blanc, et plusieurs bords
+// sont alignés. La dernière de chaque liste est au-dessus des autres.
 // Photo, gauche et largeur (vw), haut et hauteur (part de la hauteur de la grappe),
 // vitesse (part du défilement ajoutée ou retirée, voir phoneScene.ts), cadrage.
 type Tile = readonly [PhotoName, number, number, number, number, number, string?];
 
 const ABOVE: readonly Tile[] = [
-  ['detail-rideau', 69, 17, 0.7, 0.3, 0.05],
-  ['salle-chaises-jaunes', 32, 45, 0.33, 0.52, 0.03, '50% 78%'],
-  ['place-des-vosges', 58, 42, 0, 0.5, 0.07, '80% 50%'],
-  ['detail-lampe', 80, 17, 0.45, 0.42, 0.02],
-  ['table-carreaux', 0, 34, 0.17, 0.79, 0.05, '50% 70%'],
-  ['detail-suspension', 24, 18, 0, 0.29, 0.09],
+  ['salle-chaises-jaunes', 35, 38, 0.36, 0.54, 0.03, '50% 80%'],
+  ['place-des-vosges', 53, 44, 0, 0.5, 0.06, '85% 50%'],
+  ['escalier-duplex', 70, 27, 0.47, 0.53, 0.05, '50% 30%'],
+  ['table-carreaux', 3, 34, 0.1, 0.9, 0.04, '50% 70%'],
 ];
 // Au milieu de la grappe du bas : la place de la photo qui s'ouvre (.slot).
 const BELOW: readonly Tile[] = [
-  ['equipe-ordinateur', 0, 41, 0, 0.53, -0.03, '50% 38%'],
-  ['duo-canape', 68, 32, 0.4, 0.6, -0.04, '50% 52%'],
-  ['detail-velours', 61, 22, 0.06, 0.4, -0.06],
-  ['detail-bouquet', 0, 14, 0.64, 0.3, -0.08],
-  ['bonne-nouvelle-cuisine', 10, 21, 0.47, 0.53, -0.05, '50% 60%'],
+  ['bonne-nouvelle-cuisine', 8, 27, 0.49, 0.51, -0.02, '50% 62%'],
+  ['petit-dejeuner', 0, 39, 0, 0.52, -0.03, '78% 50%'],
+  ['tapisserie', 65, 35, 0.27, 0.46, -0.05, '78% 50%'],
 ];
 
 const tiles = (list: readonly Tile[], group: 'a' | 'b') =>
@@ -60,8 +57,10 @@ export function PhoneHero() {
         <div className="mmt">
           <h1 className="t">{h.hero.title}</h1>
           <p className="motto">{t.brand.motto}</p>
-          <Link className="pill" to={p('/reservation')}>{h.hero.cta}<Arrow /></Link>
-          <Link className="pill" to={p('/spaces')}>{h.spacesSection.discover}<Arrow /></Link>
+          <div className="mml">
+            <Link className="pill" to={p('/reservation')}>{h.hero.cta}<Arrow /></Link>
+            <Link className="pill" to={p('/spaces')}>{h.spacesSection.discover}<Arrow /></Link>
+          </div>
         </div>
       </div>
 
@@ -70,8 +69,8 @@ export function PhoneHero() {
         <div className="stage" id="stage">
           <div className="win" id="win">
             <Photo name="photo-centrale" className="bg0" sizes="max(100vw, 67vh)" cap={1200} later />
-            {MOMENTS.map(([name, objectPosition]) => (
-              <Photo key={name} name={name} className="bgm" sizes="max(100vw, 80vh)" cap={1200} later style={{ objectPosition }} />
+            {MOMENTS.map(([name, objectPosition], i) => (
+              <Photo key={name} name={i ? name : 'equipe-moment'} className="bgm" sizes="max(100vw, 75vh)" cap={i ? 1440 : 2160} later style={{ objectPosition }} />
             ))}
             <div className="veil" id="veil" />
           </div>

@@ -25,12 +25,11 @@ export const PHOTOS = {
   'duplex-reunion': { w: 1920, h: 1280, widths: [240, 320, 400, 480, 640, 800, 960, 1200, 1440] },
   'actualite-osmoz': { w: 1054, h: 1492, widths: [240, 320, 400, 480, 640, 800, 960, 1054] },
   'jardin-penthouse': { w: 1920, h: 1279, widths: [240, 320, 400, 480, 640, 800, 960, 1200, 1440, 1760, 1920] },
-  // Petits détails du collage sur téléphone, recadrés dans nos photos du Duplex.
-  'detail-suspension': { w: 1800, h: 1886, widths: [160, 240, 320, 480] },
-  'detail-lampe': { w: 1381, h: 1792, widths: [160, 240, 320, 480] },
-  'detail-rideau': { w: 619, h: 1321, widths: [160, 240, 320, 480] },
-  'detail-velours': { w: 960, h: 970, widths: [160, 240, 320, 480] },
-  'detail-bouquet': { w: 2180, h: 2421, widths: [160, 240, 320, 480] },
+  // Téléphone seulement : photos du collage, et grand format net pour le premier moment.
+  'tapisserie': { w: 6192, h: 4128, widths: [240, 320, 480, 640, 800] },
+  'petit-dejeuner': { w: 6192, h: 4128, widths: [240, 320, 480, 640, 800] },
+  'escalier-duplex': { w: 1020, h: 1541, widths: [240, 320, 480, 640] },
+  'equipe-moment': { w: 4128, h: 6192, widths: [960, 1440, 1800, 2160] },
 } as const;
 
 export type PhotoName = keyof typeof PHOTOS;

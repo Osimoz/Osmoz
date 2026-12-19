@@ -2,11 +2,11 @@
 // « Pour quels moments ». Le défilement reste natif : on ne fait que lire sa position.
 // Distances en hauteurs d'écran à partir du moment où la scène se fixe en haut de l'écran.
 const OPEN = 0.1; // la photo commence à grandir
-const FULL = 0.7; // plein écran
-const FIRST = 0.86; // premier moment en place
-const EACH = 0.42; // défilement par moment
+const FULL = 0.6; // plein écran
+const FIRST = 0.74; // premier moment en place
+const EACH = 0.4; // défilement par moment
 const TURN = 0.16; // part du défilement où un titre chasse l'autre
-const END = 2.5; // la scène se libère (voir .mmk)
+const END = 2.3; // la scène se libère (voir .mmk)
 const PHOTO = 2 / 3; // proportions de la photo centrale
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -39,6 +39,7 @@ export function phoneScene(hero: HTMLElement) {
   let height = 1;
   let small = 1; // taille de la photo centrale dans le collage (.slot)
   let low = 1;
+  let slotY = 0;
   let track1 = 0;
   let active = -1;
 
@@ -77,6 +78,7 @@ export function phoneScene(hero: HTMLElement) {
       }
       small = slot.offsetWidth;
       low = slot.offsetHeight;
+      slotY = y + slot.offsetTop + low / 2;
       const cover = Math.max(height, width / PHOTO);
       centre.style.width = `${cover * PHOTO}px`;
       centre.style.height = `${cover}px`;
@@ -101,6 +103,7 @@ export function phoneScene(hero: HTMLElement) {
         }
       }
       if (d < -1.2 || d > END + 1.2) return;
+      slot.style.transform = `translate3d(0,${(Math.max(top, y) + height / 2 - slotY).toFixed(1)}px,0) scale(${w / small},${h / low})`;
       // 2. La photo centrale : la fenêtre grandit, la photo est compensée à l'intérieur (jamais déformée).
       const sx = w / width;
       const sy = h / height;
@@ -108,12 +111,13 @@ export function phoneScene(hero: HTMLElement) {
       const cover = Math.max(height, width / PHOTO);
       const s = Math.max(w / (cover * PHOTO), h / cover);
       centre.style.transform = `matrix(${s / sx},0,0,${s / sy},${(w - cover * PHOTO * s) / 2 / sx},${(h - cover * s) / 2 / sy})`;
-      veil.style.opacity = `${0.66 * smooth((d - FULL) / (FIRST - FULL))}`;
       const start = smooth((d - FULL) / (FIRST - FULL));
       lines.style.opacity = `${start}`;
       rule.style.transform = `scaleX(${start})`;
       // 3. Les quatre moments : la rangée de titres glisse vers la gauche, les photos se fondent et dérivent.
       const turn = (k: number) => (k < 1 ? start : k > 3 ? 0 : smooth((d - FIRST - k * EACH) / TURN + 0.5));
+      // voile plus léger sur le premier moment, pour une photo plus nette
+      veil.style.opacity = `${(0.56 + 0.1 * turn(1)) * smooth((d - FULL) / (FIRST - FULL))}`;
       for (let k = 0; k < 4; k++) {
         const enter = turn(k);
         const leave = turn(k + 1);

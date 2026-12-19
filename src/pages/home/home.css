@@ -261,17 +261,19 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho #hero.tel{height:auto;background:#fff}
 .ho .tel{--sv:1vh}
 @supports (height:1svh){.ho .tel{--sv:1svh}}
-/* --c : milieu du titre et des liens ; --h : hauteur d'une grappe ; --a, --b : haut de chaque grappe */
-.ho #hero.tel{--c:calc(var(--sv)*50 + 27px);--h:clamp(110px,calc(var(--sv)*50 - 138px),74vw);--a:calc(var(--c) - 103px - var(--h));--b:calc(var(--c) + 97px);--p:min(45vw,calc(var(--h) - 66px))}   /* --p : hauteur de la photo qui s'ouvre, au-dessus du bouton « Réserver » */
-.ho .mm{position:relative;z-index:1;height:calc(var(--b) + var(--p)/2 - 50vh)}   /* place la photo du milieu dans la grappe du bas */
+/* --h : hauteur d'une grappe ; --f : hauteur libre sur un grand écran ; --a, --b : haut de chaque grappe ; --c : milieu du titre et des liens.
+   Tout tient au-dessus du bouton « Réserver » (79 px en bas), sous la barre (60 px). */
+.ho #hero.tel{--h:clamp(110px,calc(var(--sv)*50 - 152px),62vw);--f:max(0px,calc(var(--sv)*100 - 304px - var(--h)*2));--a:calc(60px + var(--f)*.3);--c:calc(var(--a) + var(--h) + 84px + var(--f)*.2);--b:calc(var(--a) + var(--h) + 165px + var(--f)*.4)}
+.ho .mm{position:relative;z-index:1;height:calc(var(--b) + var(--h)*.55 - 50vh)}   /* place la photo du milieu dans la grappe du bas */
 .ho .mmt{position:absolute;left:0;right:0;top:var(--c);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
 .ho .mmt h1{font-size:min(8.2vw,38px);white-space:nowrap}
 .ho .mmt .motto{font-size:16px;line-height:1.3;margin:10px 0 12px}
-.ho.ho .mmt .pill{font-size:16px}
+.ho .mml{display:flex;justify-content:center;gap:clamp(14px,5vw,24px)}.ho.ho .mmt .pill{font-size:min(14.5px,3.8vw)}
 /* les photos, dans la page : elles défilent avec elle */
 .ho .mmg{position:absolute;left:0;right:0;top:0;height:calc(var(--sv)*200);overflow:hidden}
-.ho .mmk{position:relative;height:350vh;pointer-events:none}   /* écran fixe + durée de la scène (phoneScene.ts) */
-.ho .slot{position:absolute;visibility:hidden;top:var(--b);height:var(--p);width:max(27vw,calc(var(--p)*.75))}
+.ho .mmk{position:relative;height:330vh;pointer-events:none}   /* écran fixe + durée de la scène (phoneScene.ts) */
+.ho .mmg :is(img,.slot){box-shadow:0 0 0 2px #fff}   /* liseré blanc là où les photos se chevauchent */
+.ho .slot{position:absolute;left:34vw;width:32vw;top:calc(var(--b) + var(--h)*.1);height:calc(var(--h)*.9);will-change:transform}   /* suit la photo du milieu : c'est son liseré */
 .ho .tel .stage{background:none}   /* laisse voir les photos autour de celle qui s'ouvre */
 .ho .tel .win{height:100%}
 .ho .tel .win :is(.bg0,.bgm){position:absolute;left:0;top:0}
