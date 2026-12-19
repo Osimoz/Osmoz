@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'rea
 import { NewsletterError, subscribeToNewsletter } from '../../lib/newsletter';
 import { useLocale } from '../../i18n/context';
 import { Arrow, Photo } from './Photo';
+import { usePhone } from './usePhone';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Même clé que <NewsletterPopup> : fermé ici, le pop-up ne revient nulle part.
@@ -107,13 +108,15 @@ export function HomeNewsletter() {
 }
 
 /**
- * Pop-up newsletter de l'accueil : une carte en bas à droite, sans voile.
- * Ordinateur : 4 s après l'arrivée. Téléphone : seulement une fois la mosaïque
- * et les moments passés. Ne revient plus après une fermeture ou une inscription.
+ * Pop-up newsletter de l'accueil, sans voile. Ordinateur : une carte en bas à
+ * droite, 4 s après l'arrivée. Téléphone : un bandeau fin en bas, une fois les
+ * lieux et la section newsletter passés, et jamais sur le pied de page.
+ * Ne revient plus après une fermeture ou une inscription.
  */
 export function HomeNewsletterPopup() {
   const { t } = useLocale();
   const n = t.shared.newsletter;
+  const phone = usePhone();
   const [visible, setVisible] = useState(false);
   const closed = useRef(false);
   const card = useRef<HTMLDivElement>(null);
@@ -123,9 +126,12 @@ export function HomeNewsletterPopup() {
     if (localStorage.getItem(STORAGE_KEY)) return;
     const sync = () => {
       if (closed.current) return;
-      const hero = document.getElementById('hero');
-      const past = window.innerWidth > 760 || !hero || hero.getBoundingClientRect().bottom < window.innerHeight * 0.5;
-      setVisible(past);
+      if (!phone) return setVisible(true);
+      if (card.current?.contains(document.activeElement)) return;
+      const section = document.getElementById('newsletter');
+      const footer = document.querySelector('.ho-pied');
+      const past = !section || section.getBoundingClientRect().bottom < window.innerHeight * 0.4;
+      setVisible(past && (!footer || footer.getBoundingClientRect().top > window.innerHeight));
     };
     const timer = setTimeout(() => {
       sync();
@@ -135,7 +141,20 @@ export function HomeNewsletterPopup() {
       clearTimeout(timer);
       window.removeEventListener('scroll', sync);
     };
-  }, []);
+  }, [phone]);
+
+  // Téléphone : le bouton « Réserver » se pose au-dessus du bandeau (--nlp, sa hauteur).
+  useEffect(() => {
+    const el = card.current;
+    if (!phone || !visible || !el) return;
+    const root = document.documentElement.style;
+    const observer = new ResizeObserver(() => root.setProperty('--nlp', `${el.offsetHeight}px`));
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.removeProperty('--nlp');
+    };
+  }, [phone, visible]);
 
   const dismiss = () => {
     closed.current = true;
@@ -146,15 +165,15 @@ export function HomeNewsletterPopup() {
   useEffect(() => {
     if (card.current) card.current.inert = !visible;
     if (!visible) return;
-    input.current?.focus({ preventScroll: true });
+    if (!phone) input.current?.focus({ preventScroll: true }); // téléphone : n'ouvre pas le clavier
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && dismiss();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [visible]);
+  }, [visible, phone]);
 
   return (
     <div className={`nlp${visible ? ' on' : ''}`} ref={card} role="dialog" aria-labelledby="nlp-titre" aria-hidden={!visible}>
-      <Photo name="actualite-osmoz" sizes="(max-width:1400px) 150px, 180px" loading="lazy" className="ph" />
+      {!phone && <Photo name="actualite-osmoz" sizes="(max-width:1400px) 150px, 180px" loading="lazy" className="ph" />}
       <button className="x" type="button" aria-label={n.close} onClick={dismiss}>
         <svg viewBox="0 0 14 14" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13" /></svg>
       </button>

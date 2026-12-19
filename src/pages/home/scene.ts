@@ -44,8 +44,9 @@ const vis=(o:Vis,on:boolean)=>{if(o.on!==on){o.on=on;o.el.style.visibility=on?''
 const tiles=qa('.m').map(el=>({el,s:el.dataset.s as keyof typeof SPEED,o:+el.dataset.o!}));
 const tel=phone?phoneScene(HERO):null;
 const ts=tel?[]:kids(row).map(el=>({el,x:0})),tx=tel?[]:kids($('txt')).map(el=>({el})),bg=qa('.bgm').map(el=>({el}));
-const pars=(tel?[]:qa('[data-par]'))   // téléphone : pas de parallaxe, les photos suivent le doigt
+const pars=(tel?[]:qa('[data-par]'))   // téléphone : voir flo
   .filter(e=>+e.dataset.par!&&!e.closest('.fn')).map(el=>({el,k:+el.dataset.par!,box:el.parentElement!,y:0,h:0}));
+const flo=tel&&!reduce?[...qa('.vr .fr').map(el=>({el,k:.05,box:el,y:0,h:0})),...qa('.vr .sm').map(el=>({el,k:-.09,box:el,y:0,h:0}))]:[];   // téléphone : les deux photos de chaque lieu glissent en sens inverse
 const mxs=(tel?[]:qa('[data-mx]')).map(el=>({el,k:+el.dataset.mx!,box:el,y:0,h:0}));
 const fnf=one('.fn .fr'),fni=one('.fn .fr img');
 const dsecs=qa('.dsec').map(box=>({box,y:0,h:0}));
@@ -57,12 +58,21 @@ const place=(o:Placed)=>{let y=0,e:HTMLElement|null=o.box;while(e){y+=e.offsetTo
 let dirty=true,last=-1;
 function measure(){
   G.W=DOC.clientWidth;G.V=innerHeight;G.H=stage.offsetHeight;G.mob=G.W<=760;G.hd=hd.offsetHeight/2;
-  [...pars,...mxs,...dsecs,rib,how,fin,herB].forEach(place);
-  G.cw=cds[0].el.offsetWidth;if(tel){tel.measure(herB.y,G.H);dirty=true;return}
+  [...pars,...flo,...mxs,...dsecs,rib,how,fin,herB].forEach(place);
+  G.cw=cds[0].el.offsetWidth;if(tel){tel.measure(herB.y,G.H);texts();dirty=true;return}
   ts.forEach(o=>o.x=o.el.offsetLeft);L.w=rule.offsetWidth;
   G.gr=gi.naturalWidth/gi.naturalHeight||2/3;
   G.gw=Math.max(G.W,1.3*G.H*G.gr);for(const e of [gi,gf]){e.style.width=G.gw+'px';e.style.height=G.gw/G.gr+'px'}
   dirty=true}
+
+// Téléphone : hauteurs de page où un texte ou un lien passe dans la colonne du bouton « Réserver ».
+let zones:[number,number][]=[],gap=0;
+function texts(){
+  const w=cta.offsetWidth/2+20,mid=G.W/2,found:[number,number][]=[],range=document.createRange();gap=parseFloat(getComputedStyle(cta).bottom);
+  for(const el of document.querySelectorAll('.ho :is(h2,h3,p,a,form,.badge,.ln,.n,.pills):not(#hero *,.nlp *,.cta,.full *,#hd *,.fr),.ho-pied :is(p,a,button)')){
+    range.selectNodeContents(el);const all=el.tagName==='FORM'?[el.getBoundingClientRect()]:[...range.getClientRects()];
+    for(const r of all)if(r.height&&r.right>mid-w&&r.left<mid+w)found.push([r.top+scrollY,r.bottom+scrollY])}
+  zones=[];for(const z of found.sort((a,b)=>a[0]-b[0])){const l=zones[zones.length-1];if(l&&z[0]-l[1]<96)l[1]=Math.max(l[1],z[1]);else zones.push(z)}}
 
 let act=-1;
 function hero(Y:number){
@@ -126,6 +136,7 @@ function ribbon(Y:number,d:number){
 }
 function fx(Y:number){const H=G.V,near=(o:Placed)=>o.y+o.h>Y-H&&o.y<Y+2*H;
   for(const o of pars)if(near(o))o.el.style.transform=`translate3d(0,${-clamp((o.y-Y+o.h/2-H/2)/H,-1.2,1.2)*o.k*H}px,0)`;
+  for(const o of flo)if(near(o))o.el.style.translate=`0 ${(clamp((o.y-Y+o.h/2-H/2)/H,-1,1)*o.k*H).toFixed(1)}px`;
   for(const o of mxs)if(near(o))o.el.style.transform=`translate3d(${(o.y-Y+o.h/2-H/2)/H*o.k*G.W/100}px,0,0)`;
   // La photo finale s'ouvre : une fenêtre qui s'élargit, la photo compensée ne change pas de taille
   if(near(fin)){const q=mix(G.mob?.72:.44,1,smooth((H-fin.y+Y)/(H*1.05))),p=clamp((fin.y-Y+fin.h/2-H/2)/H,-1.2,1.2);
@@ -133,14 +144,17 @@ function fx(Y:number){const H=G.V,near=(o:Placed)=>o.y+o.h>Y-H&&o.y<Y+2*H;
   // Comment ça marche : la ligne se trace, chaque étape s'éclaire quand elle l'atteint
   if(near(how)&&!G.mob){const p=clamp((H*.85-how.y+Y)/(H*.6));hwl.style.transform=`scaleX(${p})`;for(let k=0;k<hwi.length;k++)hwi[k].style.opacity=`${.28+.72*clamp((p-k/3)/.14)}`}
 }
-let dk0:boolean|null=null,cd0:boolean|null=null,lt=0,raf=0;
+let aw0=false,bar=0,dk0:boolean|null=null,cd0:boolean|null=null,lt=0,raf=0;
 function header(Y:number){const y=Y+G.hd,h=tel?tel.covers(Y,G.hd):(Y-herB.y)/(UNIT*G.H)>2.4&&herB.y+herB.h>y,on=(h||dsecs.some(s=>s.y<y&&s.y+s.h>y));if(on!==dk0){dk0=on;hd.classList.toggle('dark',on)}
   // le bouton « Réserver » prend un contour blanc sur les fonds sombres, pour rester bien visible partout
-  const b=Y+G.V-50,hc=tel?tel.covers(Y,G.V-50):(Y-herB.y)/(UNIT*G.H)>1.5&&herB.y+herB.h>b,c=(hc||dsecs.some(s=>s.y<b&&s.y+s.h>b));if(c!==cd0){cd0=c;cta.classList.toggle('inv',c)}}
+  const b=Y+G.V-50,hc=tel?tel.covers(Y,G.V-50):(Y-herB.y)/(UNIT*G.H)>1.5&&herB.y+herB.h>b,c=(hc||dsecs.some(s=>s.y<b&&s.y+s.h>b));if(c!==cd0){cd0=c;cta.classList.toggle('inv',c)}
+  // Téléphone : le bouton s'efface tant qu'un texte ou un lien passe dessous ; il se pose au-dessus du bandeau newsletter
+  if(tel){const e=Y+G.V-gap-bar,s=e-cta.offsetHeight,a=zones.some(z=>z[0]<e+12&&z[1]>s-12);if(a!==aw0){aw0=a;cta.classList.toggle('away',a)}}}
 function frame(n:number){raf=requestAnimationFrame(frame);
   const Y=scrollY,d=Math.min(.05,(n-lt)/1000);lt=n;
   const rb=rib.y<Y+G.V+60&&rib.y+rib.h>Y-60;
   if(rb)ribbon(Y,d);
+  if(tel){const b=parseFloat(DOC.style.getPropertyValue('--nlp'))||0;if(b!==bar){bar=b;dirty=true}}
   if(Y!==last||dirty){if(tel)tel.draw(Y);else hero(Y);fx(Y);header(Y);last=Y;dirty=false}
 }
 measure();raf=requestAnimationFrame(frame);
@@ -150,7 +164,7 @@ const stop=new AbortController(),{signal}=stop,watchers:{disconnect():void}[]=[]
 let timer=0,warmTimer=0;
 const again=()=>{clearTimeout(timer);timer=window.setTimeout(measure,80)};
 // téléphone : la barre d'adresse qui se replie change la hauteur, pas la mise en page ; on ne remesure pas en plein défilement
-addEventListener('resize',()=>{if(!tel||DOC.clientWidth!==G.W)again()},{signal});document.fonts.ready.then(again);gi?.addEventListener('load',measure,{signal});
+addEventListener('resize',()=>{if(!tel||DOC.clientWidth!==G.W)again();else{G.V=innerHeight;dirty=true}},{signal});document.fonts.ready.then(again);gi?.addEventListener('load',measure,{signal});
 {const o=new ResizeObserver(again);o.observe(document.body);watchers.push(o)}   // une image ou un texte change la hauteur de la page : on remesure une fois
 
 // Images : celles du ruban et des moments arrivent après le premier affichage, et sont décodées à l'avance

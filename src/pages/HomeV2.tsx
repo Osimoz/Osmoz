@@ -213,7 +213,7 @@ export default function HomeV2() {
                   <ul className="pl">{s.pills.map((pill) => <li key={pill}>{pill}</li>)}</ul>
                   <Link className="more ul" to={p(space.link)}>{h.spacesSection.view}<Arrow /></Link>
                 </div>
-                <Photo name={space.small} className="sm" sizes="(max-width:760px) 58vw, 27vw" loading="lazy" data-par="-.22" />
+                <Photo name={space.small} className={phone ? 'sm clipin' : 'sm'} sizes="(max-width:760px) 58vw, 27vw" loading="lazy" data-par="-.22" />
               </article>
             );
           })}

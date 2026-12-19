@@ -179,7 +179,7 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
   .ho .hd2{grid-template-columns:1fr;row-gap:2vh;padding:14vh 5vw 6vh}.ho .va .all{padding:0 5vw 12vh}.ho .va .all .pill{width:100%}
   .ho .pill.big{font-size:16px}
   .ho .rb{--cw:24vw;height:44vh}
-  .ho .vr{display:block;padding:4vh 5vw 12vh}.ho .vr .fr{height:62vh}.ho .vr .tx{padding:7vh 0 0}.ho .vr .sm,.ho .vr.r .sm{width:30vw;left:auto;right:7vw;top:48vh;bottom:auto}
+  .ho .vr{display:block;padding:4vh 5vw 12vh}
   .ho .nw{display:block;padding:10vh 5vw 12vh}.ho .nw .fr{height:58vh;margin-bottom:6vh}.ho .nw .fr.nlimg{height:auto;width:min(100%,calc(70vh*1054/1492));margin:0 auto 6vh}.ho .nw h2{font-size:var(--hero)}.ho .nw .sub,.ho .nw .msg{max-width:none}
   .ho .nw form{flex-direction:column;align-items:stretch;padding:2vw;gap:2vw}.ho .nw input{padding:.8em 3vw}
   .ho .jr .ln{font-size:7.4vw;padding-left:5vw}.ho .jr .ln.c{padding-left:14vw}.ho .jr .bot{display:block;margin:8vh 5vw 0}.ho .jr .bot .pill{margin-top:4vh}
@@ -204,8 +204,6 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho .nlp button.go{border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-size:14px;padding:12px 18px;cursor:pointer;white-space:nowrap;transition:background .25s}.ho .nlp button.go:hover{background:var(--accent)}
 .ho .nlp .msg{font-size:11.5px;line-height:1.45;color:var(--taupe-dark);margin:12px 0 0}.ho .nlp .msg a{text-decoration:underline}.ho .nlp .msg a:hover{color:var(--accent)}
 .ho .nlp .msg.err{color:var(--accent)}.ho .nlp .msg.ok{color:var(--navy)}
-@media (max-width:760px){.ho .nlp{left:12px;right:12px;width:auto;bottom:calc(max(2.6vh,18px) + 70px)}.ho .nlp{grid-template-columns:150px 1fr;align-items:center;column-gap:14px;padding:12px}.ho .nlp .bd{display:contents}.ho .nlp .ph{grid-column:1;grid-row:1}.ho .nlp .pt{grid-column:2;grid-row:1;padding-right:30px}.ho .nlp form{grid-column:1/-1;margin-top:12px;flex-direction:row}.ho .nlp .msg{grid-column:1/-1}.ho .nlp .x{top:10px;right:10px;width:34px;height:34px;background:#fff}
-  .ho .nlp .bd{padding:14px 14px 12px}.ho .nlp .k{margin-bottom:8px}.ho .nlp h2{font-size:17px}.ho .nlp .ds{font-size:13px;margin-bottom:12px}.ho .nlp input,.ho .nlp button.go{padding:11px 13px;font-size:13.5px}.ho .nlp .msg{font-size:10.5px;margin-top:9px}}
 @media (prefers-reduced-motion:reduce){.ho .nlp,.ho .nlp.on{transition:none}}
 @media (min-width:761px) and (max-width:1400px){.ho .nlp{width:380px;grid-template-columns:150px 1fr}.ho .nlp .bd{padding:14px 16px 12px}.ho .nlp h2{font-size:18px}.ho .nlp .ds{font-size:13px;margin-bottom:12px}}
 /* ══ Boutons fins : du texte, un fin soulignement, une petite flèche. Aucun fond, aucun bloc. ══ */
@@ -240,7 +238,6 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho.ho .nlp input{flex:none;width:100%;border:0;border-bottom:1px solid rgba(1,20,42,.4);background:none;border-radius:0;padding:10px 0;min-width:0}.ho.ho .nlp input:focus{border-color:var(--navy)}.ho.ho .nlp button.go{font-size:14px}
 @media (max-width:760px){
   .ho.ho .va .all .pill{width:auto}
-  .ho.ho .nlp form{align-items:center;gap:14px}.ho.ho .nlp input{flex:1;width:auto}
   .ho.ho .cta,.ho.ho .cta.inv{min-height:44px;font-size:14px}
   .ho.ho .nw form{flex-direction:row;align-items:center;gap:14px}.ho.ho .nw input{padding:.8em 0}
 }
@@ -270,10 +267,13 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho .mmt h1{font-size:min(8.2vw,38px);white-space:nowrap}
 .ho .mmt .motto{font-size:16px;line-height:1.3;margin:10px 0 12px}
 .ho.ho .mmt .pill{font-size:16px}
-.ho .mmg{position:relative;margin-top:26vw}
-.ho .mmg+.mmk{margin-top:6vw}
-.ho .mmk{height:calc(100vh + 405vh)}   /* écran fixe + durée de la scène (phoneScene.ts) */
-.ho .tel .win{height:100%;transform-origin:50% 50%;transform:scale(.56)}
+.ho .mm{position:relative;height:calc(var(--sv)*166);--u:min(1vw,var(--sv)*.5625)}
+/* le groupe occupe le deuxième écran, entier, entre l'en-tête et le bouton */
+.ho .mmg{position:absolute;left:0;right:0;top:calc(var(--sv)*150 - var(--u)*52 - 10px);height:calc(var(--u)*105)}
+.ho .mm img{will-change:transform,opacity}
+.ho .mmk{height:calc(100vh + 319vh)}   /* écran fixe + durée de la scène (phoneScene.ts) */
+.ho .tel .stage{background:none}   /* laisse voir le bas du groupe de photos */
+.ho .tel .win{height:100%;transform-origin:50% 50%;transform:scale(.5);opacity:0;will-change:transform,opacity}
 .ho .tel .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ho .tel .bgm{opacity:0;will-change:opacity}
 .ho .tel .dk{opacity:0;will-change:opacity}
@@ -282,3 +282,26 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho .mo1{position:absolute;left:5vw;right:5vw;top:0;height:calc(var(--sv)*100);will-change:transform,opacity}
 .ho .mo1 h3{position:absolute;left:0;right:0;bottom:calc(50% + 22px);font-size:min(8.2vw,38px);line-height:1.1;text-wrap:balance}
 .ho .mo1 p{position:absolute;left:0;top:calc(50% + 24px);max-width:21em;font-size:16px;line-height:1.45}
+
+@media (max-width:760px){
+  /* textes et photos apparaissent en fondu ; le mouvement vient du défilement */
+  .ho .rv,.ho .clipin{transform:none;transition:opacity .8s ease}
+  /* Les deux lieux : deux photos décalées, du blanc entre elles, la grande alternée */
+  .ho .vr{padding:5vw 5vw 30vw}
+  .ho .vr .fr{width:55vw;height:73vw;will-change:translate}.ho .vr.r .fr{margin-left:auto}
+  .ho .vr .fr img{top:0;height:100%}
+  .ho .vr .sm,.ho .vr.r .sm{width:29vw;top:30vw;bottom:auto;left:auto;right:5vw;will-change:translate}.ho .vr.r .sm{right:auto;left:5vw}
+  .ho .vr .tx,.ho .vr.r .tx{padding:15vw 0 0}
+  /* Bouton « Réserver » : s'efface quand un texte ou un lien passe dessous */
+  .ho.ho .cta{translate:0 calc(-1*var(--nlp,0px));transition:opacity .2s,translate .4s cubic-bezier(.2,.7,.2,1),background-color .3s,border-color .3s}
+  .ho.ho .cta.away:not(:focus-visible){opacity:0;pointer-events:none}
+  /* Newsletter : bandeau fin en bas ; la mention s'ouvre quand on touche le champ */
+  .ho.ho .nlp{left:0;right:0;bottom:0;width:auto;display:block;padding:12px 5vw calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px -12px rgba(1,20,42,.18)}
+  .ho.ho .nlp.on{transition-delay:.3s}   /* le bouton « Réserver » se lève d'abord */
+  .ho.ho .nlp .bd{padding:0}.ho.ho .nlp :is(.k,.ds){display:none}
+  .ho.ho .nlp h2{font-size:15px;margin:0;padding-right:40px}
+  .ho.ho .nlp .x{top:0;right:calc(5vw - 14px);width:44px;height:40px;background:none;box-shadow:none;color:var(--navy)}.ho.ho .nlp .x svg{width:11px;height:11px}
+  .ho.ho .nlp form{flex-direction:row;align-items:center;gap:14px;margin:0}
+  .ho.ho .nlp input{flex:1;width:auto;font-size:16px;padding:8px 0}
+  .ho.ho .nlp .msg{display:none;font-size:11px;margin:6px 0}.ho.ho .nlp:focus-within .msg,.ho.ho .nlp .msg:is(.err,.ok){display:block}
+}
