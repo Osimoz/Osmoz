@@ -1,14 +1,13 @@
-import { FRAME } from './mosaic';
-
 // Téléphone : les photos qui glissent et s'écartent, la photo centrale qui s'ouvre, puis
 // « Pour quels moments ». Le défilement reste natif : on ne fait que lire sa position.
 // Distances en hauteurs d'écran à partir du moment où la scène se fixe en haut de l'écran.
-const OPEN = -0.06; // la photo commence à grandir
-const FULL = 0.68; // plein écran
-const FIRST = 0.82; // premier moment en place
+const FRAME = 0.75; // format des photos de la mosaïque
+const OPEN = 0.16; // la photo commence à grandir
+const FULL = 1; // plein écran
+const FIRST = 1.13; // premier moment en place
 const EACH = 0.46; // défilement par moment
 const TURN = 0.15; // part du défilement où un titre chasse l'autre
-const END = 2.5; // la scène se libère (voir .mmk)
+const END = 2.8; // la scène se libère (voir .mmk)
 const PHOTO = 2 / 3; // proportions de la photo centrale
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -66,7 +65,7 @@ export function phoneScene(hero: HTMLElement) {
         tile.w = tile.el.offsetWidth;
         tile.h = tile.el.offsetHeight;
       }
-      small = Math.min(...tiles.filter((tile) => tile.opacity === 1).map((tile) => tile.w));
+      small = Math.max(...tiles.map((tile) => tile.w)); // la photo qui s'ouvre est une des grandes
       const cover = Math.max(height, width / PHOTO);
       centre.style.width = `${cover * PHOTO}px`;
       centre.style.height = `${cover}px`;

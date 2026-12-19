@@ -65,7 +65,7 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 /* Scène épinglée : mosaïque → photo qui grandit → « Pour quels moments » */
 .ho #hero{position:relative;height:585vh;--u:min(1vw,1.6vh)}   /* la scène se libère dès la fin de la section sombre */
 .ho .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
-.ho .m,.ho .mmg img{position:absolute;height:auto;aspect-ratio:.77;object-fit:cover;will-change:transform,opacity}
+.ho .m,.ho .mmg img{position:absolute;height:auto;aspect-ratio:.77;object-fit:cover;will-change:transform,opacity}.ho .mmg img{aspect-ratio:.75}
 .ho .title{will-change:opacity;position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font-size:var(--hero);white-space:nowrap;z-index:5;pointer-events:none}
 .ho .title{text-shadow:0 0 1px #fff,0 0 12px rgba(255,255,255,.95),0 0 28px rgba(255,255,255,.85),0 0 56px rgba(255,255,255,.6)}   /* halo blanc : titre lisible par-dessus les photos */
 .ho .zoom{position:absolute;inset:0;z-index:8}
@@ -174,7 +174,7 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho .fn h2{font-size:var(--hero);line-height:1.05}
 .ho .fn .pill{margin:6vh 0 9vh}
 .ho .fn .fr{height:92vh;width:100%;transform:scaleX(.44);will-change:transform}   /* s'ouvre par une mise à l'échelle, la photo est compensée */
-.ho .fn .fr img{top:-6%;height:112%}
+.ho .fn .fr img{top:0;height:103%;object-position:62.7% 0}   /* calée sur le haut et sur la tour Eiffel, visible à toutes les largeurs */
 @media (max-width:760px){
   .ho .hd2{grid-template-columns:1fr;row-gap:2vh;padding:14vh 5vw 6vh}.ho .va .all{padding:0 5vw 12vh}.ho .va .all .pill{width:100%}
   .ho .pill.big{font-size:16px}
@@ -184,7 +184,7 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
   .ho .nw form{flex-direction:column;align-items:stretch;padding:2vw;gap:2vw}.ho .nw input{padding:.8em 3vw}
   .ho .jr .ln{font-size:7.4vw;padding-left:9vw}.ho .jr .ln.c{padding-left:13vw}.ho .jr .bot{display:block;margin:8vh 5vw 0}.ho .jr .bot .pill{margin-top:4vh}
   .ho .hw{padding:4vh 5vw 14vh}.ho .hw .etapes{margin-left:0;padding:0 0 0 34px}.ho .hw ol{display:block}.ho .hw .line{left:4px;right:auto;top:8px;bottom:0;width:1px;height:auto}.ho .hw .line i{transform-origin:top;transform:scaleY(0)}.ho .hw li{margin-bottom:8vh;will-change:transform,opacity}.ho .hw li:last-child{margin-bottom:0}.ho .hw li:before{left:-34px;top:8px}.ho .hw p{max-width:none}
-  .ho .fn h2{font-size:var(--hero);padding:0 4vw}.ho .fn .fr{height:70vh}
+  .ho .fn h2{font-size:var(--hero);padding:0 4vw}.ho .fn .fr{height:70vh}.ho .fn .fr img{top:-6%;height:112%;object-position:50% 50%}
 }
 @media (prefers-reduced-motion:reduce){.ho .rv,.ho .clipin{transition:none;opacity:1;transform:none}}
 /* Pop-up newsletter : carte posée en bas à droite, sans voile sur la page, pour ne jamais bloquer la mosaïque */
@@ -261,15 +261,15 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho #hero.tel{height:auto;background:#fff}
 .ho .tel{--sv:1vh}
 @supports (height:1svh){.ho .tel{--sv:1svh}}
-.ho #hero.tel{--u:min(1vw,(var(--sv)*50 - 160px)/51)}   /* tailles des photos : réduites sur un écran court */
-.ho .mm{position:relative;height:calc(var(--sv)*100)}
-.ho .mmt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.ho #hero.tel{--u:min(1vw,(var(--sv)*50 - 146px)/55);--up:max(0px,var(--sv)*50 - 146px - var(--u)*55);--down:max(0px,var(--sv)*50 - 104px - var(--u)*66)}   /* tailles des photos : réduites sur un écran court */
+.ho .mm{position:relative;z-index:1;height:calc(var(--sv)*50 + 96px + var(--u)*21.3 - 50vh)}   /* place la photo du milieu juste sous les liens */
+.ho .mmt{position:absolute;left:0;right:0;top:calc(var(--sv)*50);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
 .ho .mmt h1{font-size:min(8.2vw,38px);white-space:nowrap}
 .ho .mmt .motto{font-size:16px;line-height:1.3;margin:10px 0 12px}
 .ho.ho .mmt .pill{font-size:16px}
 /* les photos, dans la page : elles défilent avec elle */
 .ho .mmg{position:absolute;left:0;right:0;top:0;height:calc(var(--sv)*200);overflow:hidden}
-.ho .mmk{position:relative;height:350vh}   /* écran fixe + durée de la scène (phoneScene.ts) */
+.ho .mmk{position:relative;height:380vh;pointer-events:none}   /* écran fixe + durée de la scène (phoneScene.ts) */
 .ho .tel .stage{background:none}   /* laisse voir les photos autour de celle qui s'ouvre */
 .ho .tel .win{height:100%}
 .ho .tel .win :is(.bg0,.bgm){position:absolute;left:0;top:0}

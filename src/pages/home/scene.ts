@@ -149,7 +149,8 @@ function fx(Y:number){const H=G.V,near=(o:Placed)=>o.y+o.h>Y-H&&o.y<Y+2*H;
   for(const o of mxs)if(near(o))o.el.style.transform=`translate3d(${(o.y-Y+o.h/2-H/2)/H*o.k*G.W/100}px,0,0)`;
   // La photo finale s'ouvre : une fenêtre qui s'élargit, la photo compensée ne change pas de taille
   if(near(fin)){const q=mix(G.mob?.72:.44,1,smooth((H-fin.y+Y)/(H*1.05))),p=clamp((fin.y-Y+fin.h/2-H/2)/H,-1.2,1.2);
-    fnf.style.transform=`scaleX(${q})`;fni.style.transform=`translate3d(0,${-p*.06*H}px,0) scaleX(${1/q})`}
+    const dy=tel?-p*.06*H:-Math.min(.025*Math.max(G.W/1.5,fin.h),.03*fin.h)*(1-clamp(p));   // ordinateur : glisse au plus de 2,5 % de la photo, la tour Eiffel (à 3,5 % du haut) reste dans le cadre
+    fnf.style.transform=`scaleX(${q})`;fni.style.transform=`translate3d(0,${dy}px,0) scaleX(${1/q})`}
   // Comment ça marche : la ligne se trace, chaque étape s'éclaire quand elle l'atteint
   if(near(how)&&!G.mob){const p=clamp((H*.85-how.y+Y)/(H*.6));hwl.style.transform=`scaleX(${p})`;for(let k=0;k<hwi.length;k++)hwi[k].style.opacity=`${.28+.72*clamp((p-k/3)/.14)}`}
   // Téléphone : la même, à la verticale ; chaque étape glisse en place quand la ligne l'atteint
