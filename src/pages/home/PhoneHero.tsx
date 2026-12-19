@@ -2,29 +2,52 @@ import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../i18n/context';
 import { Arrow, Photo } from './Photo';
+import { framing, frameSizes, type Size } from './mosaic';
 import type { PhotoName } from './photos';
 import { MOMENTS } from './moments';
 
-// Photo, largeur annoncée au navigateur, vitesse (part du défilement ajoutée ou
-// retirée, voir phoneScene.ts) et place.
-type Tile = readonly [PhotoName, string, number, CSSProperties];
+// Taille (en --u, au plus 1 % de la largeur), comme sur ordinateur : trois tailles, un seul format.
+const WIDTH = { L: 39, M: 26, S: 13 };
 
-// Premier écran : quatre photos autour d'une zone dégagée pour le titre et les
-// liens. Les photos du haut sont accrochées au-dessus de cette zone, celles du
-// bas en dessous : elles ne la touchent sur aucun téléphone.
+// Photo, taille, vitesse (part du défilement ajoutée ou retirée, voir
+// phoneScene.ts), gauche (vw) et place en hauteur.
+type Tile = readonly [PhotoName, Size, number, number, CSSProperties];
+
+// Premier écran, autour d'une zone dégagée pour le titre et les liens : ces
+// photos sont accrochées au-dessus ou au-dessous, jamais derrière.
+const above = (u: number): CSSProperties => ({ bottom: `calc(var(--sv)*150 + 118px + var(--u)*${u})` });
+const below = (u: number): CSSProperties => ({ top: `calc(var(--sv)*50 + 118px + var(--u)*${u})` });
 const FIRST: readonly Tile[] = [
-  ['table-carreaux', '30vw', 0.2, { left: '5vw', bottom: 'calc(50% + 112px)', width: 'min(30vw, calc((var(--sv) * 50 - 168px) * .72))' }],
-  ['place-des-vosges', '56vw', 0.1, { right: '5vw', bottom: 'calc(50% + 132px)', width: 'min(55vw, calc((var(--sv) * 50 - 188px) * 1.5))' }],
-  ['bonne-nouvelle-cuisine', '36vw', 0.08, { left: '5vw', top: 'calc(50% + 134px)', width: '36vw' }],
-  ['duo-canape', '44vw', -0.04, { right: '5vw', top: 'calc(50% + 104px)', width: '44vw' }],
+  ['place-des-vosges', 'L', 0.12, 56, above(0)],
+  ['table-carreaux', 'M', 0.06, 6, above(4)],
+  ['chaises-ambre', 'S', -0.06, 38, above(33)],
+  ['bonne-nouvelle-cuisine', 'M', 0.03, 37, below(0)],
+  ['duo-canape', 'M', 0.08, 69, below(13)],
+  ['salle-chaises-jaunes', 'S', -0.06, 10, below(17)],
 ];
 
-// Deuxième écran : un seul groupe, entier à l'écran après un geste.
-const GROUP: readonly Tile[] = [
-  ['rooftop', '64vw', 0.14, { left: '5vw', top: 0, width: 'calc(var(--u) * 64)' }],
-  ['salle-chaises-jaunes', '42vw', 0.08, { right: '5vw', top: 'calc(var(--u) * 53)', width: 'calc(var(--u) * 41)' }],
-  ['bonne-nouvelle-salon-clair', '34vw', 0.2, { left: '5vw', top: 'calc(var(--u) * 54)', width: 'calc(var(--u) * 34)' }],
+// Deuxième écran : de part et d'autre de la photo centrale, qui s'ouvre entre elles.
+const at = (screen: number): CSSProperties => ({ top: `calc(var(--sv)*${screen})` });
+const SECOND: readonly Tile[] = [
+  ['equipe-ordinateur', 'M', 0.1, 5, at(105)],
+  ['rooftop', 'S', -0.08, 76, at(112)],
+  ['grande-table', 'M', 0.08, 69, at(126)],
+  ['salon-table-rose', 'S', -0.06, 12, at(141)],
 ];
+
+const tiles = (list: readonly Tile[], screen: number) =>
+  list.map(([name, size, speed, left, place]) => (
+    <Photo
+      key={name}
+      name={name}
+      sizes={frameSizes(name, WIDTH[size])}
+      cap={1000}
+      data-k={speed}
+      data-at={screen}
+      data-o={size === 'S' ? 0.45 : 1}
+      style={{ left: `${left}vw`, width: `calc(var(--u)*${WIDTH[size]})`, objectPosition: framing(name), ...place }}
+    />
+  ));
 
 /** Haut de l'accueil sur téléphone : la mosaïque suit le défilement natif, chaque photo à sa vitesse. */
 export function PhoneHero() {
@@ -32,22 +55,20 @@ export function PhoneHero() {
   const h = t.home;
   return (
     <section id="hero" className="tel">
+      <div className="mmg">
+        {tiles(FIRST, 0)}
+        {tiles(SECOND, 0.95)}
+      </div>
       <div className="mm">
-        <div className="mm1">
-          {FIRST.map(([name, sizes, speed, style]) => <Photo key={name} name={name} sizes={sizes} cap={1000} data-k={speed} style={style} />)}
-          <div className="mmt">
-            <h1 className="t">{h.hero.title}</h1>
-            <p className="motto">{t.brand.motto}</p>
-            <Link className="pill" to={p('/reservation')}>{h.hero.cta}<Arrow /></Link>
-            <Link className="pill" to={p('/spaces')}>{h.spacesSection.discover}<Arrow /></Link>
-          </div>
-        </div>
-        <div className="mmg">
-          {GROUP.map(([name, sizes, speed, style]) => <Photo key={name} name={name} sizes={sizes} cap={1000} data-k={speed} style={style} />)}
+        <div className="mmt">
+          <h1 className="t">{h.hero.title}</h1>
+          <p className="motto">{t.brand.motto}</p>
+          <Link className="pill" to={p('/reservation')}>{h.hero.cta}<Arrow /></Link>
+          <Link className="pill" to={p('/spaces')}>{h.spacesSection.discover}<Arrow /></Link>
         </div>
       </div>
 
-      {/* La photo centrale part au format de l'écran et grandit jusqu'au plein écran. */}
+      {/* La photo centrale : une photo de la mosaïque, qui grandit jusqu'au plein écran. */}
       <div className="mmk">
         <div className="stage" id="stage">
           <div className="win" id="win">

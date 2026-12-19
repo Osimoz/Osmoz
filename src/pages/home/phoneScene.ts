@@ -1,14 +1,18 @@
-// Téléphone : les photos qui glissent, la photo centrale qui s'ouvre, puis
+import { FRAME } from './mosaic';
+
+// Téléphone : les photos qui glissent et s'écartent, la photo centrale qui s'ouvre, puis
 // « Pour quels moments ». Le défilement reste natif : on ne fait que lire sa position.
 // Distances en hauteurs d'écran à partir du moment où la scène se fixe en haut de l'écran.
-const START = 0.5; // taille de départ, au format de l'écran
-const OPEN = -0.24; // la photo commence à grandir
-const FULL = 0.2; // plein écran
-const FIRST = 0.34; // premier moment
-const EACH = 0.8; // défilement par moment
-const BAR = 48; // hauteur de l'en-tête (px)
+const OPEN = -0.06; // la photo commence à grandir
+const FULL = 0.68; // plein écran
+const FIRST = 0.82; // premier moment en place
+const EACH = 0.46; // défilement par moment
+const TURN = 0.15; // part du défilement où un titre chasse l'autre
+const END = 2.5; // la scène se libère (voir .mmk)
+const PHOTO = 2 / 3; // proportions de la photo centrale
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (v: number) => {
   const x = clamp(v);
   return x * x * (3 - 2 * x);
@@ -19,70 +23,101 @@ export function phoneScene(hero: HTMLElement) {
   const all = (s: string) => [...hero.querySelectorAll<HTMLElement>(s)];
   const track = one('.mmk');
   const win = one('#win');
+  const centre = one('.bg0');
   const veil = one('#veil');
   const lines = one('#lines');
+  const rule = one('.rule');
   const num = one('#num');
   const photos = all('.bgm');
-  const moments = all('.mo1');
+  const titles = all('.mo1 h3');
+  const texts = all('.mo1 p');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tiles = all('[data-k]').map((el) => ({ el, speed: still ? 0 : +el.dataset.k!, first: !!el.closest('.mm1'), y: 0, h: 1, shown: 1 }));
+  const tiles = all('[data-k]').map((el) => ({
+    el, speed: still ? 0 : +el.dataset.k!, rest: +el.dataset.at!, opacity: +el.dataset.o!, x: 0, y: 0, w: 0, h: 1, shown: -1,
+  }));
   let top = 0;
+  let width = 1;
   let height = 1;
+  let small = 1;
+  let track1 = 0;
   let active = -1;
 
-  const scale = (y: number) => START + (1 - START) * clamp(((y - top) / height - OPEN) / (FULL - OPEN));
-  // Le plein écran couvre-t-il cette position (px depuis le haut de l'écran) ?
-  const covers = (y: number, at: number) => {
-    const screenTop = Math.max(top - y, Math.min(0, top + track.offsetHeight - height - y));
-    const half = (scale(y) * height) / 2;
-    const middle = screenTop + height / 2;
-    return at > middle - half && at < middle + half && scale(y) > 0.9;
+  // La fenêtre de la photo centrale : du petit cadre de la mosaïque au plein écran.
+  const frame = (d: number) => {
+    const g = clamp((d - OPEN) / (FULL - OPEN));
+    return { g, w: mix(small, width, g), h: mix(small / FRAME, height, g) };
   };
 
   return {
-    covers,
+    /** Le plein écran couvre-t-il cette position (px depuis le haut de l'écran) ? */
+    covers(y: number, at: number) {
+      const { w, h } = frame((y - top) / height);
+      const middle = Math.max(top - y, Math.min(0, top + track1 - height - y)) + height / 2;
+      return w > width * 0.9 && at > middle - h / 2 && at < middle + h / 2;
+    },
     measure(y: number, h: number) {
       top = y + track.offsetTop;
+      track1 = track.offsetHeight;
+      width = hero.clientWidth;
       height = h;
       for (const tile of tiles) {
-        tile.y = y + tile.el.offsetTop + (tile.el.offsetParent as HTMLElement).offsetTop * (tile.first ? 0 : 1);
+        tile.x = tile.el.offsetLeft;
+        tile.y = y + tile.el.offsetTop;
+        tile.w = tile.el.offsetWidth;
         tile.h = tile.el.offsetHeight;
       }
+      small = Math.min(...tiles.filter((tile) => tile.opacity === 1).map((tile) => tile.w));
+      const cover = Math.max(height, width / PHOTO);
+      centre.style.width = `${cover * PHOTO}px`;
+      centre.style.height = `${cover}px`;
     },
     draw(y: number) {
       const d = (y - top) / height;
-      // Les photos glissent autour de leur place exacte : en haut de page pour le
-      // premier écran, un écran plus bas pour le groupe. Elles s'effacent quand
-      // elles sortent en haut, et apparaissent quand elles entrent en bas.
-      if (d < 0.3) {
+      const { g, w, h } = frame(d);
+      // 1. Les photos glissent autour de leur place, chacune à sa vitesse, et s'écartent
+      // vers les côtés pour laisser la place à la photo qui s'ouvre.
+      if (d < FULL + 0.1) {
+        const soft = width * 0.03;
+        const gap = width * 0.035;
+        const push = (over: number) => soft * Math.log(1 + Math.exp(over / soft));
         for (const tile of tiles) {
-          const move = -(y - (tile.first ? 0 : height)) * tile.speed;
-          const at = tile.y + move - y;
-          const out = smooth(((at + tile.h - BAR) / tile.h - 0.3) / 0.45);
-          const into = tile.first ? 1 : smooth(((height - at) / tile.h - 0.35) / 0.5);
-          tile.el.style.transform = `translate3d(0,${move.toFixed(1)}px,0)`;
-          const shown = Math.min(out, into);
+          const move = -(y - tile.rest * height) * tile.speed;
+          const side = Math.sign(Math.round((tile.x + tile.w / 2 - width / 2) / (width * 0.08)));
+          const inner = side < 0 ? tile.x + tile.w : width - tile.x;
+          const aside = still ? 0 : side * (push(inner + gap - (width - w) / 2) - push(inner + gap - (width - small) / 2));
+          const entering = tile.rest ? smooth((height - (tile.y + move - y)) / tile.h / 0.8) : 1;
+          const shown = +(tile.opacity * entering * (1 - 0.6 * g)).toFixed(3);
+          tile.el.style.transform = `translate3d(${aside.toFixed(1)}px,${move.toFixed(1)}px,0)`;
           if (shown !== tile.shown) tile.el.style.opacity = `${(tile.shown = shown)}`;
         }
       }
-      if (d < -1.2 || d > FIRST + 4 * EACH + 1.2) return;
-      // Un seul agrandissement, uniforme : la photo garde ses proportions.
-      win.style.transform = `scale(${scale(y)})`;
-      win.style.opacity = `${smooth((d + 0.62) / 0.27)}`;
-      veil.style.opacity = `${0.66 * smooth((d - FULL + 0.02) / (FIRST - FULL))}`;
-      lines.style.opacity = `${smooth((d - FULL) / (FIRST - FULL))}`;
+      if (d < -1.2 || d > END + 1.2) return;
+      // 2. La photo centrale : la fenêtre grandit, la photo est compensée à l'intérieur (jamais déformée).
+      const sx = w / width;
+      const sy = h / height;
+      win.style.transform = `matrix(${sx},0,0,${sy},${(width - w) / 2},${(height - h) / 2})`;
+      const cover = Math.max(height, width / PHOTO);
+      const s = Math.max(w / (cover * PHOTO), h / cover);
+      centre.style.transform = `matrix(${s / sx},0,0,${s / sy},${(w - cover * PHOTO * s) / 2 / sx},${(h - cover * s) / 2 / sy})`;
+      veil.style.opacity = `${0.66 * smooth((d - FULL + 0.04) / (FIRST - FULL))}`;
+      const start = smooth((d - FULL) / (FIRST - FULL));
+      lines.style.opacity = `${start}`;
+      rule.style.transform = `scaleX(${start})`;
+      // 3. Les quatre moments : la rangée de titres glisse vers la gauche, les photos se fondent et dérivent.
+      const turn = (k: number) => (k < 1 ? start : k > 3 ? 0 : smooth((d - FIRST - k * EACH) / TURN + 0.5));
       for (let k = 0; k < 4; k++) {
-        const from = FIRST + k * EACH;
-        const enter = smooth((d - from) / 0.08 + (k ? 0 : 1));
-        const leave = k < 3 ? smooth((d - from - EACH + 0.07) / 0.07) : 0;
-        const shown = enter * (1 - leave);
-        moments[k].style.opacity = `${shown}`;
-        moments[k].style.visibility = shown > 0 ? '' : 'hidden';
-        moments[k].style.transform = `translate3d(${(1 - enter) * 28 - leave * 28}px,0,0)`;
-        // Fondu : chaque photo vient se poser sur la précédente, puis la remplace.
-        const fade = smooth((d - from + (k ? 0.18 : FIRST - FULL)) / 0.36);
-        const covered = k < 3 && d > from + EACH + 0.2;
-        photos[k].style.opacity = `${covered ? 0 : Math.max(fade, 0.002)}`;
+        const enter = turn(k);
+        const leave = turn(k + 1);
+        const drift = clamp((d - FIRST - k * EACH) / EACH) * 0.012;
+        const title = clamp((enter - 0.3) / 0.45) * (1 - clamp((leave - 0.1) / 0.5));
+        const text = clamp((enter - 0.5) / 0.4) * (1 - clamp(leave / 0.5));
+        titles[k].style.transform = `translate3d(${(((1 - enter) * 0.7 - leave * 0.7 - drift) * width).toFixed(1)}px,0,0)`;
+        titles[k].style.opacity = `${title}`;
+        texts[k].style.transform = `translate3d(0,${((1 - enter) * 18).toFixed(1)}px,0)`;
+        texts[k].style.opacity = `${text}`;
+        const photo = k ? smooth((enter - 0.1) / 0.8) : start;
+        photos[k].style.opacity = `${leave > 0.95 ? 0 : d > OPEN ? Math.max(photo, 0.002) : 0}`;
+        photos[k].style.transform = `translate3d(0,${(-0.1 * height * clamp((d - FULL) / (END + 1 - FULL))).toFixed(1)}px,0)`;
       }
       const i = Math.min(3, Math.max(0, Math.floor((d - FIRST) / EACH)));
       if (i !== active) {

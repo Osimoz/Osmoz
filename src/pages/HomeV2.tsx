@@ -5,33 +5,29 @@ import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
 import { Arrow, Photo } from './home/Photo';
 import { MOMENTS } from './home/moments';
+import { framing, frameSizes, type Size } from './home/mosaic';
 import { PhoneHero } from './home/PhoneHero';
 import { usePhone } from './home/usePhone';
 import { HomeNewsletter, HomeNewsletterPopup } from './home/HomeNewsletter';
-import { PHOTOS, type PhotoName } from './home/photos';
+import type { PhotoName } from './home/photos';
 import { startScene } from './home/scene';
 import './home/home.css';
 
 // Mosaïque (ordinateur ; le téléphone a la sienne, voir PhoneHero) : photo,
-// vitesse (L, M, S), opacité, puis gauche (vw), haut (vh) et largeur (vw). Le
-// dernier champ garde les proportions d'origine ; sinon le cadre est vertical (0,77).
-type Tile = readonly [PhotoName, 'L' | 'M' | 'S', number, number, number, number, true?];
-const MOSAIC: readonly Tile[] = [
-  ['bonne-nouvelle-salon-clair', 'M', 0.38, 40.9, -21.4, 13],
-  ['place-des-vosges', 'L', 1, 67, 13, 26, true],
-  ['equipe-ordinateur', 'M', 1, 3, 15, 13],
-  ['table-carreaux', 'M', 1, 28.4, 10, 12.6, true],
-  ['chaises-ambre', 'S', 1, 18.6, 25, 6.6],
-  ['bonne-nouvelle-cuisine', 'M', 1, 43.5, 35, 13],
-  ['salle-chaises-jaunes', 'M', 1, 2, 52, 13],
-  ['duo-canape', 'M', 1, 18, 60, 13],
-  ['grande-table', 'M', 1, 62, 58, 13],
-  ['rooftop', 'M', 1, 80, 55, 16.9, true],
-  ['cour-pavee', 'S', 0.35, 86, 82, 8.6, true],
-  ['escalier', 'S', 0.35, 22, 112, 6.6],
-  ['duplex-cuisine', 'M', 1, 30, 128, 13],
-  ['atelier', 'S', 0.35, 86, 140, 6.6],
-  ['salon-table-rose', 'L', 1, 48, 170, 20],
+// taille, vitesse (L, M, S), puis gauche (vw) et haut (vh).
+const WIDTH = { L: 23.5, M: 15.5, S: 7.5 };
+const MOSAIC: readonly (readonly [PhotoName, Size, 'L' | 'M' | 'S', number, number])[] = [
+  ['place-des-vosges', 'L', 'L', 73.5, 14],
+  ['bonne-nouvelle-cuisine', 'M', 'M', 42.3, 11],
+  ['table-carreaux', 'M', 'M', 4, 15],
+  ['duo-canape', 'M', 'M', 11.5, 61],
+  ['chaises-ambre', 'S', 'S', 26.5, 12],
+  ['bonne-nouvelle-salon-clair', 'S', 'S', 62, 25],
+  ['salle-chaises-jaunes', 'S', 'S', 88, 74],
+  ['grande-table', 'M', 'M', 63, 87],
+  ['rooftop', 'S', 'S', 29, 112],
+  ['equipe-ordinateur', 'L', 'M', 2, 114],
+  ['salon-table-rose', 'L', 'M', 74, 142],
 ];
 
 // Fichiers officiels recolorés en bleu nuit (public/images/logos/bleu-nuit).
@@ -115,20 +111,15 @@ export default function HomeV2() {
         {phone ? <PhoneHero /> : (
         <section id="hero">
           <div className="stage" id="stage">
-            {MOSAIC.map(([name, speed, opacity, left, top, width, natural]) => (
+            {MOSAIC.map(([name, size, speed, left, top]) => (
               <Photo
                 key={name}
                 name={name}
                 className="m"
-                sizes={`${width}vw`}
+                sizes={frameSizes(name, WIDTH[size])}
                 data-s={speed}
-                data-o={opacity}
-                style={{
-                  left: `${left}vw`,
-                  top: `${top}vh`,
-                  width: `${width}vw`,
-                  ...(natural && { aspectRatio: `${PHOTOS[name].w}/${PHOTOS[name].h}` }),
-                }}
+                data-o={size === 'S' ? 0.45 : 1}
+                style={{ left: `${left}vw`, top: `${top}vh`, width: `calc(var(--u)*${WIDTH[size]})`, objectPosition: framing(name) }}
               />
             ))}
 

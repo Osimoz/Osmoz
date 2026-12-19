@@ -63,10 +63,10 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho .pill.line{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}.ho .pill.line:hover{background:var(--navy);color:#fff}
 .ho .va .all{padding:2vh 2vw 16vh 20.1vw}.ho .va .all .pill{min-height:62px;padding:0 2.2em;font-size:clamp(16px,1.25vw,21px)}
 /* Scène épinglée : mosaïque → photo qui grandit → « Pour quels moments » */
-.ho #hero{position:relative;height:585vh}   /* la scène se libère dès la fin de la section sombre */
+.ho #hero{position:relative;height:585vh;--u:min(1vw,1.6vh)}   /* la scène se libère dès la fin de la section sombre */
 .ho .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
-.ho .m{position:absolute;height:auto;aspect-ratio:.77;object-fit:cover;will-change:transform,opacity}
-.ho .title{will-change:opacity;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:var(--hero);white-space:nowrap;z-index:5;pointer-events:none}
+.ho .m,.ho .mmg img{position:absolute;height:auto;aspect-ratio:.77;object-fit:cover;will-change:transform,opacity}
+.ho .title{will-change:opacity;position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font-size:var(--hero);white-space:nowrap;z-index:5;pointer-events:none}
 .ho .title{text-shadow:0 0 1px #fff,0 0 12px rgba(255,255,255,.95),0 0 28px rgba(255,255,255,.85),0 0 56px rgba(255,255,255,.6)}   /* halo blanc : titre lisible par-dessus les photos */
 .ho .zoom{position:absolute;inset:0;z-index:8}
 /* La photo qui grandit : une fenêtre (.win) mise à l'échelle, avec la photo compensée à l'intérieur. Transform et opacity seulement. */
@@ -182,8 +182,8 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
   .ho .vr{display:block;padding:4vh 5vw 12vh}
   .ho .nw{display:block;padding:10vh 5vw 12vh}.ho .nw .fr{height:58vh;margin-bottom:6vh}.ho .nw .fr.nlimg{height:auto;width:min(100%,calc(70vh*1054/1492));margin:0 auto 6vh}.ho .nw h2{font-size:var(--hero)}.ho .nw .sub,.ho .nw .msg{max-width:none}
   .ho .nw form{flex-direction:column;align-items:stretch;padding:2vw;gap:2vw}.ho .nw input{padding:.8em 3vw}
-  .ho .jr .ln{font-size:7.4vw;padding-left:5vw}.ho .jr .ln.c{padding-left:14vw}.ho .jr .bot{display:block;margin:8vh 5vw 0}.ho .jr .bot .pill{margin-top:4vh}
-  .ho .hw{padding:4vh 5vw 14vh}.ho .hw .etapes{margin-left:0;padding-top:0}.ho .hw ol{display:block}.ho .hw .line{display:none}.ho .hw li{opacity:1!important;margin-bottom:8vh}.ho .hw li:before{display:none}.ho .hw p{max-width:none}
+  .ho .jr .ln{font-size:7.4vw;padding-left:9vw}.ho .jr .ln.c{padding-left:13vw}.ho .jr .bot{display:block;margin:8vh 5vw 0}.ho .jr .bot .pill{margin-top:4vh}
+  .ho .hw{padding:4vh 5vw 14vh}.ho .hw .etapes{margin-left:0;padding:0 0 0 34px}.ho .hw ol{display:block}.ho .hw .line{left:4px;right:auto;top:8px;bottom:0;width:1px;height:auto}.ho .hw .line i{transform-origin:top;transform:scaleY(0)}.ho .hw li{margin-bottom:8vh;will-change:transform,opacity}.ho .hw li:last-child{margin-bottom:0}.ho .hw li:before{left:-34px;top:8px}.ho .hw p{max-width:none}
   .ho .fn h2{font-size:var(--hero);padding:0 4vw}.ho .fn .fr{height:70vh}
 }
 @media (prefers-reduced-motion:reduce){.ho .rv,.ho .clipin{transition:none;opacity:1;transform:none}}
@@ -221,7 +221,7 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho.ho .va .all .pill{font-size:clamp(16px,1.35vw,22px)}
 .ho.ho .vr .more{margin-top:3.2vh}
 /* sous le titre de la mosaïque : une ligne, centrée, avec une brume blanche très douce pour rester lisible sur les photos */
-.ho.ho .hcta{gap:clamp(26px,3vw,52px);top:calc(50% + var(--hero)*.96 + 1.4vh)}
+.ho.ho .hcta{gap:clamp(26px,3vw,52px);top:calc(54% + var(--hero)*.96 + 1.4vh)}
 .ho.ho .hcta:before{content:"";position:absolute;inset:2px -20px;background:rgba(255,255,255,.74);filter:blur(11px);border-radius:30px;z-index:-1}
 .ho.ho .hcta .pill{text-shadow:0 0 2px #fff,0 0 8px rgba(255,255,255,.9)}
 /* « Réserver » : toujours là, fin et clair */
@@ -261,31 +261,31 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho #hero.tel{height:auto;background:#fff}
 .ho .tel{--sv:1vh}
 @supports (height:1svh){.ho .tel{--sv:1svh}}
-.ho .mm1{position:relative;height:min(var(--sv)*100,190vw);min-height:540px}
-.ho .mm1>img,.ho .mmg img{position:absolute;height:auto}
+.ho #hero.tel{--u:min(1vw,(var(--sv)*50 - 160px)/51)}   /* tailles des photos : réduites sur un écran court */
+.ho .mm{position:relative;height:calc(var(--sv)*100)}
 .ho .mmt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
 .ho .mmt h1{font-size:min(8.2vw,38px);white-space:nowrap}
 .ho .mmt .motto{font-size:16px;line-height:1.3;margin:10px 0 12px}
 .ho.ho .mmt .pill{font-size:16px}
-.ho .mm{position:relative;height:calc(var(--sv)*166);--u:min(1vw,var(--sv)*.5625)}
-/* le groupe occupe le deuxième écran, entier, entre l'en-tête et le bouton */
-.ho .mmg{position:absolute;left:0;right:0;top:calc(var(--sv)*150 - var(--u)*52 - 10px);height:calc(var(--u)*105)}
-.ho .mm img{will-change:transform,opacity}
-.ho .mmk{height:calc(100vh + 319vh)}   /* écran fixe + durée de la scène (phoneScene.ts) */
-.ho .tel .stage{background:none}   /* laisse voir le bas du groupe de photos */
-.ho .tel .win{height:100%;transform-origin:50% 50%;transform:scale(.5);opacity:0;will-change:transform,opacity}
-.ho .tel .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* les photos, dans la page : elles défilent avec elle */
+.ho .mmg{position:absolute;left:0;right:0;top:0;height:calc(var(--sv)*200);overflow:hidden}
+.ho .mmk{position:relative;height:350vh}   /* écran fixe + durée de la scène (phoneScene.ts) */
+.ho .tel .stage{background:none}   /* laisse voir les photos autour de celle qui s'ouvre */
+.ho .tel .win{height:100%}
+.ho .tel .win :is(.bg0,.bgm){position:absolute;left:0;top:0}
+.ho .tel .bg0{max-width:none;transform-origin:0 0;will-change:transform}
+.ho .tel .bgm{width:100%;height:112%;object-fit:cover}
 .ho .tel .bgm{opacity:0;will-change:opacity}
 .ho .tel .dk{opacity:0;will-change:opacity}
-.ho .tel .dk .rule{left:12vw;right:38vw;top:calc(var(--sv)*50)}
+.ho .tel .dk .rule{transform-origin:0 0;will-change:transform;left:12vw;right:38vw;top:calc(var(--sv)*50)}
 .ho .tel .dk :is(.n,.w){top:calc(var(--sv)*50);font-size:12px}.ho .tel .dk .n{left:5vw}.ho .tel .dk .w{right:5vw}
-.ho .mo1{position:absolute;left:5vw;right:5vw;top:0;height:calc(var(--sv)*100);will-change:transform,opacity}
+.ho .mo1{position:absolute;left:5vw;right:5vw;top:0;height:calc(var(--sv)*100)}.ho .mo1>*{opacity:0;will-change:transform,opacity}
 .ho .mo1 h3{position:absolute;left:0;right:0;bottom:calc(50% + 22px);font-size:min(8.2vw,38px);line-height:1.1;text-wrap:balance}
 .ho .mo1 p{position:absolute;left:0;top:calc(50% + 24px);max-width:21em;font-size:16px;line-height:1.45}
 
 @media (max-width:760px){
-  /* textes et photos apparaissent en fondu ; le mouvement vient du défilement */
-  .ho .rv,.ho .clipin{transform:none;transition:opacity .8s ease}
+  .ho .rv,.ho .clipin{transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .ho .va :is(.rv,.clipin){transform:none;transition:opacity .8s ease}   /* les lieux : fondu seul, leurs photos glissent avec le défilement */
   /* Les deux lieux : deux photos décalées, du blanc entre elles, la grande alternée */
   .ho .vr{padding:5vw 5vw 30vw}
   .ho .vr .fr{width:55vw;height:73vw;will-change:translate}.ho .vr.r .fr{margin-left:auto}
@@ -296,12 +296,12 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
   .ho.ho .cta{translate:0 calc(-1*var(--nlp,0px));transition:opacity .2s,translate .4s cubic-bezier(.2,.7,.2,1),background-color .3s,border-color .3s}
   .ho.ho .cta.away:not(:focus-visible){opacity:0;pointer-events:none}
   /* Newsletter : bandeau fin en bas ; la mention s'ouvre quand on touche le champ */
-  .ho.ho .nlp{left:0;right:0;bottom:0;width:auto;display:block;padding:12px 5vw calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px -12px rgba(1,20,42,.18)}
+  .ho.ho .nlp{left:0;right:0;bottom:0;width:auto;display:block;padding:9px 5vw calc(3px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px -12px rgba(1,20,42,.18)}
   .ho.ho .nlp.on{transition-delay:.3s}   /* le bouton « Réserver » se lève d'abord */
   .ho.ho .nlp .bd{padding:0}.ho.ho .nlp :is(.k,.ds){display:none}
-  .ho.ho .nlp h2{font-size:15px;margin:0;padding-right:40px}
-  .ho.ho .nlp .x{top:0;right:calc(5vw - 14px);width:44px;height:40px;background:none;box-shadow:none;color:var(--navy)}.ho.ho .nlp .x svg{width:11px;height:11px}
+  .ho.ho .nlp h2{font-size:14px;margin:0;padding-right:40px}
+  .ho.ho .nlp .x{top:-4px;right:calc(5vw - 14px);width:44px;height:38px;background:none;box-shadow:none;color:var(--navy)}.ho.ho .nlp .x svg{width:11px;height:11px}
   .ho.ho .nlp form{flex-direction:row;align-items:center;gap:14px;margin:0}
-  .ho.ho .nlp input{flex:1;width:auto;font-size:16px;padding:8px 0}
+  .ho.ho .nlp input{flex:1;width:auto;font-size:16px;padding:5px 0}
   .ho.ho .nlp .msg{display:none;font-size:11px;margin:6px 0}.ho.ho .nlp:focus-within .msg,.ho.ho .nlp .msg:is(.err,.ok){display:block}
 }

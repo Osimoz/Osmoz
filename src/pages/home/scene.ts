@@ -1,5 +1,6 @@
 // Animations de l'accueil, pilotées par le défilement.
 // Le haut de page du téléphone est dans phoneScene.ts ; la suite est commune.
+import { FRAME } from './mosaic';
 import { phoneScene } from './phoneScene';
 
 type Vis={el:HTMLElement;on?:boolean};
@@ -12,7 +13,7 @@ const kf=(t:number,P:Keys)=>{if(t<=P[0][0])return P[0][1];for(let i=1;i<P.length
 
 // Temps de la vidéo ↔ défilement : 1 seconde de vidéo = une demi-hauteur d'écran
 const UNIT=.5;
-const GW:Keys=[[1,.153],[1.25,.35],[1.5,.6],[1.75,.71],[2,.75],[2.25,.87],[2.5,1]];   // largeur de la photo qui grandit
+const GW:Keys=[[1.25,.35],[1.5,.6],[1.75,.71],[2,.75],[2.25,.87],[2.5,1]];   // largeur de la photo qui grandit
 const GT:Keys=[[1,.35],[1.25,.265],[1.5,.162],[1.75,.116],[2,.1],[2.25,.054],[2.5,0]]; // son bord haut
 const GH:Keys=[[1.25,.9],[1.5,1.05],[2.5,1.3]];                                        // sa hauteur (dépasse en bas)
 const SPEED={L:57,M:46,S:39,G:57};                                                // vh par seconde de vidéo
@@ -41,25 +42,30 @@ const vis=(o:Vis,on:boolean)=>{if(o.on!==on){o.on=on;o.el.style.visibility=on?''
 /* Défilement natif du navigateur. Une seule boucle, qui ne lit que scrollY.
       Toutes les mesures sont prises dans measure() (chargement, redimensionnement) et gardées en mémoire.
       On n'anime que transform et opacity, sans transition CSS par-dessus. */
-const tiles=qa('.m').map(el=>({el,s:el.dataset.s as keyof typeof SPEED,o:+el.dataset.o!}));
+const tiles=qa('.m').map(el=>({el,s:el.dataset.s as keyof typeof SPEED,o:+el.dataset.o!,x:0,w:0}));
 const tel=phone?phoneScene(HERO):null;
 const ts=tel?[]:kids(row).map(el=>({el,x:0})),tx=tel?[]:kids($('txt')).map(el=>({el})),bg=qa('.bgm').map(el=>({el}));
 const pars=(tel?[]:qa('[data-par]'))   // téléphone : voir flo
   .filter(e=>+e.dataset.par!&&!e.closest('.fn')).map(el=>({el,k:+el.dataset.par!,box:el.parentElement!,y:0,h:0}));
 const flo=tel&&!reduce?[...qa('.vr .fr').map(el=>({el,k:.05,box:el,y:0,h:0})),...qa('.vr .sm').map(el=>({el,k:-.09,box:el,y:0,h:0}))]:[];   // téléphone : les deux photos de chaque lieu glissent en sens inverse
-const mxs=(tel?[]:qa('[data-mx]')).map(el=>({el,k:+el.dataset.mx!,box:el,y:0,h:0}));
+const mxs=qa('[data-mx]').map(el=>({el,k:+el.dataset.mx!*(tel?1.5:1),box:el,y:0,h:0}));
 const fnf=one('.fn .fr'),fni=one('.fn .fr img');
 const dsecs=qa('.dsec').map(box=>({box,y:0,h:0}));
 const rbs=one('.rb'),cds=qa('.rb .cd').map(el=>({el}));
 const hwo=one('.hw ol'),hwl=one('.hw .line i'),hwi=qa('.hw li');
-const G={W:0,V:0,H:0,mob:false,hd:0,cw:0,gr:2/3,gw:0},L={w:0};
+let hwt:number[]=[];
+const G={W:0,V:0,H:0,mob:false,hd:0,cw:0,gr:2/3,gw:0,w0:0,l:0,r:0},L={w:0};
 const rib={box:rbs,y:0,h:0},how={box:hwo,y:0,h:0},fin={box:fnf,y:0,h:0},herB={box:HERO,y:0,h:0};
 const place=(o:Placed)=>{let y=0,e:HTMLElement|null=o.box;while(e){y+=e.offsetTop;e=e.offsetParent as HTMLElement|null}o.y=y;o.h=o.box.offsetHeight};   // position hors transform
 let dirty=true,last=-1;
 function measure(){
   G.W=DOC.clientWidth;G.V=innerHeight;G.H=stage.offsetHeight;G.mob=G.W<=760;G.hd=hd.offsetHeight/2;
   [...pars,...flo,...mxs,...dsecs,rib,how,fin,herB].forEach(place);
-  G.cw=cds[0].el.offsetWidth;if(tel){tel.measure(herB.y,G.H);texts();dirty=true;return}
+  G.cw=cds[0].el.offsetWidth;hwt=hwi.map(li=>li.offsetTop);if(tel){tel.measure(herB.y,G.H);texts();dirty=true;return}
+  tiles.forEach(o=>{o.x=o.el.offsetLeft;o.w=o.el.offsetWidth});
+  // de chaque côté, les photos encore visibles pendant l'ouverture s'écartent d'un même pas : leurs distances restent les mêmes
+  G.l=G.r=0;for(const o of tiles){const c=o.x+o.w/2-G.W/2;if(Math.abs(c)<.04*G.W||o.el.offsetTop+o.el.offsetHeight<1.25*SPEED[o.s]*G.H/100)continue;if(c<0)G.l=Math.max(G.l,o.x+o.w);else G.r=Math.max(G.r,G.W-o.x)}
+  G.w0=Math.min(...tiles.filter(o=>o.o===1).map(o=>o.w));   // la photo qui grandit part de la taille moyenne
   ts.forEach(o=>o.x=o.el.offsetLeft);L.w=rule.offsetWidth;
   G.gr=gi.naturalWidth/gi.naturalHeight||2/3;
   G.gw=Math.max(G.W,1.3*G.H*G.gr);for(const e of [gi,gf]){e.style.width=G.gw+'px';e.style.height=G.gw/G.gr+'px'}
@@ -71,7 +77,8 @@ function texts(){
   const w=cta.offsetWidth/2+20,mid=G.W/2,found:[number,number][]=[],range=document.createRange();gap=parseFloat(getComputedStyle(cta).bottom);
   for(const el of document.querySelectorAll('.ho :is(h2,h3,p,a,form,.badge,.ln,.n,.pills):not(#hero *,.nlp *,.cta,.full *,#hd *,.fr),.ho-pied :is(p,a,button)')){
     range.selectNodeContents(el);const all=el.tagName==='FORM'?[el.getBoundingClientRect()]:[...range.getClientRects()];
-    for(const r of all)if(r.height&&r.right>mid-w&&r.left<mid+w)found.push([r.top+scrollY,r.bottom+scrollY])}
+    const late=el.closest('.rv:not(.on)')&&!el.closest('.va')?28:0;   // pas encore apparu : 28 px plus bas que sa place (home.css)
+    for(const r of all)if(r.height&&r.right>mid-w&&r.left<mid+w)found.push([r.top+scrollY-late,r.bottom+scrollY])}
   zones=[];for(const z of found.sort((a,b)=>a[0]-b[0])){const l=zones[zones.length-1];if(l&&z[0]-l[1]<96)l[1]=Math.max(l[1],z[1]);else zones.push(z)}}
 
 let act=-1;
@@ -79,17 +86,19 @@ function hero(Y:number){
   const H=G.H,W=G.W,t=Math.max(0,(Y-herB.y)/(UNIT*H));
   if(t>M0+4*MD+2.2)return;
   // 1. Mosaïque : chaque photo monte à sa vitesse ; elles pâlissent quand la photo du centre grandit
-  const fade=kf(t,[[1.2,1],[1.75,.45]]),on=t<2.6;
-  for(const m of tiles){vis(m,on);if(on){m.el.style.transform=`translate3d(0,${-t*SPEED[m.s]*H/100}px,0)`;m.el.style.opacity=`${m.o*fade}`}}
-  // 2. Titre : pâlit puis s'efface
-  const to=(1-.55*clamp((t-.3)/.2))*(1-clamp((t-.55)/.25));title.style.opacity=`${to}`;
-  const bo=1-clamp((t-.45)/.3);vis(hb,bo>0);hcta.style.opacity=`${bo}`;   // les boutons s'effacent avec le titre
+  // 2. Titre : s'efface avant que les photos n'arrivent dans sa zone
+  const to=1-smooth((t-.12)/.3);title.style.opacity=`${to}`;
+  const bo=1-smooth((t-.08)/.3);vis(hb,bo>0);hcta.style.opacity=`${bo}`;   // les boutons s'effacent avec le titre
   // 3. La photo du centre grandit : une fenêtre mise à l'échelle, et la photo compensée à l'intérieur (jamais déformée)
-  const r=1/.77;let w:number,y:number,h:number;
-  if(t<1){w=.153*W;y=(.92-t*SPEED.G/100)*H;h=w*r}
-  else{w=kf(t,GW)*W;y=kf(t,GT)*H;h=t<1.25?mix(.153*W*r,.9*H,(t-1)/.25):kf(t,GH)*H}
-  const x=W/2-w/2+(1-clamp((t-1)/1.5))*-.003*W,sx=w/W,sy=h/(1.3*H);
+  const r=1/FRAME;let w:number,y:number,h:number;
+  if(t<1){w=G.w0;y=(.92-t*SPEED.G/100)*H;h=w*r}
+  else{w=t<1.25?mix(G.w0,GW[0][1]*W,(t-1)/.25):kf(t,GW)*W;y=kf(t,GT)*H;h=t<1.25?mix(G.w0*r,.9*H,(t-1)/.25):kf(t,GH)*H}
+  const x=W/2-w/2,sx=w/W,sy=h/(1.3*H);
   win.style.transform=`matrix(${sx},0,0,${sy},${x},${y})`;
+  // Les autres photos s'écartent vers les côtés à mesure qu'elle s'ouvre, juste assez pour lui laisser la place
+  const fade=kf(t,[[1.2,1],[1.75,.45]]),on=t<2.6,soft=.03*W,push=(v:number)=>soft*Math.log(1+Math.exp((v+.02*W)/soft)),away=(i:number)=>push(i-x)-push(i-(W-G.w0)/2),dl=-away(G.l),dr=away(G.r);
+  for(const m of tiles){vis(m,on);if(on){const c=m.x+m.w/2-W/2,dx=Math.abs(c)<.04*W?0:c<0?dl:dr;
+    m.el.style.transform=`translate3d(${dx}px,${-t*SPEED[m.s]*H/100}px,0)`;m.el.style.opacity=`${m.o*fade}`}}
   const s=Math.max(w,h*G.gr)/G.gw,iw=G.gw*s,ih=iw/G.gr;
   // deux exemplaires : le petit pour la mosaïque, et un déjà dessiné en pleine taille pour l'agrandissement (rien à redécoder en route)
   const m=`matrix(${s/sx},0,0,${s/sy},${(w-iw)*.5/sx},${(h-ih)*.62/sy})`;
@@ -99,8 +108,8 @@ function hero(Y:number){
   veil.style.opacity=`${kf(t,[[1.1,0],[1.5,.46],[2,.66]])}`;
   // 4. Lignes fines : suivent les bords de la photo
   lines.style.opacity=`${kf(t,[[1.35,0],[1.6,1]])}`;
-  const dr=x+w-W,lw=w-(W-L.w);
-  num.style.transform=`translate3d(${x}px,-50%,0)`;word.style.transform=`translate3d(${dr}px,-50%,0)`;vert.style.transform=`translate3d(${dr}px,0,0)`;
+  const de=x+w-W,lw=w-(W-L.w);
+  num.style.transform=`translate3d(${x}px,-50%,0)`;word.style.transform=`translate3d(${de}px,-50%,0)`;vert.style.transform=`translate3d(${de}px,0,0)`;
   rule.style.transform=`translate3d(${x}px,0,0) scaleX(${Math.max(0,lw/L.w)})`;
   // 5. Les quatre moments : titre, texte et photo partagent le même poids, calculé sur le défilement
   const pan=-.27*H*clamp((t-M0)/(4*MD));
@@ -140,9 +149,12 @@ function fx(Y:number){const H=G.V,near=(o:Placed)=>o.y+o.h>Y-H&&o.y<Y+2*H;
   for(const o of mxs)if(near(o))o.el.style.transform=`translate3d(${(o.y-Y+o.h/2-H/2)/H*o.k*G.W/100}px,0,0)`;
   // La photo finale s'ouvre : une fenêtre qui s'élargit, la photo compensée ne change pas de taille
   if(near(fin)){const q=mix(G.mob?.72:.44,1,smooth((H-fin.y+Y)/(H*1.05))),p=clamp((fin.y-Y+fin.h/2-H/2)/H,-1.2,1.2);
-    fnf.style.transform=`scaleX(${q})`;fni.style.transform=`translate3d(0,${tel?0:-p*.06*H}px,0) scaleX(${1/q})`}
+    fnf.style.transform=`scaleX(${q})`;fni.style.transform=`translate3d(0,${-p*.06*H}px,0) scaleX(${1/q})`}
   // Comment ça marche : la ligne se trace, chaque étape s'éclaire quand elle l'atteint
   if(near(how)&&!G.mob){const p=clamp((H*.85-how.y+Y)/(H*.6));hwl.style.transform=`scaleX(${p})`;for(let k=0;k<hwi.length;k++)hwi[k].style.opacity=`${.28+.72*clamp((p-k/3)/.14)}`}
+  // Téléphone : la même, à la verticale ; chaque étape glisse en place quand la ligne l'atteint
+  if(near(how)&&G.mob){const p=clamp((H*.74-how.y+Y)/how.h);hwl.style.transform=`scaleY(${p})`;
+    hwi.forEach((li,k)=>{const q=smooth((p*how.h-hwt[k])/(H*.14));li.style.opacity=`${.22+.78*q}`;li.style.transform=`translate3d(0,${((1-q)*18).toFixed(1)}px,0)`})}
 }
 let aw0=false,bar=0,dk0:boolean|null=null,cd0:boolean|null=null,lt=0,raf=0;
 function header(Y:number){const y=Y+G.hd,h=tel?tel.covers(Y,G.hd):(Y-herB.y)/(UNIT*G.H)>2.4&&herB.y+herB.h>y,on=(h||dsecs.some(s=>s.y<y&&s.y+s.h>y));if(on!==dk0){dk0=on;hd.classList.toggle('dark',on)}
