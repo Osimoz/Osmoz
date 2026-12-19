@@ -15,6 +15,7 @@ export const home = {
   hero: {
     title: 'Vos lieux. Votre journée.',
     cta: 'Voir les disponibilités',
+    book: 'Réserver votre journée',
   },
   spacesSection: {
     kicker: 'Nos espaces',

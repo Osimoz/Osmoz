@@ -58,7 +58,7 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho .cta:hover{background:var(--accent)}.ho .cta.inv{background:#fff;color:var(--navy)}.ho .cta.inv:hover{background:var(--accent);color:#fff}
 .ho .cta svg{width:.7em;height:.7em}
 /* Boutons d'arrivée, sous le titre : le principal plein, le second en blanc. Fonds opaques : lisibles sur toutes les photos */
-.ho .hcta{position:absolute;z-index:6;left:50%;top:calc(50% + var(--hero)*.96 + 3.2vh);transform:translateX(-50%);display:flex;gap:12px;will-change:opacity}
+.ho .hcta{position:absolute;z-index:9;left:50%;top:calc(50% + var(--hero)*.96 + 3.2vh);transform:translateX(-50%);display:flex;gap:12px;will-change:opacity}
 .ho .pill.big{min-height:54px;padding:0 1.8em;font-size:clamp(15px,1.12vw,19px);font-weight:500;justify-content:center}
 .ho .pill.line{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}.ho .pill.line:hover{background:var(--navy);color:#fff}
 .ho .va .all{padding:2vh 2vw 16vh 20.1vw}.ho .va .all .pill{min-height:62px;padding:0 2.2em;font-size:clamp(16px,1.25vw,21px)}
@@ -68,7 +68,7 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho .m,.ho .mmg img{position:absolute;height:auto;aspect-ratio:.77;object-fit:cover;will-change:transform,opacity}.ho .mmg img{aspect-ratio:.75}
 .ho .title{will-change:opacity;position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font-size:var(--hero);white-space:nowrap;z-index:5;pointer-events:none}
 .ho .title{text-shadow:0 0 1px #fff,0 0 12px rgba(255,255,255,.95),0 0 28px rgba(255,255,255,.85),0 0 56px rgba(255,255,255,.6)}   /* halo blanc : titre lisible par-dessus les photos */
-.ho .zoom{position:absolute;inset:0;z-index:8}
+.ho .zoom{position:absolute;inset:0;z-index:8;pointer-events:none}   /* ne contient aucun lien : laisse passer les clics */
 /* La photo qui grandit : une fenêtre (.win) mise à l'échelle, avec la photo compensée à l'intérieur. Transform et opacity seulement. */
 .ho .win{position:absolute;left:0;top:0;width:100%;height:130vh;overflow:hidden;transform-origin:0 0;will-change:transform}
 .ho .win #gi,.ho .win #gf{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}
@@ -225,7 +225,7 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho.ho .hcta:before{content:"";position:absolute;inset:2px -20px;background:rgba(255,255,255,.74);filter:blur(11px);border-radius:30px;z-index:-1}
 .ho.ho .hcta .pill{text-shadow:0 0 2px #fff,0 0 8px rgba(255,255,255,.9)}
 /* « Réserver » : toujours là, fin et clair */
-.ho.ho .cta,.ho.ho .cta.inv{min-height:40px;padding:0 1.5em;gap:.7em;background:var(--navy);color:#fff;border:1px solid var(--navy);font:400 clamp(13px,.95vw,16px)/1 var(--f-text);box-shadow:0 6px 18px -10px rgba(1,20,42,.4);transition:background-color .3s,border-color .3s}
+.ho.ho .cta,.ho.ho .cta.inv{min-height:45px;padding:0 1.5em;gap:.7em;background:var(--navy);color:#fff;border:1px solid var(--navy);font:400 clamp(14.5px,1.07vw,18px)/1 var(--f-text);box-shadow:0 6px 18px -10px rgba(1,20,42,.4);transition:background-color .3s,border-color .3s}
 .ho.ho .cta.inv{border-color:rgba(255,255,255,.6)}
 .ho.ho .cta:is(:hover,:focus-visible),.ho.ho .cta.inv:is(:hover,:focus-visible){background:var(--accent);color:#fff;border-color:var(--accent)}
 .ho.ho .cta svg{width:.62em;height:.62em;stroke-width:1.2}
@@ -238,7 +238,7 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho.ho .nlp input{flex:none;width:100%;border:0;border-bottom:1px solid rgba(1,20,42,.4);background:none;border-radius:0;padding:10px 0;min-width:0}.ho.ho .nlp input:focus{border-color:var(--navy)}.ho.ho .nlp button.go{font-size:14px}
 @media (max-width:760px){
   .ho.ho .va .all .pill{width:auto}
-  .ho.ho .cta,.ho.ho .cta.inv{min-height:44px;font-size:14px}
+  .ho.ho .cta,.ho.ho .cta.inv{min-height:49px;font-size:15.5px}
   .ho.ho .nw form{flex-direction:row;align-items:center;gap:14px}.ho.ho .nw input{padding:.8em 0}
 }
 @media (max-width:760px){

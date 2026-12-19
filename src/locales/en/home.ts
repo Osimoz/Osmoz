@@ -15,6 +15,7 @@ export const home: HomeDictionary = {
   hero: {
     title: 'Your spaces. Your day.',
     cta: 'Check availability',
+    book: 'Book your day',
   },
   spacesSection: {
     kicker: 'Our spaces',

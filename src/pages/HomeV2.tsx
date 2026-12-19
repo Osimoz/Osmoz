@@ -260,7 +260,7 @@ export default function HomeV2() {
         <div className="tband" />
 
         <Link className="cta" to={p('/reservation')}>
-          {t.nav.book}
+          {h.hero.book}
           <svg viewBox="0 0 10 10" stroke="currentColor" aria-hidden="true"><path d="M5 0v10M0 5h10" /></svg>
         </Link>
         <HomeNewsletterPopup />

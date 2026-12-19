@@ -34,8 +34,8 @@ const FIRST: readonly Tile[] = [
   ['duo-canape', 'M', -0.04, 72, below(1)],
   ['equipe-ordinateur', 'M', -0.07, 8, below(14, 0.1)],
   ['salon-table-rose', 'S', -0.09, 82, below(31, 0.4)],
-  ['atelier', 'S', -0.13, 17, below(45, 0.6)],
-  ['chaises-ambre', 'S', -0.14, 71, below(51, 1)],
+  ['atelier', 'S', -0.13, 4, below(45, 0.6)],
+  ['chaises-ambre', 'S', -0.14, 86, below(51, 1)],
 ];
 
 // Quelques-unes plus bas, qui s'écartent pendant que la photo du milieu s'ouvre.
