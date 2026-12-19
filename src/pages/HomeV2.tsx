@@ -1,42 +1,37 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
 import { Arrow, Photo } from './home/Photo';
+import { MOMENTS } from './home/moments';
+import { PhoneHero } from './home/PhoneHero';
+import { usePhone } from './home/usePhone';
 import { HomeNewsletter, HomeNewsletterPopup } from './home/HomeNewsletter';
 import { PHOTOS, type PhotoName } from './home/photos';
 import { startScene } from './home/scene';
 import './home/home.css';
 
-// Mosaïque : photo, vitesse (L, M, S), opacité, puis gauche (vw), haut (vh) et
-// largeur (vw) sur ordinateur, et les mêmes sur téléphone. Le dernier champ
-// garde les proportions d'origine ; sinon le cadre est vertical (0,77).
-type Tile = readonly [PhotoName, 'L' | 'M' | 'S', number, number, number, number, number, number, number, true?];
+// Mosaïque (ordinateur ; le téléphone a la sienne, voir PhoneHero) : photo,
+// vitesse (L, M, S), opacité, puis gauche (vw), haut (vh) et largeur (vw). Le
+// dernier champ garde les proportions d'origine ; sinon le cadre est vertical (0,77).
+type Tile = readonly [PhotoName, 'L' | 'M' | 'S', number, number, number, number, true?];
 const MOSAIC: readonly Tile[] = [
-  ['bonne-nouvelle-salon-clair', 'M', 0.38, 40.9, -21.4, 13, 56, -14, 30],
-  ['place-des-vosges', 'L', 1, 67, 13, 26, 38, 9, 58, true],
-  ['equipe-ordinateur', 'M', 1, 3, 15, 13, 4, 10, 28],
-  ['table-carreaux', 'M', 1, 28.4, 10, 12.6, 4, 32.5, 25, true],
-  ['chaises-ambre', 'S', 1, 18.6, 25, 6.6, 12, 86, 17],
-  ['bonne-nouvelle-cuisine', 'M', 1, 43.5, 35, 13, 35, 40, 30],
-  ['salle-chaises-jaunes', 'M', 1, 2, 52, 13, 2, 62, 28],
-  ['duo-canape', 'M', 1, 18, 60, 13, 68, 62, 30],
-  ['grande-table', 'M', 1, 62, 58, 13, 36, 66, 28],
-  ['rooftop', 'M', 1, 80, 55, 16.9, 68, 33, 28, true],
-  ['cour-pavee', 'S', 0.35, 86, 82, 8.6, 72, 87, 22, true],
-  ['escalier', 'S', 0.35, 22, 112, 6.6, 10, 104, 17],
-  ['duplex-cuisine', 'M', 1, 30, 128, 13, 30, 126, 30],
-  ['atelier', 'S', 0.35, 86, 140, 6.6, 8, 140, 17],
-  ['salon-table-rose', 'L', 1, 48, 170, 20, 48, 168, 44],
-];
-
-// Une photo de fond par moment, dans l'ordre de t.home.moments.items.
-const MOMENTS: readonly [PhotoName, string][] = [
-  ['equipe-ordinateur', '50% 38%'],
-  ['salon-table-rose', '50% 62%'],
-  ['grande-table', '50% 62%'],
-  ['coulisses-shooting', '50% 45%'],
+  ['bonne-nouvelle-salon-clair', 'M', 0.38, 40.9, -21.4, 13],
+  ['place-des-vosges', 'L', 1, 67, 13, 26, true],
+  ['equipe-ordinateur', 'M', 1, 3, 15, 13],
+  ['table-carreaux', 'M', 1, 28.4, 10, 12.6, true],
+  ['chaises-ambre', 'S', 1, 18.6, 25, 6.6],
+  ['bonne-nouvelle-cuisine', 'M', 1, 43.5, 35, 13],
+  ['salle-chaises-jaunes', 'M', 1, 2, 52, 13],
+  ['duo-canape', 'M', 1, 18, 60, 13],
+  ['grande-table', 'M', 1, 62, 58, 13],
+  ['rooftop', 'M', 1, 80, 55, 16.9, true],
+  ['cour-pavee', 'S', 0.35, 86, 82, 8.6, true],
+  ['escalier', 'S', 0.35, 22, 112, 6.6],
+  ['duplex-cuisine', 'M', 1, 30, 128, 13],
+  ['atelier', 'S', 0.35, 86, 140, 6.6],
+  ['salon-table-rose', 'L', 1, 48, 170, 20],
 ];
 
 // Fichiers officiels recolorés en bleu nuit (public/images/logos/bleu-nuit).
@@ -57,10 +52,11 @@ const SPACES = [
 export default function HomeV2() {
   const { lang, t, p } = useLocale();
   const h = t.home;
+  const phone = usePhone();
   const page = useRef<HTMLDivElement>(null);
 
-  // Relancé au changement de langue : les textes, donc les mesures, changent.
-  useEffect(() => (page.current ? startScene(page.current) : undefined), [lang]);
+  // Relancé au changement de langue ou de format : les mesures changent.
+  useEffect(() => (page.current ? startScene(page.current, phone) : undefined), [lang, phone]);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -116,25 +112,23 @@ export default function HomeV2() {
 
       <div className="ho" ref={page}>
         {/* ── Mosaïque, photo qui grandit, « Pour quels moments » ── */}
+        {phone ? <PhoneHero /> : (
         <section id="hero">
           <div className="stage" id="stage">
-            {MOSAIC.map(([name, speed, opacity, left, top, width, mLeft, mTop, mWidth, natural]) => (
+            {MOSAIC.map(([name, speed, opacity, left, top, width, natural]) => (
               <Photo
                 key={name}
                 name={name}
                 className="m"
-                sizes={`(max-width:760px) ${mWidth}vw, ${width}vw`}
+                sizes={`${width}vw`}
                 data-s={speed}
                 data-o={opacity}
                 style={{
                   left: `${left}vw`,
                   top: `${top}vh`,
                   width: `${width}vw`,
-                  '--ml': `${mLeft}vw`,
-                  '--mt': `${mTop}vh`,
-                  '--mw': `${mWidth}vw`,
                   ...(natural && { aspectRatio: `${PHOTOS[name].w}/${PHOTOS[name].h}` }),
-                } as CSSProperties}
+                }}
               />
             ))}
 
@@ -178,6 +172,7 @@ export default function HomeV2() {
             </div>
           </div>
         </section>
+        )}
 
         {/* ── Ruban des marques : deux passages, le second est décoratif ── */}
         <section className="rb" aria-label={h.logos.kicker}>

@@ -1,4 +1,7 @@
 // Animations de l'accueil, pilotées par le défilement.
+// Le haut de page du téléphone est dans phoneScene.ts ; la suite est commune.
+import { phoneScene } from './phoneScene';
+
 type Vis={el:HTMLElement;on?:boolean};
 type Placed={box:HTMLElement;y:number;h:number};
 type Keys=[number,number][];
@@ -24,7 +27,7 @@ const NS=100,SX=new Float32Array(NS+1),SY=new Float32Array(NS+1),SZ=new Float32A
 const crv=(a:number,b:number,c:number,d:number,t:number)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
 
 /** Lance les animations de la page ; renvoie la fonction qui les arrête. */
-export function startScene(page:HTMLElement):()=>void{
+export function startScene(page:HTMLElement,phone:boolean):()=>void{
 const DOC=document.documentElement;
 const $=(id:string)=>document.getElementById(id)!;
 const hd=$('hd'),HERO=$('hero'),stage=$('stage'),title=$('title'),win=$('win'),gi=$('gi') as HTMLImageElement,gf=$('gf') as HTMLImageElement,veil=$('veil'),bgw=$('bgw'),lines=$('lines'),row=$('row'),num=$('num'),hcta=$('hcta');
@@ -39,9 +42,11 @@ const vis=(o:Vis,on:boolean)=>{if(o.on!==on){o.on=on;o.el.style.visibility=on?''
       Toutes les mesures sont prises dans measure() (chargement, redimensionnement) et gardées en mémoire.
       On n'anime que transform et opacity, sans transition CSS par-dessus. */
 const tiles=qa('.m').map(el=>({el,s:el.dataset.s as keyof typeof SPEED,o:+el.dataset.o!}));
-const ts=kids(row).map(el=>({el,x:0})),tx=kids($('txt')).map(el=>({el})),bg=qa('.bgm').map(el=>({el}));
-const pars=qa('[data-par]').filter(e=>+e.dataset.par!&&!e.closest('.fn')).map(el=>({el,k:+el.dataset.par!,box:el.parentElement!,y:0,h:0}));
-const mxs=qa('[data-mx]').map(el=>({el,k:+el.dataset.mx!,box:el,y:0,h:0}));
+const tel=phone?phoneScene(HERO):null;
+const ts=tel?[]:kids(row).map(el=>({el,x:0})),tx=tel?[]:kids($('txt')).map(el=>({el})),bg=qa('.bgm').map(el=>({el}));
+const pars=(tel?[]:qa('[data-par]'))   // téléphone : pas de parallaxe, les photos suivent le doigt
+  .filter(e=>+e.dataset.par!&&!e.closest('.fn')).map(el=>({el,k:+el.dataset.par!,box:el.parentElement!,y:0,h:0}));
+const mxs=(tel?[]:qa('[data-mx]')).map(el=>({el,k:+el.dataset.mx!,box:el,y:0,h:0}));
 const fnf=one('.fn .fr'),fni=one('.fn .fr img');
 const dsecs=qa('.dsec').map(box=>({box,y:0,h:0}));
 const rbs=one('.rb'),cds=qa('.rb .cd').map(el=>({el}));
@@ -53,7 +58,8 @@ let dirty=true,last=-1;
 function measure(){
   G.W=DOC.clientWidth;G.V=innerHeight;G.H=stage.offsetHeight;G.mob=G.W<=760;G.hd=hd.offsetHeight/2;
   [...pars,...mxs,...dsecs,rib,how,fin,herB].forEach(place);
-  G.cw=cds[0].el.offsetWidth;ts.forEach(o=>o.x=o.el.offsetLeft);L.w=rule.offsetWidth;
+  G.cw=cds[0].el.offsetWidth;if(tel){tel.measure(herB.y,G.H);dirty=true;return}
+  ts.forEach(o=>o.x=o.el.offsetLeft);L.w=rule.offsetWidth;
   G.gr=gi.naturalWidth/gi.naturalHeight||2/3;
   G.gw=Math.max(G.W,1.3*G.H*G.gr);for(const e of [gi,gf]){e.style.width=G.gw+'px';e.style.height=G.gw/G.gr+'px'}
   dirty=true}
@@ -98,7 +104,7 @@ function hero(Y:number){
     vis(tx[k],q>0);tx[k].el.style.opacity=`${q*first}`}
   // la rangée suit le défilement en continu : elle dérive lentement quand un titre est en place, et glisse entre deux
   const v=(t-M0)/MD-.5,S=trv(1)+trv(2)+trv(3),P=S*.92+clamp(v,-.8,3.5)*.08,k=clamp(Math.floor(P),0,2);
-  row.style.transform=`translate3d(${(G.mob?.06:.18)*W-mix(ts[k].x,ts[k+1].x,P-k)}px,0,0)`;
+  row.style.transform=`translate3d(${.18*W-mix(ts[k].x,ts[k+1].x,P-k)}px,0,0)`;
   const i=clamp(Math.floor((t-M0)/MD),0,3);if(i!==act){act=i;num.textContent='0'+(i+1)}
 }
 const giv:Vis={el:gi},hb:Vis={el:hcta};let warm=false;
@@ -123,19 +129,19 @@ function fx(Y:number){const H=G.V,near=(o:Placed)=>o.y+o.h>Y-H&&o.y<Y+2*H;
   for(const o of mxs)if(near(o))o.el.style.transform=`translate3d(${(o.y-Y+o.h/2-H/2)/H*o.k*G.W/100}px,0,0)`;
   // La photo finale s'ouvre : une fenêtre qui s'élargit, la photo compensée ne change pas de taille
   if(near(fin)){const q=mix(G.mob?.72:.44,1,smooth((H-fin.y+Y)/(H*1.05))),p=clamp((fin.y-Y+fin.h/2-H/2)/H,-1.2,1.2);
-    fnf.style.transform=`scaleX(${q})`;fni.style.transform=`translate3d(0,${-p*.06*H}px,0) scaleX(${1/q})`}
+    fnf.style.transform=`scaleX(${q})`;fni.style.transform=`translate3d(0,${tel?0:-p*.06*H}px,0) scaleX(${1/q})`}
   // Comment ça marche : la ligne se trace, chaque étape s'éclaire quand elle l'atteint
   if(near(how)&&!G.mob){const p=clamp((H*.85-how.y+Y)/(H*.6));hwl.style.transform=`scaleX(${p})`;for(let k=0;k<hwi.length;k++)hwi[k].style.opacity=`${.28+.72*clamp((p-k/3)/.14)}`}
 }
 let dk0:boolean|null=null,cd0:boolean|null=null,lt=0,raf=0;
-function header(Y:number){const y=Y+G.hd,h=(Y-herB.y)/(UNIT*G.H)>2.4&&herB.y+herB.h>y,on=(h||dsecs.some(s=>s.y<y&&s.y+s.h>y));if(on!==dk0){dk0=on;hd.classList.toggle('dark',on)}
+function header(Y:number){const y=Y+G.hd,h=tel?tel.covers(Y,G.hd):(Y-herB.y)/(UNIT*G.H)>2.4&&herB.y+herB.h>y,on=(h||dsecs.some(s=>s.y<y&&s.y+s.h>y));if(on!==dk0){dk0=on;hd.classList.toggle('dark',on)}
   // le bouton « Réserver » prend un contour blanc sur les fonds sombres, pour rester bien visible partout
-  const b=Y+G.V-50,hc=(Y-herB.y)/(UNIT*G.H)>1.5&&herB.y+herB.h>b,c=(hc||dsecs.some(s=>s.y<b&&s.y+s.h>b));if(c!==cd0){cd0=c;cta.classList.toggle('inv',c)}}
+  const b=Y+G.V-50,hc=tel?tel.covers(Y,G.V-50):(Y-herB.y)/(UNIT*G.H)>1.5&&herB.y+herB.h>b,c=(hc||dsecs.some(s=>s.y<b&&s.y+s.h>b));if(c!==cd0){cd0=c;cta.classList.toggle('inv',c)}}
 function frame(n:number){raf=requestAnimationFrame(frame);
   const Y=scrollY,d=Math.min(.05,(n-lt)/1000);lt=n;
   const rb=rib.y<Y+G.V+60&&rib.y+rib.h>Y-60;
   if(rb)ribbon(Y,d);
-  if(Y!==last||dirty){hero(Y);fx(Y);header(Y);last=Y;dirty=false}
+  if(Y!==last||dirty){if(tel)tel.draw(Y);else hero(Y);fx(Y);header(Y);last=Y;dirty=false}
 }
 measure();raf=requestAnimationFrame(frame);
 
@@ -143,13 +149,14 @@ measure();raf=requestAnimationFrame(frame);
 const stop=new AbortController(),{signal}=stop,watchers:{disconnect():void}[]=[];
 let timer=0,warmTimer=0;
 const again=()=>{clearTimeout(timer);timer=window.setTimeout(measure,80)};
-addEventListener('resize',again,{signal});document.fonts.ready.then(again);gi.addEventListener('load',measure,{signal});
+// téléphone : la barre d'adresse qui se replie change la hauteur, pas la mise en page ; on ne remesure pas en plein défilement
+addEventListener('resize',()=>{if(!tel||DOC.clientWidth!==G.W)again()},{signal});document.fonts.ready.then(again);gi?.addEventListener('load',measure,{signal});
 {const o=new ResizeObserver(again);o.observe(document.body);watchers.push(o)}   // une image ou un texte change la hauteur de la page : on remesure une fois
 
 // Images : celles du ruban et des moments arrivent après le premier affichage, et sont décodées à l'avance
 const wake=(list:HTMLImageElement[])=>Promise.all(list.map(i=>{const {srcset,src}=i.dataset;if(srcset)i.srcset=srcset;if(src)i.src=src;return i.decode().catch(()=>{})}));
 // (photos des moments : dessinées une première fois de façon invisible, pour que la carte graphique les ait prêtes avant le défilement)
-const onLoad=async()=>{measure();await wake([gf,...qa('.bgm') as HTMLImageElement[]]);if(signal.aborted)return;warm=true;dirty=true;warmTimer=window.setTimeout(()=>{warm=false;dirty=true},900)};
+const onLoad=async()=>{measure();await wake(qa('#gf,.bg0,.bgm') as HTMLImageElement[]);if(signal.aborted||tel)return;warm=true;dirty=true;warmTimer=window.setTimeout(()=>{warm=false;dirty=true},900)};
 if(document.readyState==='complete')onLoad();else addEventListener('load',onLoad,{signal,once:true});
 // Photos plus bas : chargées en différé, décodées avant d'entrer à l'écran
 {const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=e.target as HTMLImageElement;o.unobserve(i);i.loading='eager';i.decode().catch(()=>{})}}),{rootMargin:'1600px'});qa('img[loading=lazy]').forEach(i=>o.observe(i));watchers.push(o)}
