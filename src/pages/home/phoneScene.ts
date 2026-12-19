@@ -2,13 +2,16 @@
 // « Pour quels moments ». Le défilement reste natif : on ne fait que lire sa position.
 // Distances en hauteurs d'écran à partir du moment où la scène se fixe en haut de l'écran.
 const FRAME = 0.75; // format des photos de la mosaïque
-const OPEN = 0.16; // la photo commence à grandir
-const FULL = 1; // plein écran
-const FIRST = 1.13; // premier moment en place
-const EACH = 0.46; // défilement par moment
-const TURN = 0.15; // part du défilement où un titre chasse l'autre
-const END = 2.8; // la scène se libère (voir .mmk)
+const OPEN = 0.1; // la photo commence à grandir
+const FULL = 0.64; // plein écran
+const FIRST = 0.9; // premier moment en place
+const EACH = 0.38; // défilement par moment
+const TURN = 0.16; // part du défilement où un titre chasse l'autre
+const END = 2.2; // la scène se libère (voir .mmk)
 const PHOTO = 2 / 3; // proportions de la photo centrale
+
+/** Arrêts du défilement, un par swipe : la photo ouverte, puis chacun des quatre moments. */
+export const STOPS = [FULL, ...[0, 1, 2, 3].map((k) => FIRST + k * EACH + 0.12)];
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -48,6 +51,14 @@ export function phoneScene(hero: HTMLElement) {
   };
 
   return {
+    /** Position de l'étape suivante (`way` 1) ou précédente (-1), ou rien si le geste sort de la scène. `enter` : depuis la mosaïque. */
+    step(y: number, way: number): { to: number; enter: boolean } | undefined {
+      const d = (y - top) / height;
+      const enter = d < STOPS[0] - 0.03;
+      if ((enter && way < 0) || d > STOPS[4] + 0.03) return;
+      const next = way > 0 ? STOPS.find((s) => s > d + 0.03) : STOPS.filter((s) => s < d - 0.03).pop();
+      return next === undefined ? undefined : { to: top + next * height, enter };
+    },
     /** Le plein écran couvre-t-il cette position (px depuis le haut de l'écran) ? */
     covers(y: number, at: number) {
       const { w, h } = frame((y - top) / height);
@@ -98,7 +109,7 @@ export function phoneScene(hero: HTMLElement) {
       const cover = Math.max(height, width / PHOTO);
       const s = Math.max(w / (cover * PHOTO), h / cover);
       centre.style.transform = `matrix(${s / sx},0,0,${s / sy},${(w - cover * PHOTO * s) / 2 / sx},${(h - cover * s) / 2 / sy})`;
-      veil.style.opacity = `${0.66 * smooth((d - FULL + 0.04) / (FIRST - FULL))}`;
+      veil.style.opacity = `${0.66 * smooth((d - FULL) / (FIRST - FULL))}`;
       const start = smooth((d - FULL) / (FIRST - FULL));
       lines.style.opacity = `${start}`;
       rule.style.transform = `scaleX(${start})`;

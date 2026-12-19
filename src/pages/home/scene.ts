@@ -180,6 +180,25 @@ const again=()=>{clearTimeout(timer);timer=window.setTimeout(measure,80)};
 addEventListener('resize',()=>{if(!tel||DOC.clientWidth!==G.W)again();else{G.V=innerHeight;dirty=true}},{signal});document.fonts.ready.then(again);gi?.addEventListener('load',measure,{signal});
 {const o=new ResizeObserver(again);o.observe(document.body);watchers.push(o)}   // une image ou un texte change la hauteur de la page : on remesure une fois
 
+// Téléphone : un swipe ouvre la photo (elle suit le doigt, puis finit de s'ouvrir), puis un swipe par moment, jamais deux.
+// Pour sortir de la scène, et partout ailleurs, le défilement reste celui du téléphone.
+if(tel){let x0=0,y0=0,from=0,dy=0,goal:number|undefined,to=0,anim=0,mode:''|'step'|'follow'|'free'='';
+  const done=()=>{cancelAnimationFrame(anim);goal=undefined;DOC.style.scrollSnapType=''};
+  const hold=()=>{cancelAnimationFrame(anim);DOC.style.scrollSnapType='none'};
+  const go=(y:number,ms:number)=>{hold();goal=y;const s=scrollY,t0=performance.now();
+    const run=(t:number)=>{const k=reduce?1:Math.min(1,Math.max(0,(t-t0)/ms));scrollTo(0,s+(y-s)*(1-(1-k)**3));if(k<1)anim=requestAnimationFrame(run);else done()};anim=requestAnimationFrame(run)};
+  const drop=()=>{if(mode==='follow')go(dy>10?to:from,650);mode=''};
+  addEventListener('touchstart',e=>{if(e.touches.length>1){drop();mode='free';return}mode='';x0=e.touches[0].clientX;y0=e.touches[0].clientY},{signal,passive:true});
+  HERO.addEventListener('touchmove',e=>{const dx=e.touches[0].clientX-x0;dy=y0-e.touches[0].clientY;
+    if(!mode){if(!dx&&!dy)return;
+      const next=e.cancelable&&Math.abs(dy)>=Math.abs(dx)?tel.step(goal??scrollY,Math.sign(dy)):undefined;
+      if(!next){mode='free';if(goal!==undefined)done()}
+      else if(next.enter){mode='follow';from=scrollY;to=next.to;goal=undefined;hold()}
+      else{mode='step';go(next.to,480)}}
+    if(mode==='follow')scrollTo(0,Math.min(to,Math.max(from,from+dy)));
+    if(mode!=='free'&&e.cancelable)e.preventDefault()},{signal,passive:false});
+  for(const n of ['touchend','touchcancel'])addEventListener(n,drop,{signal,passive:true});
+  signal.addEventListener('abort',done)}
 // Images : celles du ruban et des moments arrivent après le premier affichage, et sont décodées à l'avance
 const wake=(list:HTMLImageElement[])=>Promise.all(list.map(i=>{const {srcset,src}=i.dataset;if(srcset)i.srcset=srcset;if(src)i.src=src;return i.decode().catch(()=>{})}));
 // (photos des moments : dessinées une première fois de façon invisible, pour que la carte graphique les ait prêtes avant le défilement)

@@ -269,7 +269,9 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho.ho .mmt .pill{font-size:16px}
 /* les photos, dans la page : elles défilent avec elle */
 .ho .mmg{position:absolute;left:0;right:0;top:0;height:calc(var(--sv)*200);overflow:hidden}
-.ho .mmk{position:relative;height:380vh;pointer-events:none}   /* écran fixe + durée de la scène (phoneScene.ts) */
+.ho .mmk{position:relative;height:320vh;pointer-events:none}   /* écran fixe + durée de la scène (phoneScene.ts) */
+html:has(#hero.tel){scroll-snap-type:y proximity}   /* un élan s'arrête à l'entrée de la scène (photo ouverte, ou dernier moment en remontant) ; entre les deux, voir scene.ts */
+.ho .stop{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
 .ho .tel .stage{background:none}   /* laisse voir les photos autour de celle qui s'ouvre */
 .ho .tel .win{height:100%}
 .ho .tel .win :is(.bg0,.bgm){position:absolute;left:0;top:0}

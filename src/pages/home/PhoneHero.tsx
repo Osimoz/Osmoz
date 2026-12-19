@@ -5,6 +5,7 @@ import { Arrow, Photo } from './Photo';
 import { framing, frameSizes, type Size } from './mosaic';
 import type { PhotoName } from './photos';
 import { MOMENTS } from './moments';
+import { STOPS } from './phoneScene';
 
 // Taille (en --u, au plus 1 % de la largeur) : trois tailles, un seul format (3:4).
 // Les sept photos principales sont en L et M, les autres en S, estompées.
@@ -80,6 +81,9 @@ export function PhoneHero() {
 
       {/* La photo centrale : une photo de la mosaïque, qui grandit jusqu'au plein écran. */}
       <div className="mmk">
+        {[STOPS[0], STOPS[4]].map((d) => (
+          <i key={d} className="stop" style={{ top: `${d * 100}vh` }} />
+        ))}
         <div className="stage" id="stage">
           <div className="win" id="win">
             <Photo name="photo-centrale" className="bg0" sizes="max(100vw, 67vh)" cap={1200} later />
