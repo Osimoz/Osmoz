@@ -104,6 +104,13 @@ function renderPage(template, block, lang = 'fr') {
   return template.replace(SEO_RE, block).replace(HTML_LANG_RE, `<html lang="${lang}">`);
 }
 
+// L'accueil a ses propres polices (src/pages/home/home.css) : on précharge
+// celles-là, et non celles du reste du site.
+const homeFonts = (html) =>
+  html
+    .replace('/fonts/besley-latin.woff2', '/fonts/inter-titres-latin.woff2')
+    .replace('/fonts/schibsted-grotesk-latin.woff2', '/fonts/roboto-latin.woff2');
+
 async function writeRoute(path, html) {
   // Fichiers PLATS pour éviter la redirection slash final de Netlify :
   //   "/"        → dist/index.html
@@ -160,7 +167,7 @@ async function main() {
 
   // 1) Routes marketing (seo-config.json) : une page par langue qui a un
   //    chemin ET des meta (les routes sans meta EN ne sont pas pré-rendues en EN).
-  for (const route of Object.values(config.routes)) {
+  for (const [key, route] of Object.entries(config.routes)) {
     for (const lang of ['fr', 'en']) {
       const path = route.path?.[lang];
       const meta = route[lang];
@@ -180,7 +187,8 @@ async function main() {
         robots: route.robots ?? 'index, follow',
         alternates,
       });
-      written.push(await writeRoute(path, renderPage(template, block, lang)));
+      const html = renderPage(template, block, lang);
+      written.push(await writeRoute(path, key === 'home' ? homeFonts(html) : html));
       if (!isNoindex(route.robots)) sitemap.push({ loc: url, alternates });
     }
   }
