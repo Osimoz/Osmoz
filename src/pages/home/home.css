@@ -261,17 +261,17 @@ body.mo .ho .hd{color:var(--navy)}body.mo .ho .hd .logo{filter:none}body.mo .ho 
 .ho #hero.tel{height:auto;background:#fff}
 .ho .tel{--sv:1vh}
 @supports (height:1svh){.ho .tel{--sv:1svh}}
-.ho #hero.tel{--u:min(1vw,(var(--sv)*50 - 146px)/55);--up:max(0px,var(--sv)*50 - 146px - var(--u)*55);--down:max(0px,var(--sv)*50 - 104px - var(--u)*66)}   /* tailles des photos : réduites sur un écran court */
-.ho .mm{position:relative;z-index:1;height:calc(var(--sv)*50 + 96px + var(--u)*21.3 - 50vh)}   /* place la photo du milieu juste sous les liens */
-.ho .mmt{position:absolute;left:0;right:0;top:calc(var(--sv)*50);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+/* --c : milieu du titre et des liens ; --h : hauteur d'une grappe ; --a, --b : haut de chaque grappe */
+.ho #hero.tel{--c:calc(var(--sv)*50 + 27px);--h:clamp(110px,calc(var(--sv)*50 - 138px),74vw);--a:calc(var(--c) - 103px - var(--h));--b:calc(var(--c) + 97px);--p:min(45vw,calc(var(--h) - 66px))}   /* --p : hauteur de la photo qui s'ouvre, au-dessus du bouton « Réserver » */
+.ho .mm{position:relative;z-index:1;height:calc(var(--b) + var(--p)/2 - 50vh)}   /* place la photo du milieu dans la grappe du bas */
+.ho .mmt{position:absolute;left:0;right:0;top:var(--c);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
 .ho .mmt h1{font-size:min(8.2vw,38px);white-space:nowrap}
 .ho .mmt .motto{font-size:16px;line-height:1.3;margin:10px 0 12px}
 .ho.ho .mmt .pill{font-size:16px}
 /* les photos, dans la page : elles défilent avec elle */
 .ho .mmg{position:absolute;left:0;right:0;top:0;height:calc(var(--sv)*200);overflow:hidden}
-.ho .mmk{position:relative;height:320vh;pointer-events:none}   /* écran fixe + durée de la scène (phoneScene.ts) */
-html:has(#hero.tel){scroll-snap-type:y proximity}   /* un élan s'arrête à l'entrée de la scène (photo ouverte, ou dernier moment en remontant) ; entre les deux, voir scene.ts */
-.ho .stop{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
+.ho .mmk{position:relative;height:350vh;pointer-events:none}   /* écran fixe + durée de la scène (phoneScene.ts) */
+.ho .slot{position:absolute;visibility:hidden;top:var(--b);height:var(--p);width:max(27vw,calc(var(--p)*.75))}
 .ho .tel .stage{background:none}   /* laisse voir les photos autour de celle qui s'ouvre */
 .ho .tel .win{height:100%}
 .ho .tel .win :is(.bg0,.bgm){position:absolute;left:0;top:0}
