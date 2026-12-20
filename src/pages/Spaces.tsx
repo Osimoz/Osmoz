@@ -13,7 +13,7 @@ import './lieux/lieux.css';
 import { usePage } from './lieux/usePage';
 
 // Le bouton fixe ne recouvre jamais un nom, un prix ou un lien de la page.
-const GUARD = '.ho.esp [data-lieu] :is(h2,.inf,.pill,.badge), .ho.esp :is(.fil label,.raz,.ctl,.tete h1,.tete p,.jr .ln,.jr .bot p,.jr .bot a,.fn h2,.fn .k,.fn .pill,.aucun p,.aucun a), .ho-pied :is(a,p)';
+const GUARD = '.ho.esp [data-lieu] :is(h2,.inf,.pill,.badge), .ho.esp :is(.fil label,.raz,.ctl,.tete h1,.tete p,.quest h2,.quest .k,.quest .btn,.fn h2,.fn .k,.fn .pill,.aucun p,.aucun a), .ho-pied :is(a,p)';
 
 export default function Spaces() {
   const { lang, t, p } = useLocale();
@@ -22,8 +22,6 @@ export default function Spaces() {
   const [filters, setFilters] = useState<Filters>(NO_FILTER);
   const hero = useRef<HTMLElement>(null);
   usePage(page, lang);
-  // Le texte de fin de catalogue glisse sur deux lignes, comme sur l'accueil.
-  const cut = s.cta.title.lastIndexOf(' ', Math.ceil(s.cta.title.length * 0.62));
   const h = t.home;
   const abs = (frPath: string) => `https://osmoz-space.com${p(frPath)}`;
   const spacesBreadcrumbLd = {
@@ -93,16 +91,11 @@ export default function Spaces() {
 
         <Carrousel filters={filters} onChange={setFilters} hero={hero} />
 
-        {/* ── Deux lignes qui glissent l'une sur l'autre au défilement ── */}
-        <section className="jr">
-          <h2>
-            <span className="ln t" data-mx="-9">{s.cta.title.slice(0, cut)} </span>
-            <span className="ln t c" data-mx="8">{s.cta.title.slice(cut + 1)}</span>
-          </h2>
-          <div className="bot">
-            <p>{s.cta.kicker}</p>
-            <Link className="pill" to={p('/contact')}>{s.cta.button}<Arrow /></Link>
-          </div>
+        {/* ── Vous hésitez ? Contactez-nous ── */}
+        <section className="quest">
+          <p className="k">{s.cta.kicker}</p>
+          <h2 className="t rv">{s.cta.title}</h2>
+          <Link className="btn" to={p('/contact')}>{s.cta.contact}<Arrow /></Link>
         </section>
 
         {/* ── Prêt à sortir du bureau ? (la fin de l'accueil) ── */}

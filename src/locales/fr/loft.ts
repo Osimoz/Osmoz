@@ -37,6 +37,12 @@ export const loft = {
   configurationAlt: 'Loft Osmoz',
   amenities: ['Wifi haut débit', 'Écrans connectés', 'Machine à café en grains', 'Cuisine entièrement équipée', 'Sonorisation', 'Paperboard', 'Câble HDMI', 'Bar'],
   amenitiesOnDemand: ['Chef privé', 'Service traiteur', 'Activités team building', 'Atelier cuisine'],
+  plan: {
+    kicker: 'Plan',
+    title: "Plan de l'espace",
+    alt: 'Plan du Loft OSMOZ',
+    enlarge: 'Agrandir le plan',
+  },
   tarifs: [
     { label: 'Demi-journée', hours: '08h30 - 12h  ou  14h - 18h', price: '649€' },
     { label: 'Journée', hours: '08h30 - 18h30', price: '999€' },
@@ -57,6 +63,7 @@ export const loft = {
     duplex: { title: 'Le Duplex Haussmannien', location: 'Montmartre, Paris 2e', surface: '300 m²', capacity: '40 pers.' },
     penthouse: { title: 'Le Penthouse', location: 'La Défense, Puteaux', surface: '150 m²', capacity: '40 pers.' },
     bonneNouvelle: { title: 'Bonne Nouvelle', location: 'Bonne Nouvelle, Paris 9e', surface: '100 m²', capacity: '30 pers.' },
+    laPlace: { title: 'La Place', location: 'Le Marais, Paris 4e', surface: '155 m²', capacity: '60 pers.' },
   },
   jsonLd: {
     description: "Espace privatif de 110m² situé à deux pas de la Place des Vosges dans le Marais. Grande verrière lumineuse, ambiance contemporaine et chaleureuse. Idéal pour séminaires, réunions de direction, workshops, déjeuners d'affaires et tournages. Privatisation exclusive à la journée pour les entreprises.",

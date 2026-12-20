@@ -37,6 +37,9 @@ export interface VenueData {
   brochure: string;
   /** Absents : le lieu n'a pas encore de tarifs publiés. */
   price?: string;
+  /** Mention sous les tarifs et sur-titres, quand le lieu a les siens. */
+  pricingNote?: string;
+  kickers?: { configurations?: string; amenities?: string };
   tarifs?: readonly { label: string; hours: string; price: string }[];
   platforms?: readonly { name: string; url: string }[];
   access: { street: string; city: string; note?: string; transit: readonly { badge: string; station: string; detail: string }[]; map: string; mapTitle: string };
@@ -122,7 +125,7 @@ export function VenuePage({ d }: { d: VenueData }) {
           ))}
         </div>
         <div className="tx">
-          <p className="k">{v.configurations.kicker}</p>
+          <p className="k">{d.kickers?.configurations ?? v.configurations.kicker}</p>
           <h2 className="t">{v.configurations.title}</h2>
           <div className="ong">
             {d.configurations.map((x, i) => (
@@ -139,7 +142,7 @@ export function VenuePage({ d }: { d: VenueData }) {
       {/* ── Équipements, sur fond bleu nuit ── */}
       <section className="nuit dsec">
         <div className="tx">
-          <p className="k">{v.amenities.kicker}</p>
+          <p className="k">{d.kickers?.amenities ?? v.amenities.kicker}</p>
           <h2 className="t rv">{v.amenities.title}</h2>
           <div className="cols">
             <div>
@@ -187,7 +190,7 @@ export function VenuePage({ d }: { d: VenueData }) {
         <div className="hd3">
           <p className="k">{v.pricing.kicker}</p>
           <h2 className="t rv">{d.tarifs ? v.pricing.title : v.quote}</h2>
-          {d.tarifs && <p className="note">{v.pricing.note}</p>}
+          {d.tarifs && <p className="note">{d.pricingNote ?? v.pricing.note}</p>}
         </div>
         {d.tarifs && (
           <ul className="form">

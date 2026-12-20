@@ -47,6 +47,13 @@ export const duplex: DuplexDictionary = {
   amenitiesKicker: 'Everything’s taken care of',
   amenities: ['High-speed wifi', 'Connected screens', 'Bean-to-cup coffee machine', 'Fully equipped kitchen', 'HDMI cable', 'Flipchart', 'Modular spaces over 2 levels', 'Ventilation'],
   amenitiesOnDemand: ['Private chef', 'Catering', 'Team-building activities', 'Cooking workshop', 'Wine tasting'],
+  plan: {
+    kicker: 'Floor plan',
+    title: 'Floor plan',
+    alt: 'Floor plan of the OSMOZ Haussmann Duplex',
+    enlarge: 'Enlarge the floor plan',
+    floors: ['Ground floor', 'First floor'],
+  },
   tarifs: [
     { label: 'Half day', hours: '8:30am - 12pm  or  2pm - 6pm', price: '1,499 €' },
     { label: 'Full day', hours: '8:30am - 6:30pm', price: '2,499 €' },
@@ -70,6 +77,7 @@ export const duplex: DuplexDictionary = {
     loft: { title: 'Le Loft', location: 'Le Marais, Paris 3rd', surface: '110 m²', capacity: '25 people' },
     penthouse: { title: 'Le Penthouse', location: 'La Défense, Puteaux', surface: '150 m²', capacity: '40 people' },
     bonneNouvelle: { title: 'Bonne Nouvelle', location: 'Bonne Nouvelle, Paris 9th', surface: '100 m²', capacity: '30 people' },
+    laPlace: { title: 'La Place', location: 'Le Marais, Paris 4th', surface: '155 m²', capacity: '60 people' },
   },
   jsonLd: {
     description: 'Haussmann-style apartment of 300 m² over two floors in the heart of Paris’s 2nd arrondissement. Chic residential feel, wrought-iron staircase, period parquet. Ideal for off-sites, conferences, cocktail parties, executive dinners and team days for up to 40 people. Exclusive day hire for companies.',

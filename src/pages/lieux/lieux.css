@@ -78,8 +78,13 @@
 .ho.ho.ho.ho.ho .cat.range .carte.act .pill{color:var(--accent)}
 .ho.ho.ho.ho.ho .cat.range .carte.act .pill:after{transform:scaleX(1);transform-origin:left}
 .ho.ho .carte:focus-visible{outline-offset:8px}
-/* Fin de catalogue : les deux lignes de l'accueil, avec le texte de cette page */
-.ho.esp .jr .bot p{font-size:var(--txt)}
+/* Fin de catalogue : la question, puis le bouton plein, centrés */
+.ho .quest{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22vh var(--m) 24vh;background:#fff}
+.ho .quest .k{margin-bottom:2.6vh}
+.ho .quest h2.t{font-size:min(var(--big),56px);line-height:1.12;max-width:16em;text-wrap:balance}
+.ho .btn{display:inline-flex;align-items:center;justify-content:center;gap:.8em;min-height:56px;margin-top:6vh;padding:0 2.4em;border-radius:999px;background:var(--navy);color:#fff;border:1px solid var(--navy);font:400 clamp(15.5px,1.15vw,19px)/1 var(--f-text);box-shadow:0 6px 18px -10px rgba(1,20,42,.4);transition:background-color .3s,border-color .3s}
+.ho .btn:is(:hover,:focus-visible){background:var(--accent);border-color:var(--accent)}
+.ho .btn svg{width:1em;height:1em;transition:transform .3s}.ho .btn:hover svg{transform:translateX(4px)}
 
 /* ══════ Page d'un lieu ══════ */
 /* Ouverture */
@@ -190,7 +195,7 @@
   .ho .carte{flex-basis:76vw;transform-origin:50% 40%}
   .ho .cat.range .carte.act{transform:scale(1.04)}.ho .cat.range .carte:not(.act){opacity:.7}
   .ho .carte .nom{margin-top:16px}.ho.ho .carte h2.t{font-size:23px}.ho .carte .inf{font-size:15px}
-  .ho.esp .jr .ln{font-size:7vw}
+  .ho .quest{padding:14vh 6vw 16vh}.ho .quest h2.t{font-size:clamp(27px,7.8vw,36px)}.ho .btn{min-height:54px;font-size:16px;margin-top:4.5vh}
 
   .ho .ouv{height:calc(100svh - 66px)}.ho .ouv h1{font-size:clamp(38px,11vw,50px)}.ho .ouv ul{bottom:calc(5vh + 24px)}.ho .ouv li{padding:0 .9em}
   .ho .duo{display:flex;flex-direction:column;align-items:stretch}

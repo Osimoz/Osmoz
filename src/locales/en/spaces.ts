@@ -32,6 +32,7 @@ export const spaces: SpacesDictionary = {
     kicker: 'Turnkey private hire',
     title: 'Not sure which space is right for you?',
     button: 'Contact us',
+    contact: 'Contact us',
   },
   items: {
     loft: {

@@ -31,6 +31,7 @@ export const spaces = {
     kicker: 'Privatisation clé en main',
     title: 'Pas encore sûr de quel espace vous convient ?',
     button: 'Nous contacter',
+    contact: 'Contactez-nous',
   },
   items: {
     loft: {

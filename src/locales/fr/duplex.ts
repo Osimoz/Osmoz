@@ -47,6 +47,13 @@ export const duplex = {
   amenitiesKicker: 'Tout est prévu',
   amenities: ['Wifi haut débit', 'Écrans connectés', 'Machine à café en grains', 'Cuisine entièrement équipée', 'Câble HDMI', 'Paperboard', 'Espaces modulables sur 2 niveaux', 'Ventilation'],
   amenitiesOnDemand: ['Chef privé', 'Service traiteur', 'Activités team building', 'Atelier cuisine', 'Œnologie'],
+  plan: {
+    kicker: 'Plan',
+    title: "Plan de l'espace",
+    alt: 'Plan du Duplex Haussmannien OSMOZ',
+    enlarge: 'Agrandir le plan',
+    floors: ['Rez-de-chaussée', '1er étage'],
+  },
   tarifs: [
     { label: 'Demi-journée', hours: '08h30 - 12h  ou  14h - 18h', price: '1 499€' },
     { label: 'Journée', hours: '08h30 - 18h30', price: '2 499€' },
@@ -70,6 +77,7 @@ export const duplex = {
     loft: { title: 'Le Loft', location: 'Marais, Paris 3e', surface: '110 m²', capacity: '25 pers.' },
     penthouse: { title: 'Le Penthouse', location: 'La Défense, Puteaux', surface: '150 m²', capacity: '40 pers.' },
     bonneNouvelle: { title: 'Bonne Nouvelle', location: 'Bonne Nouvelle, Paris 9e', surface: '100 m²', capacity: '30 pers.' },
+    laPlace: { title: 'La Place', location: 'Le Marais, Paris 4e', surface: '155 m²', capacity: '60 pers.' },
   },
   jsonLd: {
     description: "Appartement haussmannien de 300m² sur deux étages au cœur du 2e arrondissement de Paris. Esprit résidentiel chic, escalier en ferronnerie, parquet ancien. Idéal pour séminaires, conférences, cocktails, dîners de direction et journées d'équipe jusqu'à 40 personnes. Privatisation exclusive à la journée pour les entreprises.",

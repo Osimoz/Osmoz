@@ -7,8 +7,8 @@ import { LANGS, ROUTE_KEYS, pathFor, type RouteKey } from './i18n/paths';
 
 import HomeV2 from './pages/HomeV2';
 import Spaces from './pages/Spaces';
-import LoftOsmozV2 from './pages/LoftOsmozV2';
-import DuplexOsmozV2 from './pages/DuplexOsmozV2';
+import Loft from './pages/Loft';
+import Duplex from './pages/Duplex';
 import PenthouseOsmoz from './pages/PenthouseOsmoz';
 import BonneNouvelle from './pages/BonneNouvelle';
 import BonneNouvellePresentation from './pages/BonneNouvellePresentation';
@@ -29,8 +29,8 @@ import LaPlace from './pages/LaPlace';
 const PAGES: Record<RouteKey, ReactElement> = {
   home: <HomeV2 />,
   spaces: <Spaces />,
-  loft: <LoftOsmozV2 />,
-  duplex: <DuplexOsmozV2 />,
+  loft: <Loft />,
+  duplex: <Duplex />,
   penthouse: <PenthouseOsmoz />,
   bonneNouvelle: <BonneNouvelle />,
   laPlace: <LaPlace />,
