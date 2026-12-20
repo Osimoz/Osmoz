@@ -1,29 +1,30 @@
 import { useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
 import { HomeNewsletterPopup } from './home/HomeNewsletter';
-import { Arrow } from './home/Photo';
+import { Arrow, Photo } from './home/Photo';
 import './home/home.css';
 import { BookButton } from './lieux/BookButton';
 import { Carrousel } from './lieux/Carrousel';
-import { Liste } from './lieux/Liste';
 import { NO_FILTER, type Filters } from './lieux/lieux';
 import './lieux/lieux.css';
 import { usePage } from './lieux/usePage';
 
 // Le bouton fixe ne recouvre jamais un nom, un prix ou un lien de la page.
-const GUARD = '.ho.esp [data-lieu] :is(h2,.inf,.pill,.badge), .ho.esp :is(.fil label,.raz,.ctl,.tete h1,.tete p,.fin h2,.fin p,.fin a,.aucun p,.aucun a), .ho-pied :is(a,p)';
+const GUARD = '.ho.esp [data-lieu] :is(h2,.inf,.pill,.badge), .ho.esp :is(.fil label,.raz,.ctl,.tete h1,.tete p,.jr .ln,.jr .bot p,.jr .bot a,.fn h2,.fn .k,.fn .pill,.aucun p,.aucun a), .ho-pied :is(a,p)';
 
 export default function Spaces() {
   const { lang, t, p } = useLocale();
   const s = t.spaces;
   const page = useRef<HTMLDivElement>(null);
   const [filters, setFilters] = useState<Filters>(NO_FILTER);
-  // Deux mises en page au choix, le temps de l'aperçu : /spaces et /spaces?variante=b.
-  const b = useSearchParams()[0].get('variante') === 'b';
-  usePage(page, lang + b);
+  const hero = useRef<HTMLElement>(null);
+  usePage(page, lang);
+  // Le texte de fin de catalogue glisse sur deux lignes, comme sur l'accueil.
+  const cut = s.cta.title.lastIndexOf(' ', Math.ceil(s.cta.title.length * 0.62));
+  const h = t.home;
   const abs = (frPath: string) => `https://osmoz-space.com${p(frPath)}`;
   const spacesBreadcrumbLd = {
     '@context': 'https://schema.org',
@@ -76,7 +77,6 @@ export default function Spaces() {
     ],
   };
 
-  const Catalogue = b ? Liste : Carrousel;
   return (
     <>
       <SEO route="spaces" />
@@ -84,17 +84,38 @@ export default function Spaces() {
         <script type="application/ld+json">{JSON.stringify(spacesBreadcrumbLd)}</script>
       </Helmet>
       <div className="ho esp" ref={page}>
-        <header className="tete">
+        {/* ── Ouverture : le titre, les photos des lieux éparpillées autour ── */}
+        <header className="tete" ref={hero}>
           <p className="k">{s.kicker}</p>
           <h1 className="t">{s.title}</h1>
           <p className="sub">{s.subtitle}</p>
         </header>
-        <Catalogue filters={filters} onChange={setFilters} />
-        <section className="fin dsec">
-          <p className="k">{s.cta.kicker}</p>
-          <h2 className="t rv">{s.cta.title}</h2>
-          <Link className="pill w" to={p('/contact')}>{s.cta.button}<Arrow /></Link>
+
+        <Carrousel filters={filters} onChange={setFilters} hero={hero} />
+
+        {/* ── Deux lignes qui glissent l'une sur l'autre au défilement ── */}
+        <section className="jr">
+          <h2>
+            <span className="ln t" data-mx="-9">{s.cta.title.slice(0, cut)} </span>
+            <span className="ln t c" data-mx="8">{s.cta.title.slice(cut + 1)}</span>
+          </h2>
+          <div className="bot">
+            <p>{s.cta.kicker}</p>
+            <Link className="pill" to={p('/contact')}>{s.cta.button}<Arrow /></Link>
+          </div>
         </section>
+
+        {/* ── Prêt à sortir du bureau ? (la fin de l'accueil) ── */}
+        <section className="fn dsec">
+          <p className="k">{h.finalCta.kicker}</p>
+          <h2 className="t rv">{h.finalCta.title}</h2>
+          <Link className="pill w" to={p('/reservation')}>{h.finalCta.cta}<Arrow /></Link>
+          <div className="fr">
+            <Photo name="jardin-penthouse" sizes="(max-width:760px) max(100vw, 117vh), max(100vw, 155vh)" loading="lazy" alt={h.photos.garden} />
+          </div>
+        </section>
+        <div className="tband" />
+
         <BookButton to="/reservation" guard={GUARD} always />
         <HomeNewsletterPopup />
       </div>

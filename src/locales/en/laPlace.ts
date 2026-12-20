@@ -4,7 +4,7 @@ import type { LaPlaceDictionary } from '../fr/laPlace';
 export const laPlace: LaPlaceDictionary = {
   name: 'La Place',
   location: 'Le Marais · Paris 4th',
-  heroAlt: 'La Place OSMOZ – the skylight room, Place des Vosges',
+  heroAlt: 'La Place OSMOZ – the lounge, Place des Vosges',
   pills: ['155 m²', '60 people seated', '80 people for a cocktail party'],
   stats: { surface: '155 m²', people: '60 people seated · 80 people for a cocktail party', address: '3 place des Vosges, 75004 Paris' },
   intro: {

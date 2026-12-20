@@ -3,7 +3,7 @@
 .ho:is(.esp,.lieu){--txt:clamp(15px,1.12vw,19px);--lin:#f4f1ed;--trait:rgba(1,20,42,.16);--m:4.4vw;background:#fff}
 .ho:is(.esp,.lieu) :is(button,select){font:inherit;color:inherit;background:none;border:0;border-radius:0;cursor:pointer}
 .ho:is(.esp,.lieu) :is(ul){list-style:none}
-.ho:is(.esp,.lieu) .k{color:var(--taupe-dark)}.ho:is(.esp,.lieu) .dsec .k,.ho.esp .fin .k{color:rgba(255,255,255,.72)}
+.ho:is(.esp,.lieu) .k{color:var(--taupe-dark)}.ho:is(.esp,.lieu) .dsec .k,.ho.esp .fn .k{color:rgba(255,255,255,.72)}
 .ho:is(.esp,.lieu) h2.t{font-size:min(var(--big),56px);text-wrap:balance}
 .ho .txt2{font-size:var(--txt);line-height:1.6;color:var(--taupe-dark);text-wrap:pretty}
 .ho .tgs{font-size:clamp(13px,.95vw,16px);line-height:1.5;color:var(--taupe-dark)}
@@ -24,12 +24,17 @@
 .ho.ho:is(.esp,.lieu) .cta.away:not(:focus-visible){opacity:0;pointer-events:none}
 
 /* ══════ Page « Espaces » ══════ */
-.ho .tete{display:grid;grid-template-columns:1fr minmax(0,25em);column-gap:5vw;align-items:baseline;align-items:last baseline;padding:calc(max(7.8vh,52px) + 4.4vh) var(--m) 5.6vh}
-.ho .tete .k{grid-column:1/-1;margin-bottom:2vh}
-.ho .tete h1{font-size:min(var(--hero),6.6vh,64px);line-height:1.05}
-.ho .tete .sub{font-size:var(--txt);line-height:1.5;color:var(--taupe-dark)}
+/* Ouverture : le titre au centre, les photos des lieux éparpillées autour (posées par useCards) */
+.ho .tete{position:relative;height:100vh;height:100svh;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:max(7.8vh,52px) 24vw 4vh}
+.ho .tete .k{margin-bottom:2.4vh}
+.ho .tete h1{font-size:min(var(--hero),7.4vh,5.2vw);line-height:1.05;text-wrap:balance}
+.ho .tete .sub{font-size:var(--txt);line-height:1.5;color:var(--taupe-dark);max-width:25em;margin-top:2.6vh;text-wrap:balance}
+.ho .tete>*{animation:monte .9s cubic-bezier(.2,.7,.2,1) both}.ho .tete h1{animation-delay:.08s}.ho .tete .sub{animation-delay:.2s}
+@keyframes monte{from{opacity:0;transform:translateY(26px)}}
 /* Une seule ligne : trois filtres de même largeur à gauche, compteur et flèches à droite */
-.ho .outils{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:0 var(--m)}
+.ho .cat{--o:1;position:relative;overflow-x:clip;padding-top:2vh}
+.ho .outils{position:sticky;top:max(7.8vh,52px);z-index:3;background:#fff;padding-block:10px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding-inline:var(--m);opacity:var(--o)}
+.ho .cat:not(.vu) .outils{pointer-events:none}
 .ho .fil{display:flex;align-items:flex-end;gap:clamp(20px,2.2vw,40px);min-width:0}
 .ho .fil label{position:relative;flex:none;width:clamp(150px,15.5vw,250px);font-size:13px;line-height:16px;color:var(--taupe-dark);border-bottom:1px solid var(--trait);transition:border-color .3s}
 .ho .fil label>span{display:block}
@@ -40,53 +45,41 @@
 .ho .outils .ctl{height:41px}
 .ho .aucun{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2vh;min-height:46vh}.ho .aucun p{font-size:min(var(--big),38px);max-width:16em;line-height:1.15}
 
-/* A. Le catalogue : défilement natif, libre. Fiches identiques, alignées en haut. */
+/* Le catalogue : défilement natif, libre. Fiches identiques, alignées en haut. */
 .ho .rangee,.ho .bande{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;position:relative;cursor:grab;-webkit-user-select:none;user-select:none}
 .ho :is(.rangee,.bande)::-webkit-scrollbar{display:none}.ho :is(.rangee,.bande).drag{cursor:grabbing}.ho :is(.rangee,.bande).drag *{pointer-events:none}
-/* la marge autour des fiches laisse la place à celle qui grossit au survol */
-.ho .rangee{--g:clamp(20px,2vw,36px);gap:var(--g);padding:max(4.4vh,30px) var(--m) max(9vh,64px);align-items:flex-start}
-.ho .rangee:after{content:"";flex:0 0 1px;margin-left:calc(-1*clamp(20px,2vw,36px))}
-.ho .carte{flex:0 0 var(--l,calc((100vw - 2*var(--m) - 2*var(--g))/3));display:block;min-width:0;position:relative;padding-bottom:10px;background:#fff;color:var(--navy);cursor:pointer;transition:transform .3s ease,opacity .3s ease,box-shadow .3s ease}
+/* Le fond qui vit : le nom du lieu actif, en très grand et très discret, derrière les fiches */
+.ho .scene{position:relative;padding-top:5.2vw}
+.ho .fond{position:absolute;left:var(--m);right:0;top:0;height:1.1em;font-size:11.5vw;line-height:1.1;letter-spacing:-.035em;white-space:nowrap;color:rgba(1,20,42,.1);pointer-events:none;opacity:var(--o);overflow:hidden}
+.ho .fond span{position:absolute;left:0;top:0;opacity:0;transform:translate3d(0,34%,0);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.ho .fond span.on{opacity:1;transform:none}
+/* la marge autour des fiches laisse la place à celle qui grossit */
+.ho .rangee{--g:clamp(20px,2vw,36px);gap:var(--g);padding:30px var(--m) max(9vh,64px);align-items:flex-start}
+.ho .rangee.libre{overflow:visible}   /* ouverture : les photos sortent de la rangée pour rejoindre le titre */
+.ho .rangee:after{content:"";flex:0 0 1px;margin-left:calc(-1*var(--g))}
+.ho .carte{flex:0 0 var(--l,calc((100vw - 2*var(--m) - 2*var(--g))/3));display:block;min-width:0;position:relative;padding-bottom:10px;color:var(--navy);cursor:pointer;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
 .ho .rangee.drag .carte{cursor:grabbing}
-.ho.ho :is(.carte,.lst li).out{opacity:0}
-.ho .carte .ph{display:block;overflow:hidden;aspect-ratio:3/4;background:#ece8e3}.ho .rangee[style*="--h"] .ph{aspect-ratio:auto;height:var(--h)}
-.ho .carte .ph img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.ho.ho :is(.carte).out{opacity:0}
+.ho .carte .ph{display:block;position:relative;z-index:1;overflow:hidden;aspect-ratio:3/4;background:#ece8e3;transform-origin:0 0;will-change:transform;transition:box-shadow .45s ease}.ho .rangee[style*="--h"] .ph{aspect-ratio:auto;height:var(--h)}
+.ho .carte .ph img{width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+/* à l'arrivée, les photos apparaissent l'une après l'autre */
+.ho .rangee.libre .ph img{animation:pose 1s cubic-bezier(.2,.7,.2,1) calc(.12s*var(--i,0) + .15s) both}
+@keyframes pose{from{opacity:0;transform:translateY(34px) scale(1.06)}}
+.ho .carte>:not(.ph){opacity:var(--o)}
 .ho .carte .nom{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:18px}
 .ho.ho .carte h2.t{font-size:clamp(20px,1.6vw,28px);line-height:1.15;text-wrap:initial}
 .ho .carte .inf{display:block;font-size:clamp(14px,1vw,16.5px);line-height:1.5;color:var(--taupe-dark);margin-top:6px}.ho .carte .inf.b{margin-top:0;color:var(--navy)}
 .ho .carte .pill{margin-top:4px}
-@media (hover:hover) and (min-width:761px){
-  .ho .carte:is(:hover,:focus-visible){transform:scale(1.055);z-index:2;box-shadow:0 34px 44px -30px rgba(1,20,42,.42)}
-  .ho .rangee:has(.carte:is(:hover,:focus-visible)) .carte:not(:hover,:focus-visible){opacity:.6}
-  .ho .carte:is(:hover,:focus-visible) .ph img{transform:scale(1.04)}
-  .ho.ho.ho.ho.ho .carte:is(:hover,:focus-visible) .pill,.ho.ho.ho.ho.ho .lst li a:is(:hover,:focus-visible) .pill{color:var(--accent)}
-  .ho.ho.ho.ho.ho :is(.carte,.lst li a):is(:hover,:focus-visible) .pill:after{transform:scaleX(1);transform-origin:left}
-  .ho.ho .carte:focus-visible{outline-offset:8px}
-}
-
-/* B. Les noms en très grand, la photo accompagne */
-.ho .lst .corps{display:grid;grid-template-columns:minmax(0,1fr) 27vw;column-gap:5vw;padding:max(4.4vh,30px) var(--m) 14vh;align-items:start}
-.ho .lst ul{grid-column:1;grid-row:1;border-top:1px solid var(--trait)}
-.ho .lst li{border-bottom:1px solid var(--trait);transform-origin:0 50%;transition:transform .3s ease,opacity .3s ease}
-.ho .lst li a{display:grid;grid-template-columns:4.6vw 1fr;padding:3.6vh 0 2.4vh;color:var(--navy)}
-.ho .lst .num{font-size:14px;padding-top:1.2em;color:var(--taupe-dark);font-variant-numeric:tabular-nums}
-.ho .lst .tx{display:block;min-width:0}
-.ho.ho .lst h2.t{font-size:clamp(40px,5.1vw,92px);line-height:1;text-wrap:initial}
-.ho .lst .inf{display:block;font-size:var(--txt);line-height:1.5;color:var(--taupe-dark);margin-top:12px}.ho .lst .inf .badge{margin-left:8px;vertical-align:1px}
-.ho .lst .pill{margin-top:2px}
-.ho .lst .cadre{grid-column:2;grid-row:1;position:sticky;top:15vh}
-.ho .lst .cadre>div{position:relative;aspect-ratio:4/5;max-height:74vh;width:100%;overflow:hidden;background:#ece8e3}
-.ho .lst .cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .45s ease,transform .6s ease}
-.ho .lst .cadre img.on{opacity:1;transform:none}
-@media (hover:hover) and (min-width:761px){
-  .ho .lst ul:has(a:is(:hover,:focus-visible)) li:not(:has(a:is(:hover,:focus-visible))){opacity:.6}
-  .ho .lst li:has(a:is(:hover,:focus-visible)){transform:scale(1.035)}
-  .ho .lst .corps:has(li a:is(:hover,:focus-visible)) .cadre>div{box-shadow:0 34px 44px -30px rgba(1,20,42,.42)}
-  .ho .lst .corps:has(li a:is(:hover,:focus-visible)) .cadre img.on{transform:scale(1.04)}
-  .ho.ho .lst li a:focus-visible{outline-offset:-2px}
-}
-.ho .esp .fin,.ho.esp .fin{padding:17vh var(--m) 20vh}
-.ho .fin h2.t{font-size:min(var(--big),56px);max-width:14em;margin:2.4vh 0 4vh}
+/* La fiche active (survolée, ou celle où en est la rangée) est mise en avant, les autres en retrait */
+.ho .cat.range .carte.act{transform:scale(1.055);z-index:2}
+.ho .cat.range .carte.act .ph{box-shadow:0 34px 44px -30px rgba(1,20,42,.45)}
+.ho .cat.range .carte:not(.act){opacity:.62}
+.ho .cat.range .carte.act .ph img{transform:scale(1.04)}
+.ho.ho.ho.ho.ho .cat.range .carte.act .pill{color:var(--accent)}
+.ho.ho.ho.ho.ho .cat.range .carte.act .pill:after{transform:scaleX(1);transform-origin:left}
+.ho.ho .carte:focus-visible{outline-offset:8px}
+/* Fin de catalogue : les deux lignes de l'accueil, avec le texte de cette page */
+.ho.esp .jr .bot p{font-size:var(--txt)}
 
 /* ══════ Page d'un lieu ══════ */
 /* Ouverture */
@@ -96,6 +89,8 @@
 .ho .ouv .tt{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 5vw 40px;color:#fff}
 .ho.ho .ouv .badge{color:#fff;border-color:rgba(255,255,255,.7);margin-bottom:22px}
 .ho .ouv h1{font-size:var(--hero)}
+.ho .ouv .tt>*{animation:monte 1s cubic-bezier(.2,.7,.2,1) .15s both}.ho .ouv .tt>.ou{animation-delay:.28s}.ho .ouv .tt>ul{animation-delay:.42s}
+.ho .ouv img{will-change:transform}
 .ho .ouv .ou{font-size:clamp(16px,1.3vw,22px);margin-top:14px}
 .ho .ouv ul{position:absolute;left:0;right:0;bottom:calc(max(2.6vh,18px) + 84px);display:flex;flex-wrap:wrap;justify-content:center;font-size:clamp(14px,1.05vw,18px)}
 .ho .ouv li{padding:0 1.4em;line-height:1.5}.ho .ouv li+li{border-left:1px solid rgba(255,255,255,.5)}
@@ -182,26 +177,20 @@
 
 @media (max-width:760px){
   .ho:is(.esp,.lieu){--m:5vw;--txt:16px}
-  .ho:is(.esp,.lieu) h2.t,.ho .fin h2.t{font-size:clamp(27px,7.8vw,36px);line-height:1.12}
+  .ho:is(.esp,.lieu) h2.t{font-size:clamp(27px,7.8vw,36px);line-height:1.12}
   .ho:is(.esp,.lieu) .k{font-size:14px}
-  .ho .tete{display:block;padding:calc(max(7.8vh,52px) + 26px) 5vw 26px}.ho .tete .k{margin-bottom:12px}.ho .tete h1{font-size:clamp(29px,8.4vw,38px);line-height:1.08}.ho .tete .sub{margin-top:14px}
+  .ho .tete{padding:max(7.8vh,52px) 7vw 2vh}.ho .tete .k{margin-bottom:12px}.ho .tete h1{font-size:clamp(29px,8.4vw,38px);line-height:1.08}.ho .tete .sub{margin-top:14px;max-width:19em}
   /* filtres : une ligne qu'on fait défiler du doigt */
-  .ho .esp .outils,.ho.esp .outils{display:block;padding:0}
+  .ho .esp .outils,.ho.esp .outils{display:block;padding-inline:0;position:relative;top:auto}
   .ho .fil{overflow-x:auto;scrollbar-width:none;gap:16px;padding:0 5vw;scroll-padding:0 5vw}.ho .fil::-webkit-scrollbar{display:none}
   .ho .fil label{width:41vw}.ho.ho .raz{padding-right:5vw}
-  .ho .cat .ctl{position:absolute;right:5vw;top:calc(max(7.8vh,52px) + 26px);height:auto}.ho .cat .ctl .fl{display:none}.ho .cat .cpt{margin:0;font-size:14px;line-height:17px}.ho .cpt{margin-right:auto}
-  .ho .rangee{gap:14px;padding:30px 5vw 56px}.ho .rangee:after{margin-left:-14px}
-  .ho .carte{flex-basis:76vw;transform-origin:50% 40%;transition:transform .3s ease,opacity .3s ease}
-  /* pas de survol : la fiche au centre de l'écran est un peu plus grande */
-  .ho .carte.mid{transform:scale(1.04);z-index:1}
+  .ho .scene{padding-top:15vw}.ho .fond{font-size:19vw;top:14px}
+  .ho .cat .ctl{position:absolute;right:5vw;top:calc(100% + 6px);height:auto;z-index:3}.ho .cat .ctl .fl{display:none}.ho .cat .cpt{margin:0;font-size:14px;line-height:17px}.ho .cpt{margin-right:auto}
+  .ho .rangee{--g:14px;padding:26px 5vw 56px}
+  .ho .carte{flex-basis:76vw;transform-origin:50% 40%}
+  .ho .cat.range .carte.act{transform:scale(1.04)}.ho .cat.range .carte:not(.act){opacity:.7}
   .ho .carte .nom{margin-top:16px}.ho.ho .carte h2.t{font-size:23px}.ho .carte .inf{font-size:15px}
-  .ho .lst .corps{display:block;padding:20px 0 40px}
-  .ho .lst .cadre{position:sticky;top:max(7.8vh,52px);z-index:2;background:#fff;padding:6px 5vw 12px}.ho .lst .cadre>div{aspect-ratio:auto;height:34vh}
-  .ho .lst ul{border:0;padding:0 5vw}.ho .lst li a{grid-template-columns:34px 1fr;padding:26px 0 16px}.ho .lst .num{padding-top:9px}
-  .ho .lst li.on{transform:scale(1.035)}
-  .ho.ho .lst h2.t{font-size:clamp(34px,10vw,46px);line-height:1.02;text-wrap:balance}.ho .lst .inf{font-size:15px}
-  .ho .lst .aucun{padding:0 5vw}
-  .ho.esp .fin{padding:96px 5vw 110px}
+  .ho.esp .jr .ln{font-size:7vw}
 
   .ho .ouv{height:calc(100svh - 66px)}.ho .ouv h1{font-size:clamp(38px,11vw,50px)}.ho .ouv ul{bottom:calc(5vh + 24px)}.ho .ouv li{padding:0 .9em}
   .ho .duo{display:flex;flex-direction:column;align-items:stretch}
@@ -222,4 +211,4 @@
   .ho .aut{display:block;padding:60px 5vw 56px}.ho .aut ul{margin-top:22px}.ho .aut a{grid-template-columns:1fr 14px;gap:4px 14px;padding:17px 0}.ho .aut b{font-size:21px}.ho .aut a span{grid-column:1;grid-row:2}.ho .aut svg{grid-column:2;grid-row:1/3}
   .ho .vis .scn img{max-width:100vw}.ho.ho .vis .fl{top:auto;bottom:8px;left:6px}.ho.ho .vis .fl.d{right:6px}.ho .vis .leg{flex-direction:column;align-items:center;gap:0;bottom:9px;left:60px;right:60px;line-height:21px}
 }
-@media (prefers-reduced-motion:reduce){.ho :is(.carte,.lst,.suite,.inv,.vis) img,.ho :is(.carte,.lst li,.cta){transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.ho :is(.carte,.suite,.inv,.vis,.rangee) img,.ho :is(.carte,.cta,.fond span),.ho :is(.tete,.ouv .tt)>*{transition:none!important;animation:none!important}}

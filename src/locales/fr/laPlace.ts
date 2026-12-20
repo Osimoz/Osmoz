@@ -4,7 +4,7 @@
 export const laPlace = {
   name: 'La Place',
   location: 'Le Marais · Paris 4e',
-  heroAlt: 'La Place OSMOZ – la salle sous verrière, place des Vosges',
+  heroAlt: 'La Place OSMOZ – le salon, place des Vosges',
   pills: ['155 m²', '60 personnes assises', '80 personnes en cocktail'],
   stats: { surface: '155 m²', people: '60 personnes assises · 80 personnes en cocktail', address: '3 place des Vosges, 75004 Paris' },
   intro: {

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useLocale } from '../../i18n/context';
 import { HomeNewsletterPopup } from '../home/HomeNewsletter';
 import { Arrow } from '../home/Photo';
@@ -9,6 +9,7 @@ import { BookButton } from './BookButton';
 import { Controls } from './Controls';
 import type { LieuPhoto } from './photos';
 import { LIEUX } from './photos';
+import { ouvrir, plainClick } from './ouvrir';
 import { Pic } from './Pic';
 import { usePage } from './usePage';
 import { useSlider } from './useSlider';
@@ -59,6 +60,7 @@ export function VenuePage({ d }: { d: VenueData }) {
   const [config, setConfig] = useState(0);
   const [open, setOpen] = useState<{ vues: readonly Vue[]; start: number; zoom?: boolean } | null>(null);
   const [map, setMap] = useState(false);
+  const navigate = useNavigate();
   usePage(page, lang + d.id);
   const g = t.shared.gallery;
   const c = d.configurations[config];
@@ -68,7 +70,7 @@ export function VenuePage({ d }: { d: VenueData }) {
     <div className="ho lieu" ref={page}>
       {/* ── Ouverture : la photo, le nom par-dessus ── */}
       <section className="ouv dsec">
-        <Pic name={d.hero.name} sizes="max(100vw, 150vh)" alt={d.hero.alt} loading="eager" fetchPriority="high" />
+        <Pic name={d.hero.name} sizes="max(100vw, 150vh)" alt={d.hero.alt} loading="eager" fetchPriority="high" data-par="-0.22" />
         <div className="tt">
           {d.badge && <span className="badge">{d.badge}</span>}
           <h1 className="t">{d.name}</h1>
@@ -234,7 +236,15 @@ export function VenuePage({ d }: { d: VenueData }) {
 
       {/* ── Lieu suivant ── */}
       <section className="suite">
-        <Link className="gr dsec" to={p(d.next.link)}>
+        <Link
+          className="gr dsec"
+          to={p(d.next.link)}
+          onClick={(e) => {
+            if (!plainClick(e)) return;
+            e.preventDefault();
+            ouvrir(e.currentTarget.querySelector('img'), () => navigate(p(d.next.link)));
+          }}
+        >
           <Pic name={d.next.photo} sizes="max(100vw, 120vh)" loading="lazy" />
           <span className="tt">
             <span className="k">{t.spaces.nextVenue}</span>

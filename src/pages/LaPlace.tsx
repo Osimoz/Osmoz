@@ -7,19 +7,23 @@ import { VenuePage, type VenueData } from './lieux/VenuePage';
 
 type Room = keyof LaPlaceDictionary['rooms'];
 
-// Les 23 photos du lieu, avec la pièce ou le format qu'elles montrent.
+// Les photos du lieu, avec la pièce ou le format qu'elles montrent. D'abord le
+// lieu installé et vivant, la salle vide à la fin. Les « lp-g » viennent du
+// dossier « Format grande réunion + Café d'accueil ».
 const GALERIE: readonly (readonly [LieuPhoto, Room])[] = [
-  ['lp-s15', 'verriere'], ['lp-13', 'pleniere'], ['lp-14', 'pleniere'], ['lp-11', 'pleniere'], ['lp-12', 'pleniere'],
+  ['lp-s10', 'salon'],
+  ['lp-g05', 'grande'], ['lp-g04', 'grande'], ['lp-g11', 'grande'], ['lp-g12', 'grande'], ['lp-g14', 'grande'], ['lp-g06', 'grande'], ['lp-15', 'grande'], ['lp-16', 'grande'],
+  ['lp-g13', 'cafe'], ['lp-g07', 'cafe'], ['lp-g02', 'cafe'], ['lp-g03', 'cafe'], ['lp-g08', 'cafe'], ['lp-g10', 'cafe'], ['lp-g01', 'cafe'], ['lp-17', 'cafe'],
+  ['lp-13', 'pleniere'], ['lp-14', 'pleniere'], ['lp-11', 'pleniere'], ['lp-12', 'pleniere'],
   ['lp-08', 'u'], ['lp-09', 'u'], ['lp-10', 'u'],
   ['lp-03', 'atelier'], ['lp-04', 'atelier'], ['lp-05', 'atelier'],
-  ['lp-15', 'grande'], ['lp-16', 'grande'],
-  ['lp-06', 'salon'], ['lp-07', 'salon'], ['lp-s05', 'salon'], ['lp-s10', 'salon'], ['lp-s11', 'salon'],
-  ['lp-17', 'cafe'], ['lp-s20', 'verriere'], ['lp-s29', 'verriere'],
+  ['lp-s05', 'salon'], ['lp-s11', 'salon'], ['lp-g09', 'salon'],
   ['lp-01', 'place'], ['lp-02', 'place'],
+  ['lp-s15', 'verriere'], ['lp-s20', 'verriere'], ['lp-s29', 'verriere'],
 ];
 
 // Même ordre que t.laPlace.configurations.
-const CONFIGURATIONS: readonly LieuPhoto[] = ['lp-13', 'lp-08', 'lp-03', 'lp-16'];
+const CONFIGURATIONS: readonly LieuPhoto[] = ['lp-13', 'lp-08', 'lp-03', 'lp-g05'];
 
 export default function LaPlace() {
   const { t, p } = useLocale();
@@ -35,7 +39,7 @@ export default function LaPlace() {
     name: 'La Place OSMOZ',
     description: l.jsonLd.description,
     url: abs('/spaces/la-place-osmoz'),
-    image: 'https://osmoz-space.com/images/lieux/lp-10-1600.webp',
+    image: 'https://osmoz-space.com/images/lieux/lp-s10-1600.webp',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '3 place des Vosges',
@@ -74,14 +78,14 @@ export default function LaPlace() {
     name: l.name,
     location: l.location,
     pills: l.pills,
-    hero: { name: 'lp-10', alt: l.heroAlt },
+    hero: { name: 'lp-s10', alt: l.heroAlt },
     intro: { ...l.intro, photo: 'lp-02', alt: l.altPrefix + l.rooms.place },
     photos: GALERIE.map(([name, room]) => vue(name, room)),
     configurations: l.configurations.map((c, i) => ({ ...c, photo: CONFIGURATIONS[i], alt: l.altPrefix + c.label })),
     facts: l.stats,
     amenities: l.amenities,
     onDemand: l.amenitiesOnDemand,
-    amenitiesPhoto: vue('lp-17', 'cafe'),
+    amenitiesPhoto: vue('lp-g13', 'cafe'),
     plans: {
       ...l.plan,
       items: [{ name: 'plan-la-place', label: '', alt: l.plan.alt }],
