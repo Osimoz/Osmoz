@@ -4,32 +4,20 @@ import { useLocale } from '../i18n/context';
 import type { LieuPhoto } from './lieux/photos';
 import { VenuePage, type VenueData } from './lieux/VenuePage';
 
-// Photos de la galerie. Le 2e terme renvoie au libellé et à l'alt de
-// t.bonneNouvelle.gallery : deux photos qui étaient montées côte à côte dans
-// une même image partagent le même texte.
-const GALERIE: readonly (readonly [LieuPhoto, number])[] = [
-  ['bn-salon', 0], ['bn-cuisine-ilot', 1], ['bn-reunion', 2],
-  ['bn-manger-porte', 3], ['bn-manger-dressee', 3],
-  ['bn-salon-2', 4],
-  ['bn-salon-porte', 5], ['bn-salon-plante', 5],
-  ['bn-cuisine-comptoir', 6],
-  ['bn-cuisine-porte', 7], ['bn-cuisine-haute', 7],
-  ['bn-cuisine-banquette', 8], ['bn-cuisine-tabourets', 8],
-  ['bn-reunion-miroir', 9], ['bn-reunion-table', 9],
-  ['bn-reunion-porte', 10], ['bn-reunion-ecrans', 10],
-  ['bn-manger', 11],
-  ['bn-manger-table', 12], ['bn-manger-lumiere', 12],
-  ['bn-cheminee', 13], ['bn-sanitaires', 13],
-  ['bn-pleniere', 14], ['bn-cocktail', 15],
+// Galerie : les 16 images du site, dans le même ordre que t.bonneNouvelle.gallery
+// (les montages de deux photos restent tels quels).
+const GALERIE: readonly LieuPhoto[] = [
+  'bn-g01', 'bn-g02', 'bn-g03', 'bn-g04', 'bn-g05', 'bn-g06', 'bn-g07', 'bn-g08',
+  'bn-g09', 'bn-g10', 'bn-g11', 'bn-g12', 'bn-g13', 'bn-g14', 'bn-g15', 'bn-g16',
 ];
 
-// Même ordre que t.bonneNouvelle.configurations.
-const CONFIGURATIONS: readonly { capacity: number; photo: LieuPhoto }[] = [
-  { capacity: 30, photo: 'bn-pleniere' },
-  { capacity: 30, photo: 'bn-cocktail' },
-  { capacity: 20, photo: 'bn-salon-2' },
-  { capacity: 16, photo: 'bn-reunion' },
-  { capacity: 20, photo: 'bn-manger' },
+// Même ordre que t.bonneNouvelle.configurations ; `image` : rang dans la galerie.
+const CONFIGURATIONS: readonly { capacity: number; image: number }[] = [
+  { capacity: 30, image: 14 },
+  { capacity: 30, image: 15 },
+  { capacity: 20, image: 4 },
+  { capacity: 16, image: 2 },
+  { capacity: 20, image: 3 },
 ];
 
 export default function BonneNouvelle() {
@@ -93,9 +81,9 @@ export default function BonneNouvelle() {
     ],
   };
 
-  const autre = (key: 'duplex' | 'loft' | 'penthouse') => {
+  const autre = (key: 'duplex' | 'loft' | 'penthouse' | 'laPlace') => {
     const o = l.otherSpaces[key];
-    return { title: o.title, infos: `${o.location} · ${o.surface} · ${o.capacity}`, link: `/spaces/${key}-osmoz` };
+    return { title: o.title, infos: `${o.location} · ${o.surface} · ${o.capacity}`, link: key === 'laPlace' ? '/spaces/la-place-osmoz' : `/spaces/${key}-osmoz` };
   };
   const d: VenueData = {
     id: 'bonneNouvelle',
@@ -106,10 +94,11 @@ export default function BonneNouvelle() {
     pills: l.pills,
     hero: { name: 'bn-salon', alt: l.heroAlt },
     intro: { ...l.intro, photo: 'bn-salon-porte', alt: l.gallery[5].alt },
-    photos: GALERIE.map(([name, i]) => ({ name, ...l.gallery[i] })),
+    photos: GALERIE.map((name, i) => ({ name, ...l.gallery[i] })),
     configurations: l.configurations.map((c, i) => ({
       ...c,
-      ...CONFIGURATIONS[i],
+      capacity: CONFIGURATIONS[i].capacity,
+      photo: GALERIE[CONFIGURATIONS[i].image],
       alt: `${l.configurationAlt} – ${v.configurations.altPrefix} ${c.label}`,
     })),
     facts: l.stats,
@@ -134,7 +123,7 @@ export default function BonneNouvelle() {
       map: 'https://maps.google.com/maps?q=20+boulevard+Poissonni%C3%A8re+75009+Paris&output=embed',
     },
     next: { ...autre('duplex'), photo: 'suite-duplex' },
-    others: [autre('loft'), autre('penthouse')],
+    others: [autre('loft'), autre('penthouse'), autre('laPlace')],
   };
 
   return (

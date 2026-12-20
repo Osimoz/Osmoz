@@ -15,6 +15,7 @@ import { loft } from './loft';
 import { duplex } from './duplex';
 import { penthouse } from './penthouse';
 import { bonneNouvelle } from './bonneNouvelle';
+import { laPlace } from './laPlace';
 import { experience } from './experience';
 import { bonneNouvellePresentation } from './bonneNouvellePresentation';
 
@@ -33,6 +34,7 @@ export const fr = {
   duplex,
   penthouse,
   bonneNouvelle,
+  laPlace,
   experience,
   bonneNouvellePresentation,
   // Signature de marque : en anglais dans les deux langues, à deux endroits

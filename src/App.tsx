@@ -22,6 +22,7 @@ import Experience from './pages/Experience';
 import Articles from './pages/Articles';
 import ArticleDetail from './pages/ArticleDetail';
 import NotFound from './pages/NotFound';
+import LaPlace from './pages/LaPlace';
 
 // Une page par clé de route de src/lib/seo-config.json. Une clé sans page (ou
 // l'inverse) est une erreur de compilation.
@@ -32,6 +33,7 @@ const PAGES: Record<RouteKey, ReactElement> = {
   duplex: <DuplexOsmozV2 />,
   penthouse: <PenthouseOsmoz />,
   bonneNouvelle: <BonneNouvelle />,
+  laPlace: <LaPlace />,
   contact: <Contact />,
   reservation: <Reservation />,
   faq: <QuestionsFrequentes />,

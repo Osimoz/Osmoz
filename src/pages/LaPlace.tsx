@@ -1,0 +1,111 @@
+import { Helmet } from 'react-helmet-async';
+import SEO from '../components/SEO';
+import { useLocale } from '../i18n/context';
+import type { LaPlaceDictionary } from '../locales/fr/laPlace';
+import type { LieuPhoto } from './lieux/photos';
+import { VenuePage, type VenueData } from './lieux/VenuePage';
+
+type Room = keyof LaPlaceDictionary['rooms'];
+
+// Les 23 photos du lieu, avec la pièce ou le format qu'elles montrent.
+const GALERIE: readonly (readonly [LieuPhoto, Room])[] = [
+  ['lp-s15', 'verriere'], ['lp-13', 'pleniere'], ['lp-14', 'pleniere'], ['lp-11', 'pleniere'], ['lp-12', 'pleniere'],
+  ['lp-08', 'u'], ['lp-09', 'u'], ['lp-10', 'u'],
+  ['lp-03', 'atelier'], ['lp-04', 'atelier'], ['lp-05', 'atelier'],
+  ['lp-15', 'grande'], ['lp-16', 'grande'],
+  ['lp-06', 'salon'], ['lp-07', 'salon'], ['lp-s05', 'salon'], ['lp-s10', 'salon'], ['lp-s11', 'salon'],
+  ['lp-17', 'cafe'], ['lp-s20', 'verriere'], ['lp-s29', 'verriere'],
+  ['lp-01', 'place'], ['lp-02', 'place'],
+];
+
+// Même ordre que t.laPlace.configurations.
+const CONFIGURATIONS: readonly LieuPhoto[] = ['lp-13', 'lp-08', 'lp-03', 'lp-16'];
+
+export default function LaPlace() {
+  const { t, p } = useLocale();
+  const l = t.laPlace;
+  const v = t.venue;
+  const abs = (frPath: string) => `https://osmoz-space.com${p(frPath)}`;
+  const vue = (name: LieuPhoto, room: Room) => ({ name, label: l.rooms[room], alt: l.altPrefix + l.rooms[room] });
+
+  // ── structured data JSON-LD (sans tarif : aucun n'est publié) ──
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'La Place OSMOZ',
+    description: l.jsonLd.description,
+    url: abs('/spaces/la-place-osmoz'),
+    image: 'https://osmoz-space.com/images/lieux/lp-10-1600.webp',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '3 place des Vosges',
+      addressLocality: 'Paris',
+      postalCode: '75004',
+      addressRegion: 'Île-de-France',
+      addressCountry: 'FR',
+    },
+    maximumAttendeeCapacity: 80,
+    amenityFeature: l.jsonLd.amenities.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+    telephone: '+33675186932',
+    email: 'contact@osmoz-space.com',
+    isAccessibleForFree: false,
+    publicAccess: false,
+    smokingAllowed: false,
+  };
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: v.jsonLd.home, item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: v.jsonLd.spaces, item: abs('/spaces') },
+      { '@type': 'ListItem', position: 3, name: l.jsonLd.breadcrumb, item: abs('/spaces/la-place-osmoz') },
+    ],
+  };
+
+  const autre = (key: 'bonneNouvelle' | 'duplex' | 'loft' | 'penthouse') => {
+    const o = l.otherSpaces[key];
+    return { title: o.title, infos: `${o.location} · ${o.surface} · ${o.capacity}`, link: key === 'bonneNouvelle' ? '/spaces/bonne-nouvelle-osmoz' : `/spaces/${key}-osmoz` };
+  };
+  const d: VenueData = {
+    id: 'laPlace',
+    // Pas encore dans le formulaire de réservation : on passe par Contact.
+    booking: '/contact',
+    contact: true,
+    name: l.name,
+    location: l.location,
+    pills: l.pills,
+    hero: { name: 'lp-10', alt: l.heroAlt },
+    intro: { ...l.intro, photo: 'lp-02', alt: l.altPrefix + l.rooms.place },
+    photos: GALERIE.map(([name, room]) => vue(name, room)),
+    configurations: l.configurations.map((c, i) => ({ ...c, photo: CONFIGURATIONS[i], alt: l.altPrefix + c.label })),
+    facts: l.stats,
+    amenities: l.amenities,
+    onDemand: l.amenitiesOnDemand,
+    amenitiesPhoto: vue('lp-17', 'cafe'),
+    plans: {
+      ...l.plan,
+      items: [{ name: 'plan-la-place', label: '', alt: l.plan.alt }],
+      url3d: 'https://claude.ai/artifact/BbogfnojDCtpwvpK3qoFf4#la-place',
+      tour: { label: l.tour, url: 'https://www.laplaceparis.com/visite-virtuelle' },
+    },
+    brochure: '/plaquettes/la-place-osmoz.pdf',
+    access: {
+      ...l.access,
+      transit: [],
+      map: 'https://maps.google.com/maps?q=3+place+des+Vosges+75004+Paris&output=embed',
+    },
+    next: { ...autre('bonneNouvelle'), photo: 'suite-bonne-nouvelle' },
+    others: [autre('duplex'), autre('loft'), autre('penthouse')],
+  };
+
+  return (
+    <>
+      <SEO route="laPlace" />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
+      </Helmet>
+      <VenuePage d={d} />
+    </>
+  );
+}

@@ -84,6 +84,7 @@ export const spaces: SpacesDictionary = {
       duplex: 'Le Duplex Haussmannien OSMOZ — Paris 2nd',
       penthouse: 'Le Penthouse OSMOZ — La Défense, Puteaux',
       bonneNouvelle: 'Bonne Nouvelle OSMOZ — Paris',
+      laPlace: 'La Place OSMOZ — Le Marais, Paris 4th',
     },
   },
 };

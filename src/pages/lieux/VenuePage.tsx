@@ -5,7 +5,7 @@ import { HomeNewsletterPopup } from '../home/HomeNewsletter';
 import { Arrow } from '../home/Photo';
 import '../home/home.css';
 import './lieux.css';
-import { BookingBar } from './BookingBar';
+import { BookButton } from './BookButton';
 import { Controls } from './Controls';
 import type { LieuPhoto } from './photos';
 import { LIEUX } from './photos';
@@ -17,7 +17,9 @@ import { Visionneuse, type Vue } from './Visionneuse';
 /** Tout ce qu'une page de lieu affiche. Les textes viennent des fichiers de langue. */
 export interface VenueData {
   id: string;
+  /** Page de réservation du lieu ; `contact` : pas encore réservable en ligne, on écrit. */
   booking: string;
+  contact?: boolean;
   name: string;
   badge?: string;
   location: string;
@@ -25,17 +27,18 @@ export interface VenueData {
   hero: { name: LieuPhoto; alt: string };
   intro: { quote: string; text: string; tags: readonly string[]; photo: LieuPhoto; alt: string };
   photos: readonly Vue[];
-  configurations: readonly { label: string; description: string; capacity: number; photo: LieuPhoto; alt: string }[];
+  configurations: readonly { label: string; description: string; capacity?: number; photo: LieuPhoto; alt: string }[];
   facts: { surface: string; people: string; address: string };
   amenities: readonly string[];
   onDemand: readonly string[];
   amenitiesPhoto: Vue;
-  plans: { kicker: string; title: string; enlarge: string; items: readonly Vue[]; url3d: string };
+  plans: { kicker: string; title: string; enlarge: string; items: readonly Vue[]; url3d: string; tour?: { label: string; url: string } };
   brochure: string;
-  price: string;
-  tarifs: readonly { label: string; hours: string; price: string }[];
-  platforms: readonly { name: string; url: string }[];
-  access: { street: string; city: string; transit: readonly { badge: string; station: string; detail: string }[]; map: string; mapTitle: string };
+  /** Absents : le lieu n'a pas encore de tarifs publiés. */
+  price?: string;
+  tarifs?: readonly { label: string; hours: string; price: string }[];
+  platforms?: readonly { name: string; url: string }[];
+  access: { street: string; city: string; note?: string; transit: readonly { badge: string; station: string; detail: string }[]; map: string; mapTitle: string };
   next: { title: string; infos: string; link: string; photo: LieuPhoto };
   others: readonly { title: string; infos: string; link: string }[];
 }
@@ -43,6 +46,9 @@ export interface VenueData {
 const Trait = ({ href, children, download }: { href: string; children: string; download?: boolean }) => (
   <a className="pill" href={href} {...(download ? { download: '' } : { target: '_blank', rel: 'noopener noreferrer' })}>{children}<Arrow /></a>
 );
+
+// Téléphone : le bouton fixe s'efface quand un de ces textes passe dessous.
+const GUARD = '.ho.lieu :is(h1,h2,h3,p,li,figcaption,.pill,.ong button,.via a,.aut a,.badge), .ho-pied :is(a,p)';
 
 export function VenuePage({ d }: { d: VenueData }) {
   const { lang, t, p } = useLocale();
@@ -56,6 +62,7 @@ export function VenuePage({ d }: { d: VenueData }) {
   usePage(page, lang + d.id);
   const g = t.shared.gallery;
   const c = d.configurations[config];
+  const book = d.contact ? t.spaces.cta.button : v.book;
 
   return (
     <div className="ho lieu" ref={page}>
@@ -77,7 +84,7 @@ export function VenuePage({ d }: { d: VenueData }) {
           <p className="txt2">{d.intro.text}</p>
           <p className="tgs">{d.intro.tags.join(' · ')}</p>
           <div className="liens">
-            <Link className="pill" to={p(d.booking)}>{v.book}<Arrow /></Link>
+            <Link className="pill" to={p(d.booking)}>{book}<Arrow /></Link>
             <Trait href={d.brochure} download>{v.brochure}</Trait>
           </div>
         </div>
@@ -121,7 +128,7 @@ export function VenuePage({ d }: { d: VenueData }) {
             ))}
           </div>
           <div className="det" aria-live="polite">
-            <p className="cap t">{c.capacity} {v.people}</p>
+            {c.capacity && <p className="cap t">{c.capacity} {v.people}</p>}
             <p className="txt2">{c.description}</p>
           </div>
         </div>
@@ -159,6 +166,7 @@ export function VenuePage({ d }: { d: VenueData }) {
           <div className="liens">
             <button type="button" className="pill" onClick={() => setOpen({ vues: d.plans.items, start: 0, zoom: true })}>{d.plans.enlarge}<Arrow /></button>
             <Trait href={d.plans.url3d}>{v.plan3d}</Trait>
+            {d.plans.tour && <Trait href={d.plans.tour.url}>{d.plans.tour.label}</Trait>}
             <Trait href={d.brochure} download>{v.brochure}</Trait>
           </div>
         </div>
@@ -176,27 +184,31 @@ export function VenuePage({ d }: { d: VenueData }) {
       <section className="prix">
         <div className="hd3">
           <p className="k">{v.pricing.kicker}</p>
-          <h2 className="t rv">{v.pricing.title}</h2>
-          <p className="note">{v.pricing.note}</p>
+          <h2 className="t rv">{d.tarifs ? v.pricing.title : v.quote}</h2>
+          {d.tarifs && <p className="note">{v.pricing.note}</p>}
         </div>
-        <ul className="form">
-          {d.tarifs.map((x) => (
-            <li key={x.label}>
-              <h3>{x.label}</h3>
-              <p className="t">{x.price}</p>
-              <p className="h">{x.hours}</p>
-            </li>
-          ))}
-        </ul>
-        <div className="resa">
-          <p>{v.from} <b>{d.price}</b><span>{v.ctaBand.note}</span></p>
+        {d.tarifs && (
+          <ul className="form">
+            {d.tarifs.map((x) => (
+              <li key={x.label}>
+                <h3>{x.label}</h3>
+                <p className="t">{x.price}</p>
+                <p className="h">{x.hours}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className={d.tarifs ? 'resa' : 'resa seul'}>
+          {d.price && <p>{v.from} <b>{d.price}</b><span>{v.ctaBand.note}</span></p>}
           <div className="liens">
-            <Link className="pill" to={p(d.booking)}>{v.book}<Arrow /></Link>
-            <Link className="pill" to={p(d.booking)}>{v.quote}<Arrow /></Link>
+            <Link className="pill" to={p(d.booking)}>{book}<Arrow /></Link>
+            {d.contact ? <Trait href={d.brochure} download>{v.brochure}</Trait> : <Link className="pill" to={p(d.booking)}>{v.quote}<Arrow /></Link>}
           </div>
-          <p className="via">{v.ctaBand.or} {d.platforms.map((x) => (
-            <a key={x.name} href={x.url} target="_blank" rel="noopener noreferrer" title={`${v.ctaBand.viewOn} ${x.name}`}>{x.name}</a>
-          ))}</p>
+          {d.platforms && (
+            <p className="via">{v.ctaBand.or} {d.platforms.map((x) => (
+              <a key={x.name} href={x.url} target="_blank" rel="noopener noreferrer" title={`${v.ctaBand.viewOn} ${x.name}`}>{x.name}</a>
+            ))}</p>
+          )}
         </div>
       </section>
 
@@ -207,6 +219,7 @@ export function VenuePage({ d }: { d: VenueData }) {
           <h2 className="t rv">{v.access.title}</h2>
           <p className="adr">{d.access.street}<br />{d.access.city}</p>
           <ul>
+            {d.access.note && <li><span><b>{d.access.note}</b></span></li>}
             {d.access.transit.map((x) => (
               <li key={x.badge + x.station}><i>{x.badge}</i><span><b>{x.station}</b> {x.detail}</span></li>
             ))}
@@ -240,7 +253,7 @@ export function VenuePage({ d }: { d: VenueData }) {
         </div>
       </section>
 
-      <BookingBar to={d.booking} />
+      <BookButton to={d.booking} label={d.contact ? t.spaces.cta.button : undefined} guard={GUARD} />
       <HomeNewsletterPopup />
       {open && <Visionneuse {...open} onClose={() => setOpen(null)} />}
     </div>

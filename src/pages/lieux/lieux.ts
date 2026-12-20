@@ -6,11 +6,9 @@ export type LieuKey = 'bonneNouvelle' | 'duplex' | 'loft' | 'penthouse' | 'laPla
 
 export interface Lieu {
   key: LieuKey;
-  /** Absent : le lieu n'a pas encore sa page. */
-  link?: string;
-  booking?: string;
+  link: string;
   photo: LieuPhoto;
-  /** Capacité maximale, arrondissement et moments : ceux des fiches actuelles. */
+  /** Capacité maximale et arrondissement : ceux des fiches et des plaquettes. */
   people: number;
   area: Area;
   moments: readonly Moment[];
@@ -18,18 +16,22 @@ export interface Lieu {
   shootingOnly?: boolean;
 }
 
+// Tous les lieux accueillent showrooms, shootings et tournages. Le Penthouse
+// n'accueille plus que cela : ni journée de travail, ni séminaire.
+const ALL: readonly Moment[] = ['work', 'workshop', 'meal', 'shooting'];
+
 export const LISTE: readonly Lieu[] = [
-  { key: 'bonneNouvelle', link: '/spaces/bonne-nouvelle-osmoz', booking: '/reservation?space=bonneNouvelle', photo: 'bn-salon-porte', people: 30, area: '9', moments: ['work', 'workshop', 'meal'], isNew: true },
-  { key: 'duplex', link: '/spaces/duplex-osmoz', booking: '/reservation?space=duplex', photo: 'carte-duplex', people: 40, area: '2', moments: ['work', 'workshop', 'meal'] },
-  { key: 'loft', link: '/spaces/loft-osmoz', booking: '/reservation?space=loft', photo: 'carte-loft', people: 25, area: '3', moments: ['work', 'workshop', 'meal', 'shooting'] },
-  { key: 'penthouse', link: '/spaces/penthouse-osmoz', booking: '/reservation?space=penthouse', photo: 'carte-penthouse', people: 40, area: 'defense', moments: ['shooting'], shootingOnly: true },
-  { key: 'laPlace', photo: 'carte-la-place', people: 80, area: '4', moments: ['work', 'workshop', 'meal', 'shooting'] },
+  { key: 'bonneNouvelle', link: '/spaces/bonne-nouvelle-osmoz', photo: 'bn-salon-porte', people: 30, area: '9', moments: ALL, isNew: true },
+  { key: 'duplex', link: '/spaces/duplex-osmoz', photo: 'carte-duplex', people: 40, area: '2', moments: ALL },
+  { key: 'loft', link: '/spaces/loft-osmoz', photo: 'carte-loft', people: 25, area: '3', moments: ALL },
+  { key: 'penthouse', link: '/spaces/penthouse-osmoz', photo: 'carte-penthouse', people: 40, area: 'defense', moments: ['shooting'], shootingOnly: true },
+  { key: 'laPlace', link: '/spaces/la-place-osmoz', photo: 'carte-la-place', people: 80, area: '4', moments: ALL },
 ];
 
 const unique = <T,>(list: readonly T[]) => [...new Set(list)];
 export const PEOPLE = unique(LISTE.map((l) => l.people)).sort((a, b) => a - b);
 export const AREAS = unique(LISTE.map((l) => l.area)).sort();
-export const MOMENTS: readonly Moment[] = ['work', 'workshop', 'meal', 'shooting'];
+export const MOMENTS: readonly Moment[] = ALL;
 
 export interface Filters { people: string; area: string; moment: string }
 export const NO_FILTER: Filters = { people: '', area: '', moment: '' };

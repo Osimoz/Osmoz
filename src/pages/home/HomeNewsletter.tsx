@@ -108,8 +108,8 @@ export function HomeNewsletter() {
 }
 
 /**
- * Pop-up newsletter de l'accueil, sans voile. Ordinateur : une carte en bas à
- * droite, 4 s après l'arrivée. Téléphone : un bandeau fin en bas, une fois les
+ * Pop-up newsletter du nouveau design, sans voile. Ordinateur : une carte en bas à
+ * droite, 4 s après l'arrivée sur l'accueil (ailleurs : après un bon défilement). Téléphone : un bandeau fin en bas, une fois les
  * lieux et la section newsletter passés, et jamais sur le pied de page.
  * Ne revient plus après une fermeture ou une inscription.
  */
@@ -126,12 +126,17 @@ export function HomeNewsletterPopup() {
     if (localStorage.getItem(STORAGE_KEY)) return;
     const sync = () => {
       if (closed.current) return;
-      if (!phone) return setVisible(true);
-      if (card.current?.contains(document.activeElement)) return;
       const section = document.getElementById('newsletter');
+      // Pages « Espaces » et lieux (pas de section newsletter) : seulement après
+      // un bon moment de défilement, jamais sur le premier écran.
+      const far = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        return window.scrollY > Math.max(window.innerHeight * 0.6, Math.min(window.innerHeight * 1.6, max * 0.6));
+      };
+      if (!phone) return section ? setVisible(true) : far() && setVisible(true);
+      if (card.current?.contains(document.activeElement)) return;
       const footer = document.querySelector('.ho-pied');
-      // Sans section newsletter (pages « Espaces » et lieux) : à mi-page.
-      const past = section ? section.getBoundingClientRect().bottom < window.innerHeight * 0.4 : window.scrollY > document.documentElement.scrollHeight * 0.45;
+      const past = section ? section.getBoundingClientRect().bottom < window.innerHeight * 0.4 : far();
       setVisible(past && (!footer || footer.getBoundingClientRect().top > window.innerHeight));
     };
     const timer = setTimeout(() => {

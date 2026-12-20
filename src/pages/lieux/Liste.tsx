@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../i18n/context';
 import { usePhone } from '../home/usePhone';
-import { Aucun, Liens, Marques, useFiche } from './Carte';
+import { Aucun, Decouvrir, Marques, useFiche } from './Carte';
 import { Filtres } from './Filtres';
 import { LISTE, type Filters, type Lieu, type LieuKey } from './lieux';
 import { Pic } from './Pic';
@@ -13,14 +13,14 @@ function Ligne({ lieu, n, active, onActive }: { lieu: Lieu; n: number; active: b
   const f = useFiche(lieu);
   return (
     <li className={active ? 'on' : undefined} data-lieu={lieu.key} onPointerEnter={(e) => e.pointerType === 'mouse' && onActive()} onFocus={onActive}>
-      <span className="num">{String(n).padStart(2, '0')}</span>
-      <div>
-        <h2 className="t">{lieu.link ? <Link to={p(lieu.link)}>{f.title}</Link> : f.title}</h2>
-        <p className="inf">{f.eyebrow} · {f.capacity}{f.price && <> · {f.price}</>} <Marques lieu={lieu} /></p>
-        <p className="des">{f.description}</p>
-        <p className="tgs">{f.tags.join(' · ')}</p>
-        <Liens lieu={lieu} />
-      </div>
+      <Link to={p(lieu.link)}>
+        <span className="num">{String(n).padStart(2, '0')}</span>
+        <span className="tx">
+          <h2 className="t">{f.title}</h2>
+          <span className="inf">{f.eyebrow} · {f.capacity}{f.price && <> · {f.price}</>} <Marques lieu={lieu} /></span>
+          <Decouvrir />
+        </span>
+      </Link>
     </li>
   );
 }
@@ -40,7 +40,7 @@ export function Liste({ filters, onChange }: { filters: Filters; onChange: (f: F
     let raf = 0;
     const read = () => {
       raf = 0;
-      const y = window.innerHeight * 0.62;
+      const y = window.innerHeight * 0.6;
       const rows = [...el.querySelectorAll<HTMLElement>('[data-lieu]')];
       const row = rows.filter((r) => r.getBoundingClientRect().top < y).pop() ?? rows[0];
       if (row) setKey(row.dataset.lieu as LieuKey);

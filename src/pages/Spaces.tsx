@@ -6,12 +6,15 @@ import { useLocale } from '../i18n/context';
 import { HomeNewsletterPopup } from './home/HomeNewsletter';
 import { Arrow } from './home/Photo';
 import './home/home.css';
-import { BookingBar } from './lieux/BookingBar';
+import { BookButton } from './lieux/BookButton';
 import { Carrousel } from './lieux/Carrousel';
 import { Liste } from './lieux/Liste';
 import { NO_FILTER, type Filters } from './lieux/lieux';
 import './lieux/lieux.css';
 import { usePage } from './lieux/usePage';
+
+// Le bouton fixe ne recouvre jamais un nom, un prix ou un lien de la page.
+const GUARD = '.ho.esp [data-lieu] :is(h2,.inf,.pill,.badge), .ho.esp :is(.fil label,.raz,.ctl,.tete h1,.tete p,.fin h2,.fin p,.fin a,.aucun p,.aucun a), .ho-pied :is(a,p)';
 
 export default function Spaces() {
   const { lang, t, p } = useLocale();
@@ -36,7 +39,7 @@ export default function Spaces() {
         '@type': 'ItemList',
         name: s.jsonLd.listName,
         description: s.jsonLd.listDescription,
-        numberOfItems: 4,
+        numberOfItems: 5,
         itemListElement: [
           {
             '@type': 'ListItem',
@@ -62,6 +65,12 @@ export default function Spaces() {
             name: s.jsonLd.items.bonneNouvelle,
             url: abs('/spaces/bonne-nouvelle-osmoz'),
           },
+          {
+            '@type': 'ListItem',
+            position: 5,
+            name: s.jsonLd.items.laPlace,
+            url: abs('/spaces/la-place-osmoz'),
+          },
         ],
       },
     ],
@@ -86,7 +95,7 @@ export default function Spaces() {
           <h2 className="t rv">{s.cta.title}</h2>
           <Link className="pill w" to={p('/contact')}>{s.cta.button}<Arrow /></Link>
         </section>
-        <BookingBar to="/reservation" />
+        <BookButton to="/reservation" guard={GUARD} always />
         <HomeNewsletterPopup />
       </div>
     </>
