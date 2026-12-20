@@ -7,6 +7,10 @@ export const venue: VenueDictionary = {
   people: 'people',
   peopleShort: 'people',
   allPhotos: 'See all photos',
+  plan3d: 'View the 3D floor plan',
+  brochure: 'Download the brochure',
+  availability: 'Check availability',
+  zoom: 'Enlarge the photo',
   configurations: {
     kicker: 'Layouts',
     title: 'How can the space be arranged?',

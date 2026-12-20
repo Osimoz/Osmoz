@@ -2,9 +2,30 @@ import type { SpacesDictionary } from '../fr/spaces';
 
 export const spaces: SpacesDictionary = {
   kicker: 'Our spaces',
-  title: 'Four spaces. One promise.',
+  title: 'Our spaces. One promise.',
   subtitle: 'Private, warm, authentic spaces where your team truly comes together.',
   discover: 'Discover',
+  open: 'Discover the space',
+  nextVenue: 'Next space',
+  shootingOnly: 'For photo shoots and filming only',
+  filters: {
+    people: 'People',
+    area: 'District',
+    moment: 'Occasion',
+    all: 'All',
+    upTo: 'Up to',
+    reset: 'Clear filters',
+    none: 'No space matches these criteria.',
+    areas: { '2': 'Paris 2nd', '3': 'Paris 3rd', '4': 'Paris 4th', '9': 'Paris 9th', defense: 'La Défense' },
+    moments: {
+      work: 'Workday & offsite',
+      workshop: 'Workshop',
+      meal: 'Lunch, dinner & cocktail',
+      shooting: 'Photo shoot & filming',
+    },
+  },
+  previous: 'Previous space',
+  next: 'Next space',
   newBadge: 'New',
   book: 'Book this space',
   cta: {
@@ -32,7 +53,7 @@ export const spaces: SpacesDictionary = {
     penthouse: {
       title: 'Le Penthouse',
       eyebrow: 'La Défense · Panoramic view',
-      description: 'A discreet 150 m² penthouse with a 350 m² hanging garden on the top floor of a La Défense tower. Views over Paris and the Eiffel Tower. A rare place.',
+      description: 'A discreet 150 m² penthouse with a 150 m² hanging garden on the top floor of a La Défense tower. Views over Paris and the Eiffel Tower. A rare place.',
       capacity: '40 people',
       price: 'From 1,499 €',
       tags: ['Private hire', 'Event', 'Rooftop'],
@@ -46,11 +67,18 @@ export const spaces: SpacesDictionary = {
       tags: ['Cocktail party', 'Plenary', 'Informal meeting'],
     },
   },
+  laPlace: {
+    title: 'La Place',
+    eyebrow: 'Le Marais · Paris 4th',
+    description: 'In the very heart of Paris, on Place des Vosges, La Place is a unique 155 m² space, bathed in natural light and fully private for the day.',
+    capacity: '60 people seated · 80 for a cocktail party',
+    tags: ['Plenary', 'Workshop', 'Cocktail party', 'Showroom', 'Photo shoot'],
+  },
   jsonLd: {
     home: 'Home',
     spaces: 'Our spaces',
     listName: 'Authentic private spaces by OSMOZ in Paris',
-    listDescription: 'Four authentic private-hire spaces in Paris and La Défense for corporate events.',
+    listDescription: 'Authentic private-hire spaces in Paris and La Défense for corporate events.',
     items: {
       loft: 'Le Loft OSMOZ — Le Marais, Paris 3rd',
       duplex: 'Le Duplex Haussmannien OSMOZ — Paris 2nd',

@@ -6,6 +6,10 @@ export const venue = {
   people: 'personnes',
   peopleShort: 'pers.',
   allPhotos: 'Voir toutes les photos',
+  plan3d: 'Voir le plan 3D',
+  brochure: 'Télécharger la plaquette',
+  availability: 'Voir les disponibilités',
+  zoom: 'Agrandir la photo',
   configurations: {
     kicker: 'Configurations',
     title: "Comment aménager l'espace ?",

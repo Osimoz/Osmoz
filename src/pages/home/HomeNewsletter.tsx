@@ -130,7 +130,8 @@ export function HomeNewsletterPopup() {
       if (card.current?.contains(document.activeElement)) return;
       const section = document.getElementById('newsletter');
       const footer = document.querySelector('.ho-pied');
-      const past = !section || section.getBoundingClientRect().bottom < window.innerHeight * 0.4;
+      // Sans section newsletter (pages « Espaces » et lieux) : à mi-page.
+      const past = section ? section.getBoundingClientRect().bottom < window.innerHeight * 0.4 : window.scrollY > document.documentElement.scrollHeight * 0.45;
       setVisible(past && (!footer || footer.getBoundingClientRect().top > window.innerHeight));
     };
     const timer = setTimeout(() => {

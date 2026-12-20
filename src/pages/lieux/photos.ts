@@ -1,0 +1,36 @@
+// Photos des pages « Espaces » et lieux (public/images/lieux) : <nom>-<largeur>.webp.
+// Proportions d'origine ; le navigateur prend la largeur adaptée à l'écran.
+export const LIEUX = {
+  'bn-salon': { w: 1536, h: 1024, widths: [640, 1000, 1536] },
+  'bn-cuisine-ilot': { w: 2400, h: 1600, widths: [640, 1000, 1600, 2400] },
+  'bn-reunion': { w: 2400, h: 1600, widths: [640, 1000, 1600, 2400] },
+  'bn-manger-porte': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-manger-dressee': { w: 990, h: 1378, widths: [640, 990] },
+  'bn-salon-2': { w: 1536, h: 1024, widths: [640, 1000, 1536] },
+  'bn-salon-porte': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-salon-plante': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-cuisine-comptoir': { w: 2400, h: 1600, widths: [640, 1000, 1600, 2400] },
+  'bn-cuisine-porte': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-cuisine-haute': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-cuisine-banquette': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-cuisine-tabourets': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-reunion-miroir': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-reunion-table': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-reunion-porte': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-reunion-ecrans': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-manger': { w: 2400, h: 1600, widths: [640, 1000, 1600, 2400] },
+  'bn-manger-table': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-manger-lumiere': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-cheminee': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-sanitaires': { w: 5504, h: 8256, widths: [640, 1000, 1600, 2400] },
+  'bn-pleniere': { w: 2528, h: 1684, widths: [640, 1000, 1600, 2400] },
+  'bn-cocktail': { w: 2528, h: 1684, widths: [640, 1000, 1600, 2400] },
+  'carte-duplex': { w: 4128, h: 6192, widths: [640, 1000, 1600] },
+  'carte-loft': { w: 2300, h: 3066, widths: [640, 1000, 1600] },
+  'carte-penthouse': { w: 1044, h: 1380, widths: [640, 1000] },
+  'carte-la-place': { w: 960, h: 1280, widths: [640, 960] },
+  'suite-duplex': { w: 1920, h: 1279, widths: [640, 1000, 1600, 1920] },
+  'plan-bonne-nouvelle': { w: 2640, h: 1890, widths: [800, 1400, 2640] },
+} as const;
+
+export type LieuPhoto = keyof typeof LIEUX;

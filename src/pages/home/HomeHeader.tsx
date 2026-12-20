@@ -50,7 +50,7 @@ export function HomeHeader({ belowBanner = false }: { belowBanner?: boolean }) {
     { to: '/questions-frequentes', label: t.nav.faq },
   ];
   const tab = ({ to, label }: { to: string; label: string }, className = 'lk') => (
-    <Link key={to + label} className={className} to={p(to)} onClick={close}>
+    <Link key={to + label} className={className} to={p(to)} aria-current={to === '/spaces' && pathname.startsWith(p(to)) ? 'page' : undefined} onClick={close}>
       {label}
     </Link>
   );

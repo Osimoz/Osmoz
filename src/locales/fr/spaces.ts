@@ -1,9 +1,30 @@
 // Page /spaces (src/pages/Spaces.tsx).
 export const spaces = {
   kicker: 'Nos espaces',
-  title: 'Quatre lieux. Une seule promesse.',
+  title: 'Nos lieux. Une seule promesse.',
   subtitle: 'Des lieux privatifs, chaleureux et authentiques où vos équipes se retrouvent vraiment.',
   discover: 'Découvrir',
+  open: 'Découvrir le lieu',
+  nextVenue: 'Lieu suivant',
+  shootingOnly: 'Réservé aux shootings et tournages',
+  filters: {
+    people: 'Personnes',
+    area: 'Arrondissement',
+    moment: 'Type de moment',
+    all: 'Tous',
+    upTo: 'Jusqu’à',
+    reset: 'Effacer les filtres',
+    none: 'Aucun lieu ne correspond à ces critères.',
+    areas: { '2': 'Paris 2e', '3': 'Paris 3e', '4': 'Paris 4e', '9': 'Paris 9e', defense: 'La Défense' },
+    moments: {
+      work: 'Journée de travail & séminaire',
+      workshop: 'Atelier',
+      meal: 'Déjeuner, dîner & cocktail',
+      shooting: 'Shooting & tournage',
+    },
+  },
+  previous: 'Lieu précédent',
+  next: 'Lieu suivant',
   newBadge: 'Nouveau',
   book: 'Réserver ce lieu',
   cta: {
@@ -31,7 +52,7 @@ export const spaces = {
     penthouse: {
       title: 'Le Penthouse',
       eyebrow: 'La Défense · Vue panoramique',
-      description: "Penthouse confidentiel de 150 m² avec jardin suspendu de 350 m² au dernier étage d'une tour de La Défense. Vue sur Paris et la Tour Eiffel. Un lieu rare.",
+      description: "Penthouse confidentiel de 150 m² avec jardin suspendu de 150 m² au dernier étage d'une tour de La Défense. Vue sur Paris et la Tour Eiffel. Un lieu rare.",
       capacity: '40 personnes',
       price: 'À partir de 1 499 €',
       tags: ['Privatisation', 'Événement', 'Rooftop'],
@@ -45,11 +66,19 @@ export const spaces = {
       tags: ['Cocktail', 'Plénière', 'Réunion informelle'],
     },
   },
+  // La Place : textes repris de ses plaquettes (Séminaires et Production).
+  laPlace: {
+    title: 'La Place',
+    eyebrow: 'Le Marais · Paris 4e',
+    description: 'Située en plein cœur de Paris, sur la place des Vosges, La Place est un lieu unique de 155 m², baigné de lumière naturelle et entièrement privatisé pour la journée.',
+    capacity: '60 personnes assises · 80 en cocktail',
+    tags: ['Plénière', 'Atelier', 'Cocktail', 'Showroom', 'Shooting photo'],
+  },
   jsonLd: {
     home: 'Accueil',
     spaces: 'Nos espaces',
     listName: 'Espaces privatifs authentiques OSMOZ à Paris',
-    listDescription: "Quatre espaces authentiques privatisables à Paris et La Défense pour des événements d'entreprise.",
+    listDescription: "Espaces authentiques privatisables à Paris et La Défense pour des événements d'entreprise.",
     items: {
       loft: 'Le Loft OSMOZ — Marais Paris 3e',
       duplex: 'Le Duplex Haussmannien OSMOZ — Paris 2e',
