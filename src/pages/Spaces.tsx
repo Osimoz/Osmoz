@@ -13,7 +13,7 @@ import './lieux/lieux.css';
 import { usePage } from './lieux/usePage';
 
 // Le bouton fixe ne recouvre jamais un nom, un prix ou un lien de la page.
-const GUARD = '.ho.esp [data-lieu] :is(h2,.inf,.pill,.badge), .ho.esp :is(.fil label,.raz,.ctl,.tete h1,.tete p,.quest h2,.quest .k,.quest .btn,.fn h2,.fn .k,.fn .pill,.aucun p,.aucun a), .ho-pied :is(a,p)';
+const GUARD = '.ho.esp [data-lieu] :is(h2,.inf,.pill,.badge), .ho.esp :is(.fil label,.raz,.ctl,.tete h1,.tete p,.jr .ln,.quest h2,.quest .k,.quest .btn,.fn h2,.fn .k,.fn .pill,.aucun p,.aucun a), .ho-pied :is(a,p)';
 
 export default function Spaces() {
   const { lang, t, p } = useLocale();
@@ -90,6 +90,14 @@ export default function Spaces() {
         </header>
 
         <Carrousel filters={filters} onChange={setFilters} hero={hero} />
+
+        {/* ── La phrase de l'accueil : deux lignes qui glissent l'une sur l'autre au défilement ── */}
+        <section className="jr seul">
+          <h2>
+            <span className="ln t" data-mx="-9">{h.ctaBand.title[0]} </span>
+            <span className="ln t c" data-mx="8">{h.ctaBand.title[1]}</span>
+          </h2>
+        </section>
 
         {/* ── Vous hésitez ? Contactez-nous ── */}
         <section className="quest">

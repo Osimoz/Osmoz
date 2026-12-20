@@ -4,22 +4,17 @@ import { useLocale } from '../i18n/context';
 import type { LieuPhoto } from './lieux/photos';
 import { VenuePage, type VenueData } from './lieux/VenuePage';
 
-// Galerie : toutes les photos du lieu, les moments de vie d'abord, puis pièce par pièce.
+// Galerie : les 39 photos de la page d'origine, dans le même ordre.
 type Room = 'salon' | 'salonEtage' | 'cuisine' | 'salleReunion' | 'reunion' | 'diner' | 'entree' | 'ambiance' | 'facade';
 const P = (name: LieuPhoto, room: Room, n?: number) => ({ name, room, n });
 const GALERIE = [
-  P('dx-salon-9', 'salon', 9), P('dx-salon-8', 'salon', 8), P('dx-salon-7', 'salon', 7),
-  P('dx-reunion-6', 'reunion', 6), P('dx-reunion-5', 'reunion', 5), P('dx-reunion-4', 'reunion', 4),
-  P('dx-salle-4', 'salleReunion', 4), P('dx-salle-5', 'salleReunion', 5),
-  P('dx-cuisine-6', 'cuisine', 6), P('dx-cuisine-8', 'cuisine', 8), P('dx-cuisine-7', 'cuisine', 7), P('dx-cuisine-4', 'cuisine', 4), P('dx-cuisine-5', 'cuisine', 5),
-  P('dx-etage-2', 'salonEtage', 2),
-  P('dx-salon-1', 'salon', 1), P('dx-salon-5', 'salon', 5), P('dx-salon-2', 'salon', 2), P('dx-salon-4', 'salon', 4), P('dx-salon-3', 'salon', 3), P('dx-salon-6', 'salon', 6),
-  P('dx-etage-1', 'salonEtage', 1),
-  P('dx-salle-1', 'salleReunion', 1), P('dx-salle-2', 'salleReunion', 2), P('dx-salle-3', 'salleReunion', 3),
-  P('dx-reunion-1', 'reunion', 1), P('dx-reunion-2', 'reunion', 2), P('dx-reunion-3', 'reunion', 3),
-  P('dx-cuisine-2', 'cuisine', 2), P('dx-cuisine-1', 'cuisine', 1), P('dx-cuisine-3', 'cuisine', 3),
-  P('dx-diner-3', 'diner', 3), P('dx-diner-1', 'diner', 1), P('dx-diner-2', 'diner', 2), P('dx-diner-4', 'diner', 4), P('dx-diner-5', 'diner', 5),
-  P('dx-entree-2', 'entree', 2), P('dx-entree-1', 'entree', 1),
+  P('dx-salon-1', 'salon', 1), P('dx-salon-2', 'salon', 2), P('dx-salon-3', 'salon', 3), P('dx-salon-4', 'salon', 4), P('dx-salon-5', 'salon', 5), P('dx-salon-6', 'salon', 6), P('dx-salon-7', 'salon', 7), P('dx-salon-8', 'salon', 8), P('dx-salon-9', 'salon', 9),
+  P('dx-etage-1', 'salonEtage', 1), P('dx-etage-2', 'salonEtage', 2),
+  P('dx-cuisine-1', 'cuisine', 1), P('dx-cuisine-2', 'cuisine', 2), P('dx-cuisine-3', 'cuisine', 3), P('dx-cuisine-4', 'cuisine', 4), P('dx-cuisine-5', 'cuisine', 5), P('dx-cuisine-6', 'cuisine', 6), P('dx-cuisine-7', 'cuisine', 7), P('dx-cuisine-8', 'cuisine', 8),
+  P('dx-salle-1', 'salleReunion', 1), P('dx-salle-2', 'salleReunion', 2), P('dx-salle-3', 'salleReunion', 3), P('dx-salle-4', 'salleReunion', 4), P('dx-salle-5', 'salleReunion', 5),
+  P('dx-reunion-1', 'reunion', 1), P('dx-reunion-2', 'reunion', 2), P('dx-reunion-3', 'reunion', 3), P('dx-reunion-4', 'reunion', 4), P('dx-reunion-5', 'reunion', 5), P('dx-reunion-6', 'reunion', 6),
+  P('dx-diner-1', 'diner', 1), P('dx-diner-2', 'diner', 2), P('dx-diner-3', 'diner', 3), P('dx-diner-4', 'diner', 4), P('dx-diner-5', 'diner', 5),
+  P('dx-entree-1', 'entree', 1), P('dx-entree-2', 'entree', 2),
   P('dx-ambiance', 'ambiance'), P('dx-facade', 'facade'),
 ] as const;
 

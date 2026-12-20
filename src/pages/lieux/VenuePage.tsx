@@ -39,6 +39,16 @@ export interface VenueData {
   price?: string;
   /** Mention sous les tarifs et sur-titres, quand le lieu a les siens. */
   pricingNote?: string;
+  pricingTitle?: string;
+  options?: { title: string; items: readonly { label: string; price: string }[] };
+  /** Lieu de production (shootings, tournages) : autre ordre des blocs, pas de formules de journée de travail. */
+  production?: {
+    refs: { title: string; photos: readonly Vue[] };
+    about: { title: string; text: string; photo: Vue };
+    extra: { title: string; items: readonly string[]; photo: Vue };
+  };
+  contactLabel?: string;
+  amenitiesTitle?: string;
   kickers?: { configurations?: string; amenities?: string };
   tarifs?: readonly { label: string; hours: string; price: string }[];
   platforms?: readonly { name: string; url: string }[];
@@ -67,11 +77,12 @@ export function VenuePage({ d }: { d: VenueData }) {
   usePage(page, lang + d.id);
   const g = t.shared.gallery;
   const c = d.configurations[config];
-  const book = d.contact ? t.spaces.cta.button : v.book;
+  const book = d.contactLabel ?? (d.contact ? t.spaces.cta.button : v.book);
+  const prod = d.production;
+  const paras = (text: string) => text.split('\n\n').map((x) => <p className="txt2" key={x}>{x}</p>);
 
-  return (
-    <div className="ho lieu" ref={page}>
-      {/* ── Ouverture : la photo, le nom par-dessus ── */}
+  /* ── Ouverture : la photo, le nom par-dessus ── */
+  const ouverture = (
       <section className="ouv dsec">
         <Pic name={d.hero.name} sizes="max(100vw, 150vh)" alt={d.hero.alt} loading="eager" fetchPriority="high" data-par="-0.22" />
         <div className="tt">
@@ -81,12 +92,14 @@ export function VenuePage({ d }: { d: VenueData }) {
           <ul>{d.pills.map((x) => <li key={x}>{x}</li>)}</ul>
         </div>
       </section>
+  );
 
-      {/* ── Le lieu ── */}
+  /* ── Le lieu ── */
+  const lieu = (
       <section className="duo">
         <div className="tx rv">
           <h2 className="t">{d.intro.quote}</h2>
-          <p className="txt2">{d.intro.text}</p>
+          {paras(d.intro.text)}
           <p className="tgs">{d.intro.tags.join(' · ')}</p>
           <div className="liens">
             <Link className="pill" to={p(d.booking)}>{book}<Arrow /></Link>
@@ -95,8 +108,10 @@ export function VenuePage({ d }: { d: VenueData }) {
         </div>
         <div className="im rv"><Pic name={d.intro.photo} sizes="(max-width:760px) 90vw, 44vw" alt={d.intro.alt} loading="lazy" /></div>
       </section>
+  );
 
-      {/* ── Toutes les photos ── */}
+  /* ── Toutes les photos ── */
+  const galerie = (
       <section className="gal">
         <div className="outils">
           <button type="button" className="pill" onClick={() => setOpen({ vues: d.photos, start: 0 })}>{v.allPhotos} ({d.photos.length})<Arrow /></button>
@@ -116,8 +131,10 @@ export function VenuePage({ d }: { d: VenueData }) {
           })}
         </div>
       </section>
+  );
 
-      {/* ── Configurations ── */}
+  /* ── Configurations ── */
+  const configs = (
       <section className="duo inv cfg">
         <div className="im">
           {d.configurations.map((x, i) => (
@@ -133,41 +150,49 @@ export function VenuePage({ d }: { d: VenueData }) {
             ))}
           </div>
           <div className="det" aria-live="polite">
-            {c.capacity && <p className="cap t">{c.capacity} {v.people}</p>}
-            <p className="txt2">{c.description}</p>
+            {c?.capacity && <p className="cap t">{c.capacity} {v.people}</p>}
+            <p className="txt2">{c?.description}</p>
           </div>
         </div>
       </section>
+  );
 
-      {/* ── Équipements, sur fond bleu nuit ── */}
+  /* ── Équipements, sur fond bleu nuit ── */
+  const equip = (
       <section className="nuit dsec">
         <div className="tx">
-          <p className="k">{d.kickers?.amenities ?? v.amenities.kicker}</p>
-          <h2 className="t rv">{v.amenities.title}</h2>
+          {!prod && <p className="k">{d.kickers?.amenities ?? v.amenities.kicker}</p>}
+          <h2 className="t rv">{d.amenitiesTitle ?? v.amenities.title}</h2>
           <div className="cols">
             <div>
-              <h3>{v.amenities.included}</h3>
+              {!prod && <h3>{v.amenities.included}</h3>}
               <ul>{d.amenities.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
-            <div>
-              <h3>{v.amenities.onDemand}</h3>
-              <ul>{d.onDemand.map((x) => <li key={x}>{x}</li>)}</ul>
-            </div>
+            {d.onDemand.length > 0 && (
+              <div>
+                <h3>{v.amenities.onDemand}</h3>
+                <ul>{d.onDemand.map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+            )}
           </div>
         </div>
         <div className="im rv"><Pic name={d.amenitiesPhoto.name} sizes="(max-width:760px) 90vw, 34vw" alt={d.amenitiesPhoto.alt} loading="lazy" /></div>
       </section>
+  );
 
-      {/* ── Surface, capacité, adresse et plan ── */}
+  /* ── Surface, capacité, adresse et plan ── */
+  const plan = (
       <section className="plan">
         <div className="hd3">
           <p className="k">{d.plans.kicker}</p>
           <h2 className="t rv">{d.plans.title}</h2>
-          <ul className="faits">
-            <li>{d.facts.surface}</li>
-            <li>{d.facts.people}</li>
-            <li>{d.facts.address}</li>
-          </ul>
+          {!prod && (
+            <ul className="faits">
+              <li>{d.facts.surface}</li>
+              <li>{d.facts.people}</li>
+              <li>{d.facts.address}</li>
+            </ul>
+          )}
           <div className="liens">
             <button type="button" className="pill" onClick={() => setOpen({ vues: d.plans.items, start: 0, zoom: true })}>{d.plans.enlarge}<Arrow /></button>
             <Trait href={d.plans.url3d}>{v.plan3d}</Trait>
@@ -184,16 +209,18 @@ export function VenuePage({ d }: { d: VenueData }) {
           ))}
         </div>
       </section>
+  );
 
-      {/* ── Formules ── */}
+  /* ── Formules ── */
+  const prix = (
       <section className="prix">
         <div className="hd3">
           <p className="k">{v.pricing.kicker}</p>
-          <h2 className="t rv">{d.tarifs ? v.pricing.title : v.quote}</h2>
+          <h2 className="t rv">{d.pricingTitle ?? (d.tarifs ? v.pricing.title : v.quote)}</h2>
           {d.tarifs && <p className="note">{d.pricingNote ?? v.pricing.note}</p>}
         </div>
         {d.tarifs && (
-          <ul className="form">
+          <ul className={`form n${d.tarifs.length}`}>
             {d.tarifs.map((x) => (
               <li key={x.label}>
                 <h3>{x.label}</h3>
@@ -203,7 +230,13 @@ export function VenuePage({ d }: { d: VenueData }) {
             ))}
           </ul>
         )}
-        <div className={d.tarifs ? 'resa' : 'resa seul'}>
+        {d.options && (
+          <div className="opts">
+            <h3>{d.options.title}</h3>
+            <ul>{d.options.items.map((x) => <li key={x.label}><span>{x.label}</span><b>{x.price}</b></li>)}</ul>
+          </div>
+        )}
+        <div className={d.tarifs && !d.contact ? 'resa' : 'resa seul'}>
           {d.price && <p>{v.from} <b>{d.price}</b><span>{v.ctaBand.note}</span></p>}
           <div className="liens">
             <Link className="pill" to={p(d.booking)}>{book}<Arrow /></Link>
@@ -216,8 +249,10 @@ export function VenuePage({ d }: { d: VenueData }) {
           )}
         </div>
       </section>
+  );
 
-      {/* ── Accès ── */}
+  /* ── Accès ── */
+  const acces = (
       <section className="acc">
         <div className="tx">
           <p className="k">{v.access.kicker}</p>
@@ -236,8 +271,10 @@ export function VenuePage({ d }: { d: VenueData }) {
             : <button type="button" onClick={() => setMap(true)}><span className="pill">{v.access.map}<Arrow /></span></button>}
         </div>
       </section>
+  );
 
-      {/* ── Lieu suivant ── */}
+  /* ── Lieu suivant ── */
+  const suite = (
       <section className="suite">
         <Link
           className="gr dsec"
@@ -265,8 +302,51 @@ export function VenuePage({ d }: { d: VenueData }) {
           </ul>
         </div>
       </section>
+  );
 
-      <BookButton to={d.booking} label={d.contact ? t.spaces.cta.button : undefined} guard={GUARD} />
+  /* ── Productions : références, description, espace complémentaire ── */
+  const refs = prod && (
+      <section className="refs">
+        <h2 className="t rv">{prod.refs.title}</h2>
+        <div className="mur">
+          {prod.refs.photos.map((x) => <Pic key={x.name} name={x.name} sizes="(max-width:760px) 30vw, 15vw" alt={x.alt} loading="lazy" />)}
+        </div>
+      </section>
+  );
+  const apropos = prod && (
+      <section className="duo">
+        <div className="tx rv">
+          <h2 className="t">{prod.about.title}</h2>
+          {paras(prod.about.text)}
+          <ul className="faits">
+            <li>{d.facts.address}</li>
+            <li>{d.facts.surface}</li>
+            <li>{d.facts.people}</li>
+          </ul>
+        </div>
+        <div className="im rv"><Pic name={prod.about.photo.name} sizes="(max-width:760px) 90vw, 44vw" alt={prod.about.photo.alt} loading="lazy" /></div>
+      </section>
+  );
+  const extra = prod && (
+      <section className="duo sup">
+        <div className="im rv"><Pic name={prod.extra.photo.name} sizes="(max-width:760px) 90vw, 44vw" alt={prod.extra.photo.alt} loading="lazy" /></div>
+        <div className="tx rv">
+          <h2 className="t">{prod.extra.title}</h2>
+          <ul className="faits">{prod.extra.items.map((x) => <li key={x}>{x}</li>)}</ul>
+        </div>
+      </section>
+  );
+
+  return (
+    <div className="ho lieu" ref={page}>
+      {ouverture}
+      {lieu}
+      {prod
+        ? <>{refs}{apropos}{equip}{galerie}{extra}{plan}{prix}{acces}</>
+        : <>{galerie}{d.configurations.length > 0 && configs}{equip}{plan}{prix}{acces}</>}
+      {suite}
+
+      <BookButton to={d.booking} label={d.contact ? book : undefined} guard={GUARD} />
       <HomeNewsletterPopup />
       {open && <Visionneuse {...open} onClose={() => setOpen(null)} />}
     </div>

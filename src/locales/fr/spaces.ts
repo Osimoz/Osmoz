@@ -29,7 +29,7 @@ export const spaces = {
   book: 'Réserver ce lieu',
   cta: {
     kicker: 'Privatisation clé en main',
-    title: 'Pas encore sûr de quel espace vous convient ?',
+    title: 'Vous ne savez pas encore quel lieu choisir ?',
     button: 'Nous contacter',
     contact: 'Contactez-nous',
   },

@@ -33,6 +33,65 @@ export const penthouse: PenthouseDictionary = {
   configurationAltAfter: ' La Défense',
   amenities: ['High-speed wifi', 'Connected screens', 'Confidential meeting room', 'Flipchart', 'HDMI cable', 'Modular spaces', 'Private 150 m² garden', 'Panoramic view of Paris'],
   amenitiesOnDemand: ['Private chef', 'Catering', 'Team-building activities', 'Wine tasting', 'Outdoor activities'],
+  // "Productions" page (shoots, filming): translated from the French production brochure.
+  production: {
+    usages: ['Production', 'Photo shoots', 'Filming'],
+    pills: ['150 m²', 'Up to 40 people'],
+    vision: {
+      title: 'Our vision',
+      text: 'Photo shoots, filming, interviews, content creation, editorial or advertising productions… OSMOZ spaces adapt precisely to each project, in a distinctive, warm atmosphere.\n\nWe provide tailor-made support, where every detail is carefully thought through to make your production easier and offer a setting that is as functional as it is inspiring.\n\nThe OSMOZ Penthouse is more than a set: a space perched above Paris, dressed in a 70s aesthetic, designed to bring your productions to life.',
+    },
+    refs: { title: 'They chose the Penthouse', alt: 'Production shot at the OSMOZ Penthouse' },
+    about: {
+      title: 'The OSMOZ Penthouse',
+      text: 'On the top floor of a tower in La Défense, OSMOZ unveils a confidential 150 m² penthouse, available for fully private hire, with a hanging garden and a panoramic view over all of Paris.\n\nA rare and unexpected place, the Penthouse combines an elegant 70s atmosphere with vast, light-filled spaces: a large living room, a dining room, several rooms with distinctive decors and a garden open to the sky in the heart of the cityscape.',
+    },
+    facts: { surface: 'Floor area: 150 m²', people: 'Capacity: up to 40 people', address: 'Address: Tour Cofonca, 6-8 rue Jean Jaurès, 92800 Puteaux' },
+    assets: {
+      title: 'Designed to make every production easier',
+      items: [
+        'Lift with direct access to the Penthouse for models, stylists, photographers and creative teams',
+        'Dedicated goods lift for production gear, equipment and catering',
+        'Parking spaces available to ease access and logistics',
+        'Modular spaces that adapt to the needs of each production',
+        'Multiple decors and perspectives to vary your shots',
+      ],
+    },
+    groups: { sejour: 'The living room', reunion: 'The meeting room', jardin: 'The garden', petitSalon: 'The small lounge', annexes: 'The other rooms' },
+    extra: {
+      title: 'Additional space for large productions',
+      items: [
+        'An additional space in the basement can be hired for productions of more than 30 people',
+        'Lets you keep the Penthouse exclusively for the shoot',
+        'A large room dedicated to catering and breaks.',
+        'Two additional rooms that can be used for styling, hair & make-up.',
+      ],
+      alt: 'Additional basement space at the OSMOZ Penthouse',
+    },
+    plan: {
+      kicker: 'Floor plan',
+      title: 'Floor plans',
+      alt: 'Floor plan of the OSMOZ Penthouse',
+      enlarge: 'Enlarge the floor plan',
+      lifts: 'Lift dimensions',
+      liftsAlt: 'Penthouse lift: 120 cm × 147 cm, cabin height 214 cm, door 80 cm, door height 201 cm. Goods lift: 139 cm × 81.5 cm, cabin height 206 cm, door 95.5 cm, door height 200 cm.',
+    },
+    pricing: {
+      title: 'OSMOZ Penthouse rates, audiovisual productions',
+      note: 'Prices excl. VAT, day from 8am to 8pm. OSMOZ location manager included.',
+      tarifs: [
+        { label: 'Crew of up to 20 people', price: '€6,000', hours: 'Apartment and rooftop.' },
+        { label: 'Crew of more than 20 people', price: '€9,900', hours: 'Apartment and rooftop, one annex room of your choice (12th floor or basement) for catering, make-up or dressing rooms.' },
+        { label: 'Press editorial rate', price: '€2,500', hours: 'For press and magazine shoots only, crew of 10 people maximum. Apartment and rooftop.' },
+      ],
+      optionsTitle: 'Options',
+      options: [
+        { label: 'Additional hour (before 8am or after 8pm)', price: '€400' },
+        { label: 'Additional annex room', price: '€2,000' },
+        { label: 'Parking space', price: '€125' },
+      ],
+    },
+  },
   tarifs: [
     { label: 'Half day', hours: '8:30am - 12pm  or  2pm - 6pm', price: '1,499 €' },
     { label: 'Full day', hours: '8:30am - 6:30pm', price: '2,499 €' },
@@ -53,6 +112,7 @@ export const penthouse: PenthouseDictionary = {
     loft: { title: 'Le Loft', location: 'Le Marais, Paris 3rd', surface: '110 m²', capacity: '25 people' },
     duplex: { title: 'Le Duplex Haussmannien', location: 'Montmartre, Paris 2nd', surface: '300 m²', capacity: '40 people' },
     bonneNouvelle: { title: 'Bonne Nouvelle', location: 'Bonne Nouvelle, Paris 9th', surface: '100 m²', capacity: '30 people' },
+    laPlace: { title: 'La Place', location: 'Le Marais, Paris 4th', surface: '155 m²', capacity: '60 people' },
   },
   jsonLd: {
     description: 'Penthouse of 150 m² with a 150 m² hanging garden on the top floor of a La Défense tower. Panoramic view over Paris and the Eiffel Tower, 70s aesthetic, confidential meeting room. Ideal for off-sites, cocktail parties, board meetings and outdoor events for up to 40 people. Exclusive day hire for companies.',

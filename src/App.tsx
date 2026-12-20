@@ -9,7 +9,7 @@ import HomeV2 from './pages/HomeV2';
 import Spaces from './pages/Spaces';
 import Loft from './pages/Loft';
 import Duplex from './pages/Duplex';
-import PenthouseOsmoz from './pages/PenthouseOsmoz';
+import Penthouse from './pages/Penthouse';
 import BonneNouvelle from './pages/BonneNouvelle';
 import BonneNouvellePresentation from './pages/BonneNouvellePresentation';
 import Contact from './pages/Contact';
@@ -31,7 +31,7 @@ const PAGES: Record<RouteKey, ReactElement> = {
   spaces: <Spaces />,
   loft: <Loft />,
   duplex: <Duplex />,
-  penthouse: <PenthouseOsmoz />,
+  penthouse: <Penthouse />,
   bonneNouvelle: <BonneNouvelle />,
   laPlace: <LaPlace />,
   contact: <Contact />,

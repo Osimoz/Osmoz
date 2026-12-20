@@ -30,7 +30,7 @@ export const spaces: SpacesDictionary = {
   book: 'Book this space',
   cta: {
     kicker: 'Turnkey private hire',
-    title: 'Not sure which space is right for you?',
+    title: 'Not sure yet which venue to choose?',
     button: 'Contact us',
     contact: 'Contact us',
   },

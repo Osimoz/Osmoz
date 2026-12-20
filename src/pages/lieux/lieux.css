@@ -78,8 +78,10 @@
 .ho.ho.ho.ho.ho .cat.range .carte.act .pill{color:var(--accent)}
 .ho.ho.ho.ho.ho .cat.range .carte.act .pill:after{transform:scaleX(1);transform-origin:left}
 .ho.ho .carte:focus-visible{outline-offset:8px}
+/* La phrase de l'accueil, seule : la question qui suit apporte son propre espace */
+.ho .jr.seul{padding:22vh 0 10vh}
 /* Fin de catalogue : la question, puis le bouton plein, centrés */
-.ho .quest{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22vh var(--m) 24vh;background:#fff}
+.ho .quest{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16vh var(--m) 24vh;background:#fff}
 .ho .quest .k{margin-bottom:2.6vh}
 .ho .quest h2.t{font-size:min(var(--big),56px);line-height:1.12;max-width:16em;text-wrap:balance}
 .ho .btn{display:inline-flex;align-items:center;justify-content:center;gap:.8em;min-height:56px;margin-top:6vh;padding:0 2.4em;border-radius:999px;background:var(--navy);color:#fff;border:1px solid var(--navy);font:400 clamp(15.5px,1.15vw,19px)/1 var(--f-text);box-shadow:0 6px 18px -10px rgba(1,20,42,.4);transition:background-color .3s,border-color .3s}
@@ -87,6 +89,14 @@
 .ho .btn svg{width:1em;height:1em;transition:transform .3s}.ho .btn:hover svg{transform:translateX(4px)}
 
 /* ══════ Page d'un lieu ══════ */
+/* Lieu de production : références en mur d'images (proportions d'origine), options, liste d'atouts */
+.ho .refs{padding:16vh var(--m) 4vh}.ho .refs h2.t{font-size:var(--big);margin-bottom:6vh}
+.ho .mur{columns:6;column-gap:clamp(8px,1vw,16px)}.ho .mur picture,.ho .mur img{display:block;width:100%;height:auto}.ho .mur>*{margin-bottom:clamp(8px,1vw,16px);break-inside:avoid}
+.ho .duo .faits{margin-top:4vh}.ho .duo.sup .tx{order:2}
+.ho .form.n3{grid-template-columns:repeat(3,1fr)}.ho .form.n3 .h{line-height:1.5;max-width:26em;white-space:normal}
+.ho .opts{margin:0 0 6vh}.ho .opts h3{font:var(--w-title) var(--txt)/1.3 var(--f-title);margin-bottom:10px}
+.ho .opts li{display:flex;justify-content:space-between;gap:20px;font-size:var(--txt);padding:14px 0;border-top:1px solid var(--trait);max-width:44em}.ho .opts li:last-child{border-bottom:1px solid var(--trait)}.ho .opts b{font-weight:500;white-space:nowrap}
+
 /* Ouverture */
 .ho .ouv{position:relative;height:94vh;height:94svh;min-height:480px;overflow:hidden}
 .ho .ouv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -217,3 +227,5 @@
   .ho .vis .scn img{max-width:100vw}.ho.ho .vis .fl{top:auto;bottom:8px;left:6px}.ho.ho .vis .fl.d{right:6px}.ho .vis .leg{flex-direction:column;align-items:center;gap:0;bottom:9px;left:60px;right:60px;line-height:21px}
 }
 @media (prefers-reduced-motion:reduce){.ho :is(.carte,.suite,.inv,.vis,.rangee) img,.ho :is(.carte,.cta,.fond span),.ho :is(.tete,.ouv .tt)>*{transition:none!important;animation:none!important}}
+
+@media (max-width:760px){.ho .refs{padding:72px 5vw 8px}.ho .refs h2.t{margin-bottom:26px}.ho .mur{columns:3}.ho .form.n3{grid-template-columns:1fr}.ho .form.n3 li{display:block}.ho .form.n3 li .h{margin-top:6px}.ho .opts{margin:8px 0 30px}.ho .opts li{font-size:15px}}

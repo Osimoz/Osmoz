@@ -22,6 +22,7 @@ export function usePage(page: RefObject<HTMLElement>, key: string) {
     if (!root || !bar) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dark = [...root.querySelectorAll('.dsec')];
+    const phone = window.matchMedia('(max-width:760px)');
     const lines = still ? [] : [...root.querySelectorAll<HTMLElement>('[data-mx]')];
     const slow = still ? [] : [...root.querySelectorAll<HTMLElement>('[data-par]')];
     const end = still ? null : root.querySelector<HTMLElement>('.fn .fr');
@@ -39,7 +40,7 @@ export function usePage(page: RefObject<HTMLElement>, key: string) {
         const box = el.parentElement!.getBoundingClientRect();
         if (box.bottom < -H || box.top > 2 * H) continue;
         const f = (box.top + box.height / 2 - H / 2) / H; // 0 : la ligne est au milieu de l'écran
-        el.style.transform = `translate3d(${(Number(el.dataset.mx) * f).toFixed(3)}vw,0,0)`;
+        el.style.transform = `translate3d(${(Number(el.dataset.mx) * (phone.matches ? 1.5 : 1) * f).toFixed(3)}vw,0,0)`;
       }
       for (const el of slow) {
         const box = el.parentElement!.getBoundingClientRect();
