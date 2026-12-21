@@ -23,6 +23,7 @@ import Articles from './pages/Articles';
 import ArticleDetail from './pages/ArticleDetail';
 import NotFound from './pages/NotFound';
 import LaPlace from './pages/LaPlace';
+import Realisations from './pages/Realisations';
 
 // Une page par clé de route de src/lib/seo-config.json. Une clé sans page (ou
 // l'inverse) est une erreur de compilation.
@@ -34,6 +35,7 @@ const PAGES: Record<RouteKey, ReactElement> = {
   penthouse: <Penthouse />,
   bonneNouvelle: <BonneNouvelle />,
   laPlace: <LaPlace />,
+  realisations: <Realisations />,
   contact: <Contact />,
   reservation: <Reservation />,
   faq: <QuestionsFrequentes />,

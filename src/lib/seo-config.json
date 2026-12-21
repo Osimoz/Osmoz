@@ -172,6 +172,21 @@
         "description": "A private chef, partner caterers and team-building activities for your offsite or corporate event in Paris, all organised for you in our private event spaces."
       }
     },
+    "realisations": {
+      "path": {
+        "fr": "/realisations",
+        "en": "/en/projects"
+      },
+      "fr": {
+        "title": "Réalisations OSMOZ : shootings, tournages et showrooms dans nos lieux",
+        "description": "Showrooms, shootings photo, tournages, campagnes, lookbooks : les projets accueillis dans les lieux OSMOZ à Paris, de Maison Margiela à MCM."
+      },
+      "en": {
+        "title": "OSMOZ projects: photo shoots, filming and showrooms in our venues",
+        "description": "Showrooms, photo shoots, filming, campaigns, lookbooks: the projects hosted in OSMOZ venues in Paris, from Maison Margiela to MCM."
+      },
+      "image": "https://osmoz-space.com/images/lieux/rz-mg-01-960.webp"
+    },
     "articles": {
       "path": {
         "fr": "/articles"

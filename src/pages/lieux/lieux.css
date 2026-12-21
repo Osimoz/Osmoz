@@ -1,6 +1,6 @@
 /* Pages « Espaces » et lieux. Même charte que l'accueil (home.css) : tout est sous .ho.
    Aucun titre plus gros que celui de l'accueil (--hero), sauf les noms de la variante B. */
-.ho:is(.esp,.lieu){--txt:clamp(15px,1.12vw,19px);--lin:#f4f1ed;--trait:rgba(1,20,42,.16);--m:4.4vw;background:#fff}
+.ho:is(.esp,.lieu,.rea){--txt:clamp(15px,1.12vw,19px);--lin:#f4f1ed;--trait:rgba(1,20,42,.16);--m:4.4vw;background:#fff}
 .ho:is(.esp,.lieu) :is(button,select){font:inherit;color:inherit;background:none;border:0;border-radius:0;cursor:pointer}
 .ho:is(.esp,.lieu) :is(ul){list-style:none}
 .ho:is(.esp,.lieu) .k{color:var(--taupe-dark)}.ho:is(.esp,.lieu) .dsec .k,.ho.esp .fn .k{color:rgba(255,255,255,.72)}
@@ -71,12 +71,17 @@
 .ho .carte .inf{display:block;font-size:clamp(14px,1vw,16.5px);line-height:1.5;color:var(--taupe-dark);margin-top:6px}.ho .carte .inf.b{margin-top:0;color:var(--navy)}
 .ho .carte .pill{margin-top:4px}
 /* La fiche active (survolée, ou celle où en est la rangée) est mise en avant, les autres en retrait */
-.ho .cat.range .carte.act{transform:scale(1.055);z-index:2}
-.ho .cat.range .carte.act .ph{box-shadow:0 34px 44px -30px rgba(1,20,42,.45)}
-.ho .cat.range .carte:not(.act){opacity:.62}
-.ho .cat.range .carte.act .ph img{transform:scale(1.04)}
-.ho.ho.ho.ho.ho .cat.range .carte.act .pill{color:var(--accent)}
-.ho.ho.ho.ho.ho .cat.range .carte.act .pill:after{transform:scaleX(1);transform-origin:left}
+.ho .carte,.ho .carte .ph,.ho .carte .ph img{transition-duration:.3s}
+/* au repos, la fiche où en est la rangée est à peine en avant ; les autres un peu en retrait */
+.ho .cat.vu .carte.act{transform:scale(1.02);z-index:2}
+.ho .cat.vu .carte:not(.act){opacity:.72}
+/* survol (ou clavier) : la fiche grossit de 5 à 6 %, passe devant avec une ombre douce, sa photo zoome à peine */
+.ho .cat.vu .carte.hov{transform:scale(1.058);z-index:3;opacity:1}
+.ho .cat.vu .carte.hov .ph{box-shadow:0 34px 44px -30px rgba(1,20,42,.45)}
+.ho .cat.vu .carte.hov .ph img{transform:scale(1.04)}
+.ho .cat.vu .rangee:has(.hov) .carte:not(.hov){opacity:.6}
+.ho.ho.ho.ho.ho .cat.vu .carte.hov .pill{color:var(--accent)}
+.ho.ho.ho.ho.ho .cat.vu .carte.hov .pill:after{transform:scaleX(1);transform-origin:left}
 .ho.ho .carte:focus-visible{outline-offset:8px}
 /* La phrase de l'accueil, seule : la question qui suit apporte son propre espace */
 .ho .jr.seul{padding:22vh 0 10vh}
@@ -87,6 +92,35 @@
 .ho .btn{display:inline-flex;align-items:center;justify-content:center;gap:.8em;min-height:56px;margin-top:6vh;padding:0 2.4em;border-radius:999px;background:var(--navy);color:#fff;border:1px solid var(--navy);font:400 clamp(15.5px,1.15vw,19px)/1 var(--f-text);box-shadow:0 6px 18px -10px rgba(1,20,42,.4);transition:background-color .3s,border-color .3s}
 .ho .btn:is(:hover,:focus-visible){background:var(--accent);border-color:var(--accent)}
 .ho .btn svg{width:1em;height:1em;transition:transform .3s}.ho .btn:hover svg{transform:translateX(4px)}
+
+/* ══════ Film : symbole « lecture » et fenêtre ══════ */
+.ho .lect{display:inline-grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:rgba(1,20,42,.78);color:#fff;font-size:15px}.ho .lect svg{width:.8em;margin-left:.14em}
+.ho .pill .lect{font-size:11px;background:var(--navy);margin-right:.2em}
+.ho .jouer{position:relative;display:block;width:100%;cursor:pointer}.ho .jouer .lect{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(15px,1.5vw,22px);transition:background-color .3s}.ho .jouer:is(:hover,:focus-visible) .lect{background:var(--accent)}
+.ho .vis.film .scn video{max-width:calc(100vw - 150px);max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);width:auto;height:auto;background:#000}
+.ho .vis.film .leg{flex-wrap:wrap;gap:4px 18px;bottom:14px}.ho .vis.film .leg a{border-bottom:1px solid currentColor}
+.ho .refs>.pill{margin-top:3vh}
+/* accueil : le lien du quatrième moment */
+.ho .vers{white-space:nowrap;border-bottom:1px solid currentColor;pointer-events:auto}.ho .vers svg{display:inline-block;width:.7em;height:.7em;margin-left:.45em}
+
+/* ══════ Page « Réalisations » : une mosaïque par projet ══════ */
+.ho .pi-intro{display:grid;grid-template-columns:18.1vw 1fr;padding:max(26vh,180px) 2vw 16vh}
+.ho .pi-intro .k{padding-top:.6em}
+.ho .pi-intro h1{font-size:var(--big);line-height:1.14;max-width:62vw;animation:monte .9s cubic-bezier(.2,.7,.2,1) both}
+.ho .prj{position:relative;height:380vh}
+.ho .prj .ps{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#fff}
+.ho .prj .pi{position:absolute;display:block;padding:0;background:#eeeae6;cursor:zoom-in;will-change:transform}
+.ho .prj .pi img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}.ho .prj .pi:is(:hover,:focus-visible) img{opacity:.86}
+.ho .ptitle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:80vw;text-align:center;z-index:5;pointer-events:none;will-change:opacity}
+.ho .ptitle h2{font-size:var(--hero);line-height:1.05;text-shadow:0 0 22px #fff,0 0 8px #fff}
+.ho .ptitle p{font-size:var(--txt);margin-top:.9em;text-shadow:0 0 10px #fff,0 0 4px #fff}.ho .ptitle .cr{color:var(--taupe-dark);margin-top:.4em}
+.ho .ptitle .act{display:flex;justify-content:center;gap:10px 32px;flex-wrap:wrap;margin-top:1.6vh}.ho .ptitle .pill{pointer-events:auto;text-shadow:0 0 10px #fff,0 0 4px #fff}
+.ho .prj.vide{height:auto}.ho .prj.vide .ps{position:relative;height:86vh;border-top:1px solid var(--trait)}
+.ho .ou2{padding:16vh var(--m) 18vh;border-top:1px solid var(--trait)}
+.ho .ou2 ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2vw,36px);margin-top:5vh}
+.ho .ou2 a{display:block;overflow:hidden}.ho .ou2 img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.ho .ou2 img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}.ho .ou2 a:hover img{transform:scale(1.04)}
+.ho .ou2 b{display:block;font-size:clamp(20px,1.6vw,28px);line-height:1.15;margin-top:18px;font-weight:var(--w-title)}
 
 /* ══════ Page d'un lieu ══════ */
 /* Lieu de production : références en mur d'images (proportions d'origine), options, liste d'atouts */
@@ -191,7 +225,7 @@
 .ho.ho .vis .fl{position:absolute;top:calc(50% - 23px);left:14px}.ho.ho .vis .fl.d{left:auto;right:14px}
 
 @media (max-width:760px){
-  .ho:is(.esp,.lieu){--m:5vw;--txt:16px}
+  .ho:is(.esp,.lieu,.rea){--m:5vw;--txt:16px}
   .ho:is(.esp,.lieu) h2.t{font-size:clamp(27px,7.8vw,36px);line-height:1.12}
   .ho:is(.esp,.lieu) .k{font-size:14px}
   .ho .tete{padding:max(7.8vh,52px) 7vw 2vh}.ho .tete .k{margin-bottom:12px}.ho .tete h1{font-size:clamp(29px,8.4vw,38px);line-height:1.08}.ho .tete .sub{margin-top:14px;max-width:19em}
@@ -203,7 +237,7 @@
   .ho .cat .ctl{position:absolute;right:5vw;top:calc(100% + 6px);height:auto;z-index:3}.ho .cat .ctl .fl{display:none}.ho .cat .cpt{margin:0;font-size:14px;line-height:17px}.ho .cpt{margin-right:auto}
   .ho .rangee{--g:14px;padding:26px 5vw 56px}
   .ho .carte{flex-basis:76vw;transform-origin:50% 40%}
-  .ho .cat.range .carte.act{transform:scale(1.04)}.ho .cat.range .carte:not(.act){opacity:.7}
+  .ho .cat.vu .carte.act{transform:scale(1.04)}.ho .cat.vu .carte:not(.act){opacity:.7}
   .ho .carte .nom{margin-top:16px}.ho.ho .carte h2.t{font-size:23px}.ho .carte .inf{font-size:15px}
   .ho .quest{padding:14vh 6vw 16vh}.ho .quest h2.t{font-size:clamp(27px,7.8vw,36px)}.ho .btn{min-height:54px;font-size:16px;margin-top:4.5vh}
 
@@ -229,3 +263,11 @@
 @media (prefers-reduced-motion:reduce){.ho :is(.carte,.suite,.inv,.vis,.rangee) img,.ho :is(.carte,.cta,.fond span),.ho :is(.tete,.ouv .tt)>*{transition:none!important;animation:none!important}}
 
 @media (max-width:760px){.ho .refs{padding:72px 5vw 8px}.ho .refs h2.t{margin-bottom:26px}.ho .mur{columns:3}.ho .form.n3{grid-template-columns:1fr}.ho .form.n3 li{display:block}.ho .form.n3 li .h{margin-top:6px}.ho .opts{margin:8px 0 30px}.ho .opts li{font-size:15px}}
+
+@media (max-width:760px){
+  .ho .pi-intro{display:block;padding:150px 5vw 80px}.ho .pi-intro h1{font-size:clamp(25px,7vw,32px);max-width:none;margin-top:14px}
+  .ho .prj .pi{scale:1.8}
+  .ho .ptitle{width:90vw}.ho .ptitle h2{font-size:clamp(30px,9vw,40px)}
+  .ho .ou2{padding:80px 5vw 90px}.ho .ou2 ul{grid-template-columns:1fr 1fr;gap:14px}.ho .ou2 b{font-size:19px;margin-top:12px}
+  .ho .vis.film .scn video{max-width:100vw}.ho .vis.film .leg{font-size:13.5px;line-height:19px;flex-direction:row;left:16px;right:16px}
+}

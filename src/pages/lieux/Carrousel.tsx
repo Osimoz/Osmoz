@@ -11,14 +11,14 @@ import { useCards } from './useCards';
 import { useFiltered } from './useFiltered';
 import { useSlider } from './useSlider';
 
-function Carte({ lieu, order, active, onHover }: { lieu: Lieu; order: number; active: boolean; onHover: (key: LieuKey | null) => void }) {
+function Carte({ lieu, order, active, hovered, onHover }: { lieu: Lieu; order: number; active: boolean; hovered: boolean; onHover: (key: LieuKey | null) => void }) {
   const { p } = useLocale();
   const navigate = useNavigate();
   const f = useFiche(lieu);
   const to = p(lieu.link);
   return (
     <Link
-      className={`carte${active ? ' act' : ''}`}
+      className={`carte${active ? ' act' : ''}${hovered ? ' hov' : ''}`}
       data-lieu={lieu.key}
       to={to}
       draggable={false}
@@ -74,7 +74,7 @@ export function Carrousel({ filters, onChange, hero }: { filters: Filters; onCha
           {shown.map((l, i) => <Nom key={l.key} lieu={l} on={i === index} />)}
         </p>
         <div className="rangee" ref={track}>
-          {shown.map((l, i) => <Carte key={l.key} lieu={l} order={i} active={i === index} onHover={setHover} />)}
+          {shown.map((l, i) => <Carte key={l.key} lieu={l} order={i} active={i === index} hovered={l.key === hover} onHover={setHover} />)}
           {!shown.length && <Aucun />}
         </div>
       </div>

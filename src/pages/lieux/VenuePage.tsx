@@ -6,6 +6,7 @@ import { Arrow } from '../home/Photo';
 import '../home/home.css';
 import './lieux.css';
 import { BookButton } from './BookButton';
+import { Film, Lecture, type FilmData } from './Film';
 import { Controls } from './Controls';
 import type { LieuPhoto } from './photos';
 import { LIEUX } from './photos';
@@ -43,7 +44,8 @@ export interface VenueData {
   options?: { title: string; items: readonly { label: string; price: string }[] };
   /** Lieu de production (shootings, tournages) : autre ordre des blocs, pas de formules de journée de travail. */
   production?: {
-    refs: { title: string; photos: readonly Vue[] };
+    /** `film` : le visuel de ce nom ouvre le film ; `link` : vers la page Réalisations. */
+    refs: { title: string; photos: readonly Vue[]; film?: FilmData & { on: LieuPhoto }; link?: { label: string; to: string } };
     about: { title: string; text: string; photo: Vue };
     extra: { title: string; items: readonly string[]; photo: Vue };
   };
@@ -73,6 +75,7 @@ export function VenuePage({ d }: { d: VenueData }) {
   const [config, setConfig] = useState(0);
   const [open, setOpen] = useState<{ vues: readonly Vue[]; start: number; zoom?: boolean } | null>(null);
   const [map, setMap] = useState(false);
+  const [film, setFilm] = useState(false);
   const navigate = useNavigate();
   usePage(page, lang + d.id);
   const g = t.shared.gallery;
@@ -309,8 +312,14 @@ export function VenuePage({ d }: { d: VenueData }) {
       <section className="refs">
         <h2 className="t rv">{prod.refs.title}</h2>
         <div className="mur">
-          {prod.refs.photos.map((x) => <Pic key={x.name} name={x.name} sizes="(max-width:760px) 30vw, 15vw" alt={x.alt} loading="lazy" />)}
+          {prod.refs.photos.map((x) => {
+            const pic = <Pic name={x.name} sizes="(max-width:760px) 30vw, 15vw" alt={x.alt} loading="lazy" />;
+            return prod.refs.film?.on === x.name
+              ? <button type="button" className="jouer" key={x.name} aria-label={prod.refs.film.title} onClick={() => setFilm(true)}>{pic}<Lecture /></button>
+              : <div key={x.name}>{pic}</div>;
+          })}
         </div>
+        {prod.refs.link && <Link className="pill" to={p(prod.refs.link.to)}>{prod.refs.link.label}<Arrow /></Link>}
       </section>
   );
   const apropos = prod && (
@@ -349,6 +358,7 @@ export function VenuePage({ d }: { d: VenueData }) {
       <BookButton to={d.booking} label={d.contact ? book : undefined} guard={GUARD} />
       <HomeNewsletterPopup />
       {open && <Visionneuse {...open} onClose={() => setOpen(null)} />}
+      {film && prod?.refs.film && <Film film={prod.refs.film} onClose={() => setFilm(false)} />}
     </div>
   );
 }

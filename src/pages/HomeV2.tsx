@@ -157,7 +157,7 @@ export default function HomeV2() {
                   </div>
                 </div>
                 <div className="txt" id="txt">
-                  {h.moments.items.map((m, i) => <p key={i}>{m.text}</p>)}
+                  {h.moments.items.map((m, i) => <p key={i}>{m.text}{i === 3 && <> <Link className="vers" to={p('/realisations')}>{t.realisations.link}<Arrow /></Link></>}</p>)}
                 </div>
               </div>
             </div>

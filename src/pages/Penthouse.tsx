@@ -3,6 +3,7 @@ import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
 import type { LieuPhoto } from './lieux/photos';
 import { VenuePage, type VenueData } from './lieux/VenuePage';
+import { FILM_MCM } from './realisations/projets';
 
 // Galerie : les photos de la page d'origine, rangées par espace (ceux de la plaquette),
 // dans leur ordre d'origine à l'intérieur de chaque espace.
@@ -113,7 +114,12 @@ export default function Penthouse() {
     onDemand: [],
     amenitiesPhoto: { name: 'pt-bureau-24', label: x.groups.reunion, alt: `${h.lightboxPrefix}${h.rooms.bureau} 24` },
     production: {
-      refs: { title: x.refs.title, photos: REFS.map((name) => ({ name, label: '', alt: x.refs.alt })) },
+      refs: {
+        title: x.refs.title,
+        photos: REFS.map((name) => ({ name, label: '', alt: x.refs.alt })),
+        film: { ...FILM_MCM, on: 'pt-ref-16', title: `${t.realisations.projects.mcm.name} – ${t.realisations.film}`, credit: t.realisations.projects.mcm.credit, link: { label: t.realisations.reel, url: FILM_MCM.reel } },
+        link: { label: t.realisations.link, to: '/realisations' },
+      },
       about: { ...x.about, photo: { name: 'pt-sejour-5', label: x.groups.sejour, alt: `${h.lightboxPrefix}${h.rooms.sejour} 5` } },
       extra: { title: x.extra.title, items: x.extra.items, photo: { name: 'pt-sous-sol', label: '', alt: x.extra.alt } },
     },
