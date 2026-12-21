@@ -118,7 +118,6 @@ export default function Penthouse() {
         title: x.refs.title,
         photos: REFS.map((name) => ({ name, label: '', alt: x.refs.alt })),
         film: { ...FILM_MCM, on: 'pt-ref-16', title: `${t.realisations.projects.mcm.name} – ${t.realisations.film}`, credit: t.realisations.projects.mcm.credit, link: { label: t.realisations.reel, url: FILM_MCM.reel } },
-        link: { label: t.realisations.link, to: '/realisations' },
       },
       about: { ...x.about, photo: { name: 'pt-sejour-5', label: x.groups.sejour, alt: `${h.lightboxPrefix}${h.rooms.sejour} 5` } },
       extra: { title: x.extra.title, items: x.extra.items, photo: { name: 'pt-sous-sol', label: '', alt: x.extra.alt } },

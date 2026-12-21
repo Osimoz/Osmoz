@@ -81,7 +81,7 @@ export function PhoneHero() {
             {h.moments.items.map((m, i) => (
               <div className="mo1" key={i}>
                 <h3 className="t">{m.title}</h3>
-                <p>{m.text}{i === 3 && <> <Link className="vers" to={p('/realisations')}>{t.realisations.link}<Arrow /></Link></>}</p>
+                <p>{m.text}</p>
               </div>
             ))}
           </div>
