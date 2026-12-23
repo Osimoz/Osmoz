@@ -9,7 +9,8 @@ export const experience = {
     ctaDiscover: "Découvrir l'expérience",
     ctaRequest: 'Faire une demande',
     scroll: 'Défiler',
-    heroAlt: 'Les deux fondatrices de flou. en cuisine',
+    heroAlt: 'Buffet flou. : œufs mimosa, pain et tartinables',
+    foundersAlt: 'Les deux fondatrices de flou. en cuisine',
   },
   intro: {
     kicker: 'Notre approche',
@@ -46,9 +47,9 @@ export const experience = {
   },
   moments: [
     { temps: 'Petit déjeuner', tags: ["Brigat'", 'Terroir du Nil'], desc: 'Le ton est donné dès le matin. Viennoiseries et pains frais de nos boulangeries partenaires, pour un accueil à la hauteur de votre journée.', alt: 'Petit déjeuner OSMOZ — viennoiseries et pains frais' },
-    { temps: 'Déjeuner', tags: ['Adar', 'Les Cuistots Migrateurs', 'Cheffe Fleur', 'Karmama'], desc: 'Des prestataires engagés dans une cuisine de qualité, préparée sur place. Plats à partager, buffet ou lunchbox : trois formats selon le rythme de votre événement.', alt: 'Déjeuner OSMOZ — cuisine de qualité' },
+    { temps: 'Déjeuner', tags: ['Cheffe privée flou.', 'Adar', 'Les Cuistots Migrateurs', 'Cheffe Fleur', 'Karmama'], desc: 'Des prestataires engagés dans une cuisine de qualité, préparée sur place. Plats à partager, buffet ou lunchbox : trois formats selon le rythme de votre événement.', alt: 'Déjeuner OSMOZ — cuisine de qualité' },
     { temps: 'Pause gourmande', tags: ['Café & thé', 'Douceurs du moment'], desc: 'Une pause pensée pour recharger les esprits autant que les corps. Un moment de respiration dans votre journée, soigné dans ses moindres détails.', alt: 'Pause gourmande OSMOZ' },
-    { temps: 'Dîner & cocktail', tags: ['Cocktail dînatoire', 'Dîner assis'], desc: 'Pour terminer en beauté ou célébrer un moment fort. Nos espaces se transforment au fil de la journée, et la table avec eux.', alt: 'Dîner OSMOZ — soirée élégante' },
+    { temps: 'Dîner & cocktail', tags: ['Cheffe privée flou.', 'Cocktail dînatoire', 'Dîner assis'], desc: 'Pour terminer en beauté ou célébrer un moment fort. Nos espaces se transforment au fil de la journée, et la table avec eux.', alt: 'Dîner OSMOZ — soirée élégante' },
   ],
   activitiesSection: {
     kicker: 'Activités',
@@ -91,6 +92,9 @@ export const experience = {
       ],
     },
   ],
+  // Les trois temps de la page, annoncés par le sommaire de l'ouverture.
+  chapters: ['La cuisine', 'Les team buildings', 'Sur mesure'],
+  catalogue: { previous: 'Activité précédente', next: 'Activité suivante' },
   flou: {
     kicker: 'La cuisine',
     title: 'flou.',
@@ -100,7 +104,7 @@ export const experience = {
     formats: [
       { title: 'Cocktail flou', text: 'Un cocktail déjeunatoire ou dînatoire de 18 pièces, salées et sucrées, pour circuler et échanger.', alt: 'flou. – dressage des assiettes' },
       { title: 'Table flou', text: 'Des plats à partager, posés au centre de la table, pour un repas assis et convivial.', alt: 'flou. – plats à partager au centre de la table' },
-      { title: 'Buffet flou', text: 'Un format plus informel, où chacun se sert à son rythme.', alt: 'flou. – buffet, œufs mimosa' },
+      { title: 'Buffet flou', text: 'Un format plus informel, où chacun se sert à son rythme.', alt: 'flou. – assiettes servies debout' },
     ],
   },
   // Deux ateliers ajoutés à la suite des activités, au même format.

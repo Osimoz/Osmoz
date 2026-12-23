@@ -10,7 +10,8 @@ export const experience: ExperienceDictionary = {
     ctaDiscover: 'Discover the experience',
     ctaRequest: 'Make a request',
     scroll: 'Scroll',
-    heroAlt: 'The two founders of flou. in the kitchen',
+    heroAlt: 'flou. buffet: devilled eggs, bread and spreads',
+    foundersAlt: 'The two founders of flou. in the kitchen',
   },
   intro: {
     kicker: 'Our approach',
@@ -47,9 +48,9 @@ export const experience: ExperienceDictionary = {
   },
   moments: [
     { temps: 'Breakfast', tags: ["Brigat'", 'Terroir du Nil'], desc: 'The tone is set from the morning. Pastries and fresh bread from our partner bakeries, for a welcome that matches your day.', alt: 'OSMOZ breakfast — pastries and fresh bread' },
-    { temps: 'Lunch', tags: ['Adar', 'Les Cuistots Migrateurs', 'Chef Fleur', 'Karmama'], desc: 'Partners committed to quality cooking, prepared on site. Sharing dishes, buffet or lunchbox: three formats to suit the rhythm of your event.', alt: 'OSMOZ lunch — quality cooking' },
+    { temps: 'Lunch', tags: ['Private chef flou.', 'Adar', 'Les Cuistots Migrateurs', 'Chef Fleur', 'Karmama'], desc: 'Partners committed to quality cooking, prepared on site. Sharing dishes, buffet or lunchbox: three formats to suit the rhythm of your event.', alt: 'OSMOZ lunch — quality cooking' },
     { temps: 'Sweet break', tags: ['Coffee & tea', 'Treats of the moment'], desc: 'A break designed to recharge minds as much as bodies. A breather in your day, cared for down to the smallest detail.', alt: 'OSMOZ sweet break' },
-    { temps: 'Dinner & cocktail', tags: ['Cocktail dinner', 'Seated dinner'], desc: 'To end on a high or celebrate a milestone. Our spaces transform as the day goes on, and the table with them.', alt: 'OSMOZ dinner — an elegant evening' },
+    { temps: 'Dinner & cocktail', tags: ['Private chef flou.', 'Cocktail dinner', 'Seated dinner'], desc: 'To end on a high or celebrate a milestone. Our spaces transform as the day goes on, and the table with them.', alt: 'OSMOZ dinner — an elegant evening' },
   ],
   activitiesSection: {
     kicker: 'Activities',
@@ -92,6 +93,9 @@ export const experience: ExperienceDictionary = {
       ],
     },
   ],
+  // Les trois temps de la page, annoncés par le sommaire de l'ouverture.
+  chapters: ['The food', 'Team building', 'Tailor-made'],
+  catalogue: { previous: 'Previous activity', next: 'Next activity' },
   flou: {
     kicker: 'The food',
     title: 'flou.',
@@ -101,7 +105,7 @@ export const experience: ExperienceDictionary = {
     formats: [
       { title: 'Cocktail flou', text: 'A lunch or evening cocktail of 18 pieces, savoury and sweet, to mingle and talk.', alt: 'flou. – plating the dishes' },
       { title: 'Table flou', text: 'Sharing dishes, set in the middle of the table, for a relaxed sit-down meal.', alt: 'flou. – sharing dishes in the middle of the table' },
-      { title: 'Buffet flou', text: 'A more informal format, where everyone helps themselves at their own pace.', alt: 'flou. – buffet, devilled eggs' },
+      { title: 'Buffet flou', text: 'A more informal format, where everyone helps themselves at their own pace.', alt: 'flou. – plates served standing' },
     ],
   },
   // Two workshops added after the activities, in the same format.
