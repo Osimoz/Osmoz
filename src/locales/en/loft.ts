@@ -12,6 +12,7 @@ export const loft: LoftDictionary = {
     text: 'With its glass roof and stone wall, this 110 m² loft combines character and modernity. Two connecting spaces — an intimate meeting room and a warm lounge with an open kitchen — adapt to every professional format.',
     tags: ['Meeting', 'Off-site', 'Workshop', 'Lunch', 'Photo shoot'],
   },
+  rooms: { salon: 'Lounge', seminaire: 'Seminar room', salleAManger: 'Dining room', cuisine: 'Kitchen', accueil: 'Entrance', salonConference: 'Lounge, conference layout', reunion: 'Meeting room', salleDeBain: 'Bathroom' },
   gallery: [
     { label: 'Lounge', alt: 'Loft OSMOZ lounge – glass roof, plenary layout' },
     { label: 'Meeting room', alt: 'Loft OSMOZ meeting room – stone wall, natural light, Le Marais, Paris' },

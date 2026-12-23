@@ -12,6 +12,7 @@ export const loft = {
     text: "Sublimé par une verrière et un mur en pierre, ce loft de 110m² conjugue authenticité et modernité. Deux espaces communicants — une salle de réunion intimiste et un salon chaleureux avec cuisine ouverte — s'adaptent à tous vos formats professionnels.",
     tags: ['Réunion', 'Séminaire', 'Workshop', 'Déjeuner', 'Shooting'],
   },
+  rooms: { salon: 'Salon', seminaire: 'Salle de séminaire', salleAManger: 'Salle à manger', cuisine: 'Cuisine', accueil: 'Accueil', salonConference: 'Salon conférence', reunion: 'Salle de réunion', salleDeBain: 'Salle de bain' },
   gallery: [
     { label: 'Salon', alt: 'Salon Loft OSMOZ – verrière, configuration plénière' },
     { label: 'Salle de réunion', alt: 'Salle de réunion Loft OSMOZ – mur en pierre, lumière naturelle, Paris Marais' },

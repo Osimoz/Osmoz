@@ -4,18 +4,24 @@ import { useLocale } from '../i18n/context';
 import type { LieuPhoto } from './lieux/photos';
 import { VenuePage, type VenueData } from './lieux/VenuePage';
 
-// Galerie : les 14 images de la page d'origine, dans le même ordre que t.loft.gallery.
-const GALERIE: readonly LieuPhoto[] = [
-  'lf-g01', 'lf-g02', 'lf-g03', 'lf-g04', 'lf-g05', 'lf-g06', 'lf-g07',
-  'lf-g08', 'lf-g09', 'lf-g10', 'lf-g11', 'lf-g12', 'lf-g13', 'lf-g14',
+// Galerie : les photos de l'annonce Kactus, dans l'ordre de leur numéro (lf-<numéro>) ;
+// la pièce vient du nom du fichier. Les n° 01, 33 et 34 restent à fournir.
+type Room = 'salon' | 'seminaire' | 'salleAManger' | 'cuisine' | 'accueil' | 'salonConference' | 'reunion' | 'salleDeBain';
+const GALERIE: readonly (readonly [LieuPhoto, Room])[] = [
+  ['lf-02', 'seminaire'], ['lf-03', 'salleAManger'], ['lf-04', 'cuisine'], ['lf-05', 'accueil'], ['lf-06', 'salonConference'], ['lf-07', 'salleAManger'],
+  ['lf-08', 'salleAManger'], ['lf-09', 'salleAManger'], ['lf-10', 'salleAManger'], ['lf-11', 'salleAManger'], ['lf-12', 'salleAManger'], ['lf-13', 'salleAManger'],
+  ['lf-14', 'seminaire'], ['lf-15', 'seminaire'], ['lf-16', 'seminaire'], ['lf-17', 'seminaire'], ['lf-18', 'seminaire'], ['lf-19', 'reunion'],
+  ['lf-20', 'salon'], ['lf-21', 'salon'], ['lf-22', 'salon'], ['lf-23', 'cuisine'], ['lf-24', 'cuisine'], ['lf-25', 'cuisine'],
+  ['lf-26', 'cuisine'], ['lf-27', 'cuisine'], ['lf-28', 'cuisine'], ['lf-29', 'salonConference'], ['lf-30', 'salonConference'], ['lf-31', 'salonConference'],
+  ['lf-32', 'salonConference'], ['lf-35', 'salleDeBain'], ['lf-36', 'salleDeBain'], ['lf-37', 'salleDeBain'],
 ];
 
-// Même ordre que t.loft.configurations ; `image` : rang dans la galerie.
-const CONFIGURATIONS: readonly { capacity: number; image: number }[] = [
-  { capacity: 14, image: 1 },
-  { capacity: 20, image: 7 },
-  { capacity: 25, image: 4 },
-  { capacity: 25, image: 9 },
+// Même ordre que t.loft.configurations.
+const CONFIGURATIONS: readonly { capacity: number; photo: LieuPhoto }[] = [
+  { capacity: 14, photo: 'lf-19' },
+  { capacity: 20, photo: 'lf-14' },
+  { capacity: 25, photo: 'lf-30' },
+  { capacity: 25, photo: 'lf-20' },
 ];
 
 export default function Loft() {
@@ -80,25 +86,26 @@ export default function Loft() {
   };
 
   const autre = (o: { title: string; location: string; surface: string; capacity: string }, link: string) => ({ title: o.title, infos: `${o.location} · ${o.surface} · ${o.capacity}`, link });
+  const vue = (name: LieuPhoto, room: Room) => ({ name, label: l.rooms[room], alt: `${l.configurationAlt} – ${l.rooms[room]}` });
   const data: VenueData = {
     id: 'loft',
     booking: '/reservation?space=loft',
     name: l.name,
     location: l.location,
     pills: l.pills,
-    hero: { name: 'lf-g01', alt: l.heroAlt },
-    intro: { ...l.intro, photo: 'lf-g02', alt: l.gallery[1].alt },
-    photos: GALERIE.map((name, i) => ({ name, ...l.gallery[i] })),
+    hero: { name: 'lf-21', alt: l.heroAlt },
+    intro: { ...l.intro, photo: 'lf-02', alt: vue('lf-02', 'seminaire').alt },
+    photos: GALERIE.map(([name, room]) => vue(name, room)),
     configurations: l.configurations.map((c, i) => ({
       ...c,
       capacity: CONFIGURATIONS[i].capacity,
-      photo: GALERIE[CONFIGURATIONS[i].image],
+      photo: CONFIGURATIONS[i].photo,
       alt: `${l.configurationAlt} – ${v.configurations.altPrefix} ${c.label}`,
     })),
     facts: l.stats,
     amenities: l.amenities,
     onDemand: l.amenitiesOnDemand,
-    amenitiesPhoto: { name: 'lf-g04', ...l.gallery[3] },
+    amenitiesPhoto: vue('lf-04', 'cuisine'),
     plans: {
       ...l.plan,
       items: [{ name: 'plan-loft', label: '', alt: l.plan.alt }],
