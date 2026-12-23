@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 import { dictionaries } from '../../locales';
 import { useLocale } from '../../i18n/context';
 import { rememberLang } from '../../i18n/langChoice';

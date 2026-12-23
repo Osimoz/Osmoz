@@ -3,7 +3,7 @@ import { Mail, Phone } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { Arrow, Photo } from './home/Photo';
 import './home/home.css';
 import './lieux/lieux.css';
@@ -138,7 +138,7 @@ export default function Contact() {
                   <label htmlFor="contact-space" className="lb">{c.form.space}</label>
                   <select id="contact-space" name="space" value={form.space} onChange={handleChange}>
                     <option value="">{c.form.anySpace}</option>
-                    {(['loft', 'duplex', 'penthouse', 'bonneNouvelle'] as const).map((space) => (
+                    {(['loft', 'duplex', 'penthouse', 'bonneNouvelle', 'laPlace'] as const).map((space) => (
                       <option key={space} value={space}>{c.form.spaces[space]}</option>
                     ))}
                   </select>

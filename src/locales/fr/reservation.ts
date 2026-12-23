@@ -31,6 +31,8 @@ export const reservation = {
     duplex: { label: 'Duplex Haussmannien', sub: 'Paris 2e · 40 pers.' },
     penthouse: { label: 'Le Penthouse', sub: 'La Défense · 40 pers.' },
     bonneNouvelle: { label: 'Bonne Nouvelle', sub: 'Paris 9e · 30 pers.' },
+    // Libellé lu tel quel par l'automatisation Make (space_label, e-mail) : ne pas le changer.
+    laPlace: { label: 'La Place', sub: 'Place des Vosges · 60 pers.' },
   },
   timeSlots: {
     morning: { label: 'Matin', hours: '08h30–12h' },

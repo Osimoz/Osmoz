@@ -23,6 +23,7 @@ export const contact: ContactDictionary = {
       duplex: 'Le Duplex Haussmannien',
       penthouse: 'Le Penthouse',
       bonneNouvelle: 'Bonne Nouvelle',
+      laPlace: 'La Place',
     },
     message: 'Message *',
     sending: 'Sending…',

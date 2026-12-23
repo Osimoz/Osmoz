@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, type RefObject } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 import { useLocale } from '../../i18n/context';
 import { Aucun, Decouvrir, Marques, useFiche } from './Carte';
 import { Controls } from './Controls';

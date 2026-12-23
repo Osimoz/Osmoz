@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 import { useLocale } from '../../i18n/context';
 import { HomeNewsletterPopup } from '../home/HomeNewsletter';
 import { Arrow } from '../home/Photo';
@@ -34,7 +34,7 @@ export interface VenueData {
   amenities: readonly string[];
   onDemand: readonly string[];
   amenitiesPhoto: Vue;
-  plans: { kicker: string; title: string; enlarge: string; items: readonly Vue[]; url3d: string; tour?: { label: string; url: string } };
+  plans: { kicker: string; title: string; enlarge: string; items: readonly Vue[]; url3d: string; tour?: { label: string; url: string }; site?: { label: string; url: string } };
   brochure: string;
   /** Absents : le lieu n'a pas encore de tarifs publiés. */
   price?: string;
@@ -59,8 +59,9 @@ export interface VenueData {
   others: readonly { title: string; infos: string; link: string }[];
 }
 
-const Trait = ({ href, children, download }: { href: string; children: string; download?: boolean }) => (
-  <a className="pill" href={href} {...(download ? { download: '' } : { target: '_blank', rel: 'noopener noreferrer' })}>{children}<Arrow /></a>
+// `partner` : site partenaire, qui doit voir d'où vient la visite (pas de noreferrer, pas de nofollow).
+const Trait = ({ href, children, download, partner }: { href: string; children: string; download?: boolean; partner?: boolean }) => (
+  <a className="pill" href={href} {...(download ? { download: '' } : { target: '_blank', rel: partner ? 'noopener' : 'noopener noreferrer' })}>{children}<Arrow /></a>
 );
 
 // Téléphone : le bouton fixe s'efface quand un de ces textes passe dessous.
@@ -200,6 +201,7 @@ export function VenuePage({ d }: { d: VenueData }) {
             <button type="button" className="pill" onClick={() => setOpen({ vues: d.plans.items, start: 0, zoom: true })}>{d.plans.enlarge}<Arrow /></button>
             <Trait href={d.plans.url3d}>{v.plan3d}</Trait>
             {d.plans.tour && <Trait href={d.plans.tour.url}>{d.plans.tour.label}</Trait>}
+            {d.plans.site && <Trait href={d.plans.site.url} partner>{d.plans.site.label}</Trait>}
             <Trait href={d.brochure} download>{v.brochure}</Trait>
           </div>
         </div>

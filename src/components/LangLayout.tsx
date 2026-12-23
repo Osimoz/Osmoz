@@ -1,4 +1,4 @@
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router';
 import { LocaleProvider } from '../i18n/LocaleProvider';
 import { useLangSuggestion } from '../i18n/useLangSuggestion';
 import { isPresentationPath, matchRouteKey, type Lang, type RouteKey } from '../i18n/paths';

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { MapPin, Users, Maximize2, Coffee, Wifi, Tv, UtensilsCrossed, Presentation, Music, ChevronRight } from 'lucide-react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router';
 import { Helmet } from 'react-helmet-async';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';

@@ -1,6 +1,6 @@
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const EMAIL = 'contact@osmoz-space.com';
 const emailLink = <a href={`mailto:${EMAIL}`} className="text-[#862637] hover:text-[#01142a] transition-colors">{EMAIL}</a>;

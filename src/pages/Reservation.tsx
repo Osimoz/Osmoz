@@ -3,9 +3,9 @@ import { Check } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router';
 import emailjs from '@emailjs/browser';
-import { sendBookingWebhook } from '../lib/bookingWebhook';
+import { sendBookingRequest } from '../lib/bookingWebhook';
 import { Arrow, Photo } from './home/Photo';
 import './home/home.css';
 import './lieux/lieux.css';
@@ -15,14 +15,14 @@ import { Pic } from './lieux/Pic';
 import { usePage } from './lieux/usePage';
 
 // Habillage seulement : la photo d'ouverture de la fiche de chaque lieu, en fond.
-const FONDS: Record<string, LieuPhoto> = { loft: 'lf-21', duplex: 'dx-salon-1', penthouse: 'pt-sejour-4', bonneNouvelle: 'bn-salon' };
+const FONDS: Record<string, LieuPhoto> = { loft: 'lf-21', duplex: 'dx-salon-1', penthouse: 'pt-sejour-4', bonneNouvelle: 'bn-salon', laPlace: 'lp-s10' };
 
 const EMAILJS_SERVICE_ID = 'service_5dizo3p';
 const EMAILJS_TEMPLATE_ID = 'template_ffl7k88';
 const EMAILJS_PUBLIC_KEY = '1Q_BLfh61Y9oi6ls_';
 
 // Libellés dans t.reservation.spaces / t.reservation.timeSlots.
-const spaceIds = ['loft', 'duplex', 'penthouse', 'bonneNouvelle'] as const;
+const spaceIds = ['loft', 'duplex', 'penthouse', 'bonneNouvelle', 'laPlace'] as const;
 const timeSlotIds = ['morning', 'afternoon', 'fullday', 'evening'] as const;
 
 const allGuestOptions = ['1–10', '11–20', '21–30', '31–40', '41+'];
@@ -98,32 +98,11 @@ export default function Reservation() {
     const timeLabel   = slot?.label || '';
     const timeHours   = slot?.hours || '';
     try {
-      const emailjsPromise = emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-        from_name: `${form.firstName} ${form.lastName}`,
-        reply_to: form.email,
-        phone: form.phone,
-        company: form.company,
-        subject: `Réservation — ${spaceLabel}${lang === 'en' ? ' (EN)' : ''}`,
-        space: spaceLabel || 'Non précisé',
-        date: form.date || 'Non précisée',
-        time_slot: timeLabel ? `${timeLabel} (${timeHours})` : 'Non précisé',
-        guests: form.guests ? `${form.guests} pers.` : 'Non précisé',
-        services: form.services.length ? form.services.join(', ') : 'Aucun',
-        comments: form.comments || 'Aucun',
-      });
-
-      if (form.acceptNewsletter) {
-        const newsletterPromise = fetch('/.netlify/functions/subscribe-newsletter', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ email: form.email, source: 'reservation', pageUrl: window.location.href }),
-        });
-        await Promise.all([emailjsPromise, newsletterPromise]);
-      } else {
-        await emailjsPromise;
-      }
-
-      sendBookingWebhook({
+      // La demande part par deux voies en même temps : la fonction du site
+      // (qui la transmet à Make) et l'e-mail interne. L'échec de l'une ne
+      // bloque jamais l'autre ; le client ne voit une erreur que si aucune
+      // des deux n'est arrivée.
+      const requestPromise = sendBookingRequest({
         source: 'site_reservation',
         submitted_at: new Date().toISOString(),
         lang,
@@ -144,6 +123,36 @@ export default function Reservation() {
         comments: form.comments,
         newsletter_opt_in: form.acceptNewsletter,
       });
+
+      const emailPromise = emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        from_name: `${form.firstName} ${form.lastName}`,
+        reply_to: form.email,
+        phone: form.phone,
+        company: form.company,
+        subject: `Réservation — ${spaceLabel}${lang === 'en' ? ' (EN)' : ''}`,
+        space: spaceLabel || 'Non précisé',
+        date: form.date || 'Non précisée',
+        time_slot: timeLabel ? `${timeLabel} (${timeHours})` : 'Non précisé',
+        guests: form.guests ? `${form.guests} pers.` : 'Non précisé',
+        services: form.services.length ? form.services.join(', ') : 'Aucun',
+        comments: form.comments || 'Aucun',
+      }).then(() => true, () => false);
+
+      // Newsletter : jamais bloquante, ne doit pas faire échouer une demande.
+      if (form.acceptNewsletter) {
+        fetch('/.netlify/functions/subscribe-newsletter', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ email: form.email, source: 'reservation', pageUrl: window.location.href }),
+          keepalive: true,
+        }).catch(err => console.warn('[newsletter] échec', err));
+      }
+
+      const [requestOk, emailOk] = await Promise.all([requestPromise, emailPromise]);
+      if (!requestOk && !emailOk) {
+        setSubmitErr(r.submitError);
+        return;
+      }
       setSubmitted(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {

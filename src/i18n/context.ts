@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import { dictionaries } from '../locales';
 import { alternatePath, DEFAULT_LANG, localizePath, type Lang } from './paths';
 

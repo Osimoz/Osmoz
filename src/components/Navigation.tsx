@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 import { Menu, X } from 'lucide-react';
 import { LogoHorizontal } from './Logo';
 import { LangPill } from './LangSwitch';

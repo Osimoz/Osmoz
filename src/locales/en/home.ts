@@ -40,6 +40,13 @@ export const home: HomeDictionary = {
       pills: ['Meeting', 'Workshop', 'Cocktail party'],
       alt: 'Main lounge of the OSMOZ Bonne Nouvelle space',
     },
+    laPlace: {
+      tag: 'Le Marais · Paris 4th',
+      title: 'La Place',
+      stats: '160 m² · 60 people seated',
+      pills: ['Meeting', 'Plenary', 'Workshop', 'Cocktail party'],
+      alt: 'La Place OSMOZ – the lounge, Place des Vosges',
+    },
   },
   moments: {
     kicker: 'What it’s for',
@@ -94,18 +101,19 @@ export const home: HomeDictionary = {
     cta: 'Book a space',
   },
   jsonLd: {
-    description: 'OSMOZ offers private-hire spaces in Paris and La Défense for companies, including Bonne Nouvelle, a 100 m² Haussmann-style apartment for up to 30 people.',
+    description: 'OSMOZ offers private-hire spaces in Paris and La Défense for companies, including Bonne Nouvelle, a 100 m² Haussmann-style apartment for up to 30 people, and La Place, a 160 m² skylit space on Place des Vosges for up to 80 people.',
     paymentAccepted: 'Bank transfer, credit card',
     offers: {
       loft: 'Private space of 110 m², Place des Vosges, Paris 3rd. Up to 25 people.',
       duplex: 'Haussmann-style apartment of 300 m², Paris 2nd. Up to 40 people.',
       penthouse: 'Penthouse of 150 m² + 150 m² garden, La Défense. Up to 40 people.',
       bonneNouvelle: 'A 100 m² Haussmann-style apartment at 20 boulevard Poissonnière, Paris 9th. Up to 30 people.',
+      laPlace: 'A 160 m² skylit space at 3 place des Vosges, Paris 4th. Up to 60 people seated, 80 for a cocktail party.',
     },
     faq: [
       {
         question: 'What is OSMOZ?',
-        answer: 'OSMOZ is a Paris-based company that rents authentic private spaces to companies only. Our spaces: Le Loft in Le Marais, Le Duplex Haussmannien, Le Penthouse in La Défense and Bonne Nouvelle, a 100 m² Haussmann-style apartment at 20 boulevard Poissonnière, Paris 9th, for up to 30 people.',
+        answer: 'OSMOZ is a Paris-based company that rents authentic private spaces to companies only. Our spaces: Le Loft in Le Marais, Le Duplex Haussmannien, Le Penthouse in La Défense, Bonne Nouvelle, a 100 m² Haussmann-style apartment at 20 boulevard Poissonnière, Paris 9th, for up to 30 people, and La Place, a 160 m² skylit space at 3 place des Vosges, Paris 4th, for up to 80 people.',
       },
       {
         question: 'Is OSMOZ open to private individuals?',

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useLocale } from '../../i18n/context';
 import { Arrow } from '../home/Photo';
 import type { Lieu } from './lieux';
@@ -6,7 +6,6 @@ import type { Lieu } from './lieux';
 /** Ce qu'une fiche affiche : nom, quartier, capacité et prix « à partir de ». */
 export function useFiche(lieu: Lieu) {
   const { t } = useLocale();
-  if (lieu.key === 'laPlace') return { ...t.spaces.laPlace, price: '' }; // pas encore de tarif
   const item = t.spaces.items[lieu.key];
   // L'arrondissement de Bonne Nouvelle est celui de sa page (« Paris 9e »).
   if (lieu.key === 'bonneNouvelle') return { ...item, eyebrow: t.bonneNouvelle.location };

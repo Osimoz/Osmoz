@@ -66,14 +66,15 @@ export const spaces = {
       price: 'À partir de 1 000 €',
       tags: ['Cocktail', 'Plénière', 'Réunion informelle'],
     },
-  },
-  // La Place : textes repris de ses plaquettes (Séminaires et Production).
-  laPlace: {
-    title: 'La Place',
-    eyebrow: 'Le Marais · Paris 4e',
-    description: 'Située en plein cœur de Paris, sur la place des Vosges, La Place est un lieu unique de 155 m², baigné de lumière naturelle et entièrement privatisé pour la journée.',
-    capacity: '60 personnes assises · 80 en cocktail',
-    tags: ['Plénière', 'Atelier', 'Cocktail', 'Showroom', 'Shooting photo'],
+    // Textes repris de ses plaquettes (Séminaires et Production).
+    laPlace: {
+      title: 'La Place',
+      eyebrow: 'Le Marais · Paris 4e',
+      description: 'Située en plein cœur de Paris, sur la place des Vosges, La Place est un lieu unique de 160 m², baigné de lumière naturelle et entièrement privatisé pour la journée.',
+      capacity: '60 personnes assises · 80 en cocktail',
+      price: 'À partir de 1 000 €',
+      tags: ['Plénière', 'Atelier', 'Cocktail', 'Showroom', 'Shooting photo'],
+    },
   },
   jsonLd: {
     home: 'Accueil',

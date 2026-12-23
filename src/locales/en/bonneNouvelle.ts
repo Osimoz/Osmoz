@@ -66,7 +66,7 @@ export const bonneNouvelle: BonneNouvelleDictionary = {
     loft: { title: 'Le Loft', location: 'Le Marais, Paris 3rd', surface: '110 m²', capacity: '25 people' },
     duplex: { title: 'Le Duplex Haussmannien', location: 'Montmartre, Paris 2nd', surface: '300 m²', capacity: '40 people' },
     penthouse: { title: 'Le Penthouse', location: 'La Défense, Puteaux', surface: '150 m²', capacity: '40 people' },
-    laPlace: { title: 'La Place', location: 'Le Marais, Paris 4th', surface: '155 m²', capacity: '60 people' },
+    laPlace: { title: 'La Place', location: 'Le Marais, Paris 4th', surface: '160 m²', capacity: '60 people' },
   },
   jsonLd: {
     description: 'Private 100 m² Haussmann-style apartment at 20 boulevard Poissonnière, Paris 9th. Parquet floors, mouldings and natural light. Large lounge, meeting room, dining room and fitted kitchen. Ideal for meetings, workshops, plenaries, cocktail parties and lunches for up to 30 people. Exclusive day hire for companies.',

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
 import { HomeNewsletterPopup } from './home/HomeNewsletter';

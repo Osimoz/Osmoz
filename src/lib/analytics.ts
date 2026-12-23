@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 
 // Page vue GA4 fiable dans une SPA. On pousse un événement personnalisé
 // `page_view` dans le dataLayer ; c'est GTM (GTM-MBSKF297) qui relaie vers GA4
