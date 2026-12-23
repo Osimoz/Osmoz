@@ -16,7 +16,7 @@ export const experience = {
     kicker: 'Notre approche',
     titleBefore: 'Un événement réussi se joue aussi ',
     titleEm: 'à table.',
-    body: "Chez OSMOZ, l'expérience ne s'arrête pas à la porte de la salle. Nous avons sélectionné des partenaires culinaires qui partagent nos exigences : des produits de saison, une cuisine préparée sur place, un soin du détail qui se sent dans chaque assiette. Du petit déjeuner au dîner, chaque moment est pensé pour que votre équipe se sente vraiment accueillie.",
+    body: "Chez OSMOZ, l’expérience se vit bien au-delà des murs. Nous avons sélectionné des partenaires culinaires qui partagent nos exigences : des produits de saison, une cuisine préparée sur place, un soin du détail qui se sent dans chaque assiette. Du petit déjeuner au dîner, chaque moment est pensé pour que votre équipe se sente vraiment accueillie.",
   },
   immersive: {
     alt: 'Cuisine de Fleur, OSMOZ',

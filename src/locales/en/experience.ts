@@ -17,7 +17,7 @@ export const experience: ExperienceDictionary = {
     kicker: 'Our approach',
     titleBefore: 'A successful event is also decided ',
     titleEm: 'at the table.',
-    body: 'At OSMOZ, the experience doesn’t stop at the meeting-room door. We’ve chosen catering partners who share our standards: seasonal produce, food cooked on site, an attention to detail you can taste in every plate. From breakfast to dinner, every moment is designed so your team feels genuinely welcome.',
+    body: 'At OSMOZ, the experience goes well beyond the walls. We’ve chosen catering partners who share our standards: seasonal produce, food cooked on site, an attention to detail you can taste in every plate. From breakfast to dinner, every moment is designed so your team feels genuinely welcome.',
   },
   immersive: {
     alt: 'Fleur’s cooking, OSMOZ',
