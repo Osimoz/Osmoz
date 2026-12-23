@@ -178,13 +178,10 @@ export function HomeNewsletterPopup() {
     return () => window.removeEventListener('keydown', onKey);
   }, [visible, phone]);
 
-  // Essai (à retirer une fois la variante choisie) : ?marque=a, b ou b1 remplace « OSMOZ » dans le titre.
-  const essai = new URLSearchParams(window.location.search).get('marque');
+  // « OSMOZ » du titre : le logo, précédé de ce qui le touche (« d’ ») pour ne pas en être coupé.
   const [avant, apres] = n.headline.split('OSMOZ');
   const colle = avant.lastIndexOf(' ') + 1;
-  const titre = essai && apres !== undefined
-    ? <>{avant.slice(0, colle)}{essai === 'a' ? <Marque variant="logo" before={avant.slice(colle)} /> : <Marque variant="maison" o={essai === 'b1' ? 1 : 2} before={avant.slice(colle)} />}{apres}</>
-    : n.headline;
+  const titre = apres === undefined ? n.headline : <>{avant.slice(0, colle)}<Marque before={avant.slice(colle)} />{apres}</>;
 
   return (
     <div className={`nlp${visible ? ' on' : ''}`} ref={card} role="dialog" aria-labelledby="nlp-titre" aria-hidden={!visible}>
