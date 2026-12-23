@@ -28,16 +28,17 @@ const WORKSHOPS: readonly { photos: readonly LieuPhoto[]; url?: string }[] = [
 ];
 
 // Le bouton fixe ne recouvre jamais un texte ou un lien de la page.
-const GUARD = '.ho.exp :is(h1,h2,h3,h4,p,.pill,.som a,.idx button,.flx,.its li), .ho-pied :is(a,p)';
+const GUARD = '.ho.exp :is(h1,h2,h3,h4,p,.pill,.som a,.idx button,.flx,.pts,.its li), .ho-pied :is(a,p)';
 
 /**
- * La phrase qui se compose au défilement. La section défile normalement, sans
- * jamais se figer : chaque ligne arrive de son côté et s'éclaire pendant que
- * la section monte dans l'écran, et la phrase est complète avant son milieu.
+ * La phrase qui se compose au défilement, comme les textes en mouvement de
+ * l'accueil : les trois lignes partent bien décalées quand la phrase entre par
+ * le bas de l'écran et se rejoignent, au rythme du défilement, quand elle
+ * arrive au milieu. La page défile normalement : rien n'est figé.
  */
 function usePhrase(ref: React.RefObject<HTMLElement>) {
   useEffect(() => {
-    const el = ref.current;
+    const el = ref.current?.querySelector<HTMLElement>('h2');
     if (!el) return;
     const lines = [...el.querySelectorAll<HTMLElement>('.ln')];
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -48,13 +49,11 @@ function usePhrase(ref: React.RefObject<HTMLElement>) {
       const r = el.getBoundingClientRect();
       const H = window.innerHeight;
       if (r.bottom < -H || r.top > 2 * H) return;
-      // 0 : le haut de la section entre par le bas ; 1 : son milieu atteint 60 % de l'écran.
-      const q = Math.max(0, Math.min(1, (H - r.top) / (0.4 * H + r.height / 2)));
-      lines.forEach((ln, i) => {
-        const a = Math.max(0, Math.min(1, (q - 0.12 - i * 0.16) / 0.5));
-        const e = 1 - (1 - a) ** 3;
-        ln.style.opacity = (0.14 + 0.86 * e).toFixed(3);
-        ln.style.transform = `translate3d(${((1 - e) * Number(ln.dataset.de) * (phone.matches ? 1.5 : 1)).toFixed(3)}vw,0,0)`;
+      // 0 : le haut de la phrase touche le bas de l'écran ; 1 : son milieu est au milieu de l'écran.
+      const q = Math.max(0, Math.min(1, (H - r.top) / (H / 2 + r.height / 2)));
+      lines.forEach((ln) => {
+        ln.style.opacity = (0.25 + 0.75 * Math.min(1, q * 1.25)).toFixed(3);
+        ln.style.transform = `translate3d(${((1 - q) * Number(ln.dataset.de) * (phone.matches ? 1.4 : 1)).toFixed(3)}vw,0,0)`;
       });
     };
     const ask = () => {
@@ -78,6 +77,7 @@ export default function Experience() {
   const page = useRef<HTMLDivElement>(null);
   const phrase = useRef<HTMLElement>(null);
   const pile = useRef<HTMLDivElement>(null);
+  const equipe = useRef<HTMLElement>(null);
   const [format, setFormat] = useState(0);
   usePage(page, lang);
   usePhrase(phrase);
@@ -95,6 +95,32 @@ export default function Experience() {
     if (!row) return;
     row.scrollTo({ left: (row.children[i] as HTMLElement).offsetLeft - (row.children[0] as HTMLElement).offsetLeft, behavior: 'smooth' });
   };
+
+  // Téléphone : une fiche à la fois, et la rangée prend la hauteur de la fiche affichée (pas de vide dessous).
+  useEffect(() => {
+    const row = pile.current;
+    if (!row) return;
+    const phone = window.matchMedia('(max-width:760px)');
+    const fit = () => {
+      row.style.height = phone.matches ? `${(row.children[fiche] as HTMLElement).offsetHeight}px` : '';
+    };
+    fit();
+    row.addEventListener('load', fit, true);
+    window.addEventListener('resize', fit);
+    return () => {
+      row.removeEventListener('load', fit, true);
+      window.removeEventListener('resize', fit);
+    };
+  }, [fiche]);
+  // Le bandeau newsletter ne se pose pas sur les team buildings.
+  useEffect(() => {
+    const sec = equipe.current;
+    const root = page.current;
+    if (!sec || !root) return;
+    const seen = new IntersectionObserver(([x]) => root.classList.toggle('sans-nlp', x.isIntersecting), { rootMargin: '0px 0px -15% 0px' });
+    seen.observe(sec);
+    return () => seen.disconnect();
+  }, []);
 
   const liste = (items?: readonly { nom: string; duree: string; desc: string }[]) => items && (
     <ul className="its">
@@ -145,9 +171,9 @@ export default function Experience() {
         {/* ── La phrase, composée au défilement ── */}
         <section className="phr dsec" ref={phrase}>
           <h2 className="t">
-            <span className="ln" data-de="-14">{e.immersive.titleBefore.trim()}</span>{' '}
-            <span className="ln" data-de="14">{e.immersive.titleEm.trim()}</span>{' '}
-            <span className="ln" data-de="-14">{e.immersive.titleAfter.trim()}</span>
+            <span className="ln" data-de="-26">{e.immersive.titleBefore.trim()}</span>{' '}
+            <span className="ln" data-de="24">{e.immersive.titleEm.trim()}</span>{' '}
+            <span className="ln" data-de="-18">{e.immersive.titleAfter.trim()}</span>
           </h2>
         </section>
 
@@ -200,17 +226,25 @@ export default function Experience() {
         </section>
 
         {/* ══ Les team buildings ══ */}
-        <section className="xac" id={ANCHORS[1]}>
+        <section className="xac" id={ANCHORS[1]} ref={equipe}>
           <div className="xhd">
             <Temps i={1} />
             <h2 className="t rv">{e.activitiesSection.title}</h2>
             <p className="txt2">{e.activitiesSection.text}</p>
           </div>
-          <ul className="idx">
-            {fiches.map((f, i) => (
-              <li key={f.titre}><button type="button" className={fiche === i ? 'on' : ''} aria-pressed={fiche === i} onClick={() => show(i)}>{f.titre}</button></li>
-            ))}
-          </ul>
+          {/* Onglets (ordinateur) ou points (téléphone), et un seul jeu de flèches, toujours au même endroit */}
+          <div className="barre">
+            <ul className="idx">
+              {fiches.map((f, i) => (
+                <li key={f.titre}><button type="button" className={fiche === i ? 'on' : ''} aria-pressed={fiche === i} onClick={() => show(i)}>{f.titre}</button></li>
+              ))}
+            </ul>
+            <div className="pts" aria-hidden="true">{fiches.map((f, i) => <i key={f.titre} className={fiche === i ? 'on' : ''} />)}</div>
+            <div className="flx">
+              <button type="button" className="g" aria-label={e.catalogue.previous} disabled={fiche === 0} onClick={() => show(fiche - 1)}><Arrow /></button>
+              <button type="button" aria-label={e.catalogue.next} disabled={fiche === fiches.length - 1} onClick={() => show(fiche + 1)}><Arrow /></button>
+            </div>
+          </div>
           <div className="pile" ref={pile}>
             {fiches.map((f, i) => (
               <article key={f.titre} className={`fic${fiche === i ? ' on' : ''}${f.items && !f.photos.length ? ' sans' : ''}`} onClick={() => fiche !== i && show(i)}>
@@ -227,10 +261,6 @@ export default function Experience() {
                   <p className="txt2">{f.intro}</p>
                   {f.url && f.lien && <a className="pill" href={f.url} target="_blank" rel="noopener noreferrer">{f.lien}<Arrow /></a>}
                   {f.photos.length > 0 && liste(f.items)}
-                  <div className="flx">
-                    <button type="button" className="g" aria-label={e.catalogue.previous} disabled={i === 0} onClick={(ev) => { ev.stopPropagation(); show(i - 1); }}><Arrow /></button>
-                    <button type="button" aria-label={e.catalogue.next} disabled={i === fiches.length - 1} onClick={(ev) => { ev.stopPropagation(); show(i + 1); }}><Arrow /></button>
-                  </div>
                 </div>
               </article>
             ))}
