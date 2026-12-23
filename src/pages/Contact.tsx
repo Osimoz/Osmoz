@@ -149,7 +149,7 @@ export default function Contact() {
                       className="w-full bg-transparent border-0 border-b border-gray-200 px-0 py-2 text-base text-[#01142a] focus:border-[#862637] focus:ring-0 transition-colors"
                     >
                       <option value="">{c.form.anySpace}</option>
-                      {(['loft', 'duplex', 'penthouse', 'bonneNouvelle'] as const).map((space) => (
+                      {(['loft', 'duplex', 'penthouse', 'bonneNouvelle', 'laPlace'] as const).map((space) => (
                         <option key={space} value={space}>{c.form.spaces[space]}</option>
                       ))}
                     </select>

@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
 import { Arrow, Photo } from './home/Photo';
+import { Pic } from './lieux/Pic';
 import { MOMENTS } from './home/moments';
 import { framing, frameSizes, type Size } from './home/mosaic';
 import { PhoneHero } from './home/PhoneHero';
@@ -39,10 +40,12 @@ const LOGOS: readonly [string, string][] = [
   ['prime-video', 'Prime Video'], ['loccitane', "L'Occitane"], ['grdf', 'GRDF'],
 ];
 
-// Le texte (tag, titre, pills, alt) vient de t.home.spaces[key].
+// Le texte (tag, titre, pills, alt) vient de t.home.spaces[key]. `lieu` : les
+// photos sont celles de la page du lieu (images/lieux), sans fichier propre à l'accueil.
 const SPACES = [
-  { key: 'bonneNouvelle', link: '/spaces/bonne-nouvelle-osmoz', photo: 'bonne-nouvelle-salon', small: 'bonne-nouvelle-pleniere', sizes: '(max-width:760px) max(90vw, 110vh), max(64vw, 148vh)', isNew: true },
-  { key: 'duplex', link: '/spaces/duplex-osmoz', photo: 'duplex-salon', small: 'duplex-reunion', sizes: '(max-width:760px) max(90vw, 110vh), max(64vw, 149vh)', isNew: false },
+  { key: 'bonneNouvelle', link: '/spaces/bonne-nouvelle-osmoz', photo: 'bonne-nouvelle-salon', small: 'bonne-nouvelle-pleniere', sizes: '(max-width:760px) max(90vw, 110vh), max(64vw, 148vh)', isNew: true, lieu: false },
+  { key: 'duplex', link: '/spaces/duplex-osmoz', photo: 'duplex-salon', small: 'duplex-reunion', sizes: '(max-width:760px) max(90vw, 110vh), max(64vw, 149vh)', isNew: false, lieu: false },
+  { key: 'laPlace', link: '/spaces/la-place-osmoz', photo: 'lp-s10', small: 'lp-13', sizes: '(max-width:760px) max(90vw, 110vh), max(64vw, 149vh)', isNew: false, lieu: true },
 ] as const;
 
 export default function HomeV2() {
@@ -85,6 +88,7 @@ export default function HomeV2() {
       { '@type': 'Offer', name: 'Le Duplex Haussmannien OSMOZ', description: h.jsonLd.offers.duplex, url: `https://osmoz-space.com${p('/spaces/duplex-osmoz')}` },
       { '@type': 'Offer', name: 'Le Penthouse OSMOZ', description: h.jsonLd.offers.penthouse, url: `https://osmoz-space.com${p('/spaces/penthouse-osmoz')}` },
       { '@type': 'Offer', name: 'Bonne Nouvelle OSMOZ', description: h.jsonLd.offers.bonneNouvelle, url: `https://osmoz-space.com${p('/spaces/bonne-nouvelle-osmoz')}` },
+      { '@type': 'Offer', name: 'La Place OSMOZ', description: h.jsonLd.offers.laPlace, url: `https://osmoz-space.com${p('/spaces/la-place-osmoz')}` },
     ],
   };
 
@@ -192,7 +196,9 @@ export default function HomeV2() {
             return (
               <article className={i % 2 ? 'vr r' : 'vr'} key={space.key}>
                 <Link to={p(space.link)} className="fr clipin" aria-label={s.title}>
-                  <Photo name={space.photo} sizes={space.sizes} loading="lazy" alt={s.alt} data-par=".09" />
+                  {space.lieu
+                    ? <Pic name={space.photo} sizes={space.sizes} loading="lazy" alt={s.alt} data-par=".09" />
+                    : <Photo name={space.photo} sizes={space.sizes} loading="lazy" alt={s.alt} data-par=".09" />}
                 </Link>
                 <div className="tx rv">
                   <h3 className="t">
@@ -204,7 +210,9 @@ export default function HomeV2() {
                   <ul className="pl">{s.pills.map((pill) => <li key={pill}>{pill}</li>)}</ul>
                   <Link className="more ul" to={p(space.link)}>{h.spacesSection.view}<Arrow /></Link>
                 </div>
-                <Photo name={space.small} className={phone ? 'sm clipin' : 'sm'} sizes="(max-width:760px) 58vw, 27vw" loading="lazy" data-par="-.22" />
+                {space.lieu
+                  ? <Pic name={space.small} className={phone ? 'sm clipin' : 'sm'} sizes="(max-width:760px) 58vw, 27vw" loading="lazy" data-par="-.22" />
+                  : <Photo name={space.small} className={phone ? 'sm clipin' : 'sm'} sizes="(max-width:760px) 58vw, 27vw" loading="lazy" data-par="-.22" />}
               </article>
             );
           })}

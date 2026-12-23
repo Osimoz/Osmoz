@@ -31,7 +31,7 @@ export default function LaPlace() {
   const abs = (frPath: string) => `https://osmoz-space.com${p(frPath)}`;
   const vue = (name: LieuPhoto, room: Room) => ({ name, label: l.rooms[room], alt: l.altPrefix + l.rooms[room] });
 
-  // ── structured data JSON-LD (sans tarif : aucun n'est publié) ──
+  // ── structured data JSON-LD ──
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -49,19 +49,40 @@ export default function LaPlace() {
     },
     maximumAttendeeCapacity: 80,
     amenityFeature: l.jsonLd.amenities.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+    offers: [
+      { '@type': 'Offer', ...l.jsonLd.offers[0], price: '1000', priceCurrency: 'EUR' },
+      { '@type': 'Offer', ...l.jsonLd.offers[1], price: '1800', priceCurrency: 'EUR' },
+      { '@type': 'Offer', ...l.jsonLd.offers[2], price: '2000', priceCurrency: 'EUR' },
+    ],
     telephone: '+33675186932',
     email: 'contact@osmoz-space.com',
+    openingHours: 'Mo-Fr 08:00-22:00',
+    priceRange: '€€€',
+    currenciesAccepted: 'EUR',
+    paymentAccepted: v.jsonLd.paymentAccepted,
     isAccessibleForFree: false,
     publicAccess: false,
     smokingAllowed: false,
   };
-  const breadcrumbLd = {
+  const breadcrumbFaqLd = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: v.jsonLd.home, item: abs('/') },
-      { '@type': 'ListItem', position: 2, name: v.jsonLd.spaces, item: abs('/spaces') },
-      { '@type': 'ListItem', position: 3, name: l.jsonLd.breadcrumb, item: abs('/spaces/la-place-osmoz') },
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: v.jsonLd.home, item: abs('/') },
+          { '@type': 'ListItem', position: 2, name: v.jsonLd.spaces, item: abs('/spaces') },
+          { '@type': 'ListItem', position: 3, name: l.jsonLd.breadcrumb, item: abs('/spaces/la-place-osmoz') },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: l.jsonLd.faq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      },
     ],
   };
 
@@ -71,9 +92,7 @@ export default function LaPlace() {
   };
   const d: VenueData = {
     id: 'laPlace',
-    // Pas encore dans le formulaire de réservation : on passe par Contact.
-    booking: '/contact',
-    contact: true,
+    booking: '/reservation?space=laPlace',
     name: l.name,
     location: l.location,
     pills: l.pills,
@@ -90,11 +109,14 @@ export default function LaPlace() {
       items: [{ name: 'plan-la-place', label: '', alt: l.plan.alt }],
       url3d: 'https://claude.ai/artifact/BbogfnojDCtpwvpK3qoFf4#la-place',
       tour: { label: l.tour, url: 'https://www.laplaceparis.com/visite-virtuelle' },
+      site: { label: l.site, url: 'https://www.laplaceparis.com/' },
     },
     brochure: '/plaquettes/la-place-osmoz.pdf',
+    price: l.price,
+    tarifs: l.tarifs,
     access: {
       ...l.access,
-      transit: [],
+      transit: l.access.transit.map((x) => ({ badge: 'M', ...x })),
       map: 'https://maps.google.com/maps?q=3+place+des+Vosges+75004+Paris&output=embed',
     },
     next: { ...autre('bonneNouvelle'), photo: 'suite-bonne-nouvelle' },
@@ -106,7 +128,7 @@ export default function LaPlace() {
       <SEO route="laPlace" />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbFaqLd)}</script>
       </Helmet>
       <VenuePage d={d} />
     </>

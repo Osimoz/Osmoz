@@ -67,13 +67,14 @@ export const spaces: SpacesDictionary = {
       price: 'From 1,000 €',
       tags: ['Cocktail party', 'Plenary', 'Informal meeting'],
     },
-  },
-  laPlace: {
-    title: 'La Place',
-    eyebrow: 'Le Marais · Paris 4th',
-    description: 'In the very heart of Paris, on Place des Vosges, La Place is a unique 155 m² space, bathed in natural light and fully private for the day.',
-    capacity: '60 people seated · 80 for a cocktail party',
-    tags: ['Plenary', 'Workshop', 'Cocktail party', 'Showroom', 'Photo shoot'],
+    laPlace: {
+      title: 'La Place',
+      eyebrow: 'Le Marais · Paris 4th',
+      description: 'In the very heart of Paris, on Place des Vosges, La Place is a unique 160 m² space, bathed in natural light and fully private for the day.',
+      capacity: '60 people seated · 80 for a cocktail party',
+      price: 'From 1,000 €',
+      tags: ['Plenary', 'Workshop', 'Cocktail party', 'Showroom', 'Photo shoot'],
+    },
   },
   jsonLd: {
     home: 'Home',

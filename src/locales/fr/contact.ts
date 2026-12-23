@@ -22,6 +22,7 @@ export const contact = {
       duplex: 'Le Duplex Haussmannien',
       penthouse: 'Le Penthouse',
       bonneNouvelle: 'Bonne Nouvelle',
+      laPlace: 'La Place',
     },
     message: 'Message *',
     sending: 'Envoi…',

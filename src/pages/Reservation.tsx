@@ -12,7 +12,7 @@ const EMAILJS_TEMPLATE_ID = 'template_ffl7k88';
 const EMAILJS_PUBLIC_KEY = '1Q_BLfh61Y9oi6ls_';
 
 // Libellés dans t.reservation.spaces / t.reservation.timeSlots.
-const spaceIds = ['loft', 'duplex', 'penthouse', 'bonneNouvelle'] as const;
+const spaceIds = ['loft', 'duplex', 'penthouse', 'bonneNouvelle', 'laPlace'] as const;
 const timeSlotIds = ['morning', 'afternoon', 'fullday', 'evening'] as const;
 
 const allGuestOptions = ['1–10', '11–20', '21–30', '31–40', '41+'];

@@ -31,6 +31,7 @@ export const reservation: ReservationDictionary = {
     duplex: { label: 'Duplex Haussmannien', sub: 'Paris 2nd · 40 people' },
     penthouse: { label: 'Le Penthouse', sub: 'La Défense · 40 people' },
     bonneNouvelle: { label: 'Bonne Nouvelle', sub: 'Paris 9th · 30 people' },
+    laPlace: { label: 'La Place', sub: 'Place des Vosges · 60 people' },
   },
   timeSlots: {
     morning: { label: 'Morning', hours: '8:30am–12pm' },

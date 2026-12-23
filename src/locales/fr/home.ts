@@ -40,6 +40,13 @@ export const home = {
       pills: ['Réunion', 'Workshop', 'Cocktail'],
       alt: 'Salon principal de l’espace Bonne Nouvelle OSMOZ',
     },
+    laPlace: {
+      tag: 'Le Marais · Paris 4e',
+      title: 'La Place',
+      stats: '160 m² · 60 personnes assises',
+      pills: ['Réunion', 'Plénière', 'Atelier', 'Cocktail'],
+      alt: 'La Place OSMOZ – le salon, place des Vosges',
+    },
   },
   moments: {
     kicker: 'Pour quels moments',
@@ -96,18 +103,19 @@ export const home = {
   },
   // Données structurées (LocalBusiness + FAQPage) : même langue que la page.
   jsonLd: {
-    description: "OSMOZ propose des espaces privatisables à Paris et La Défense pour les entreprises : Le Loft, Le Duplex Haussmannien, Le Penthouse et Bonne Nouvelle, appartement haussmannien de 100 m² pouvant accueillir jusqu'à 30 personnes.",
+    description: "OSMOZ propose des espaces privatisables à Paris et La Défense pour les entreprises : Le Loft, Le Duplex Haussmannien, Le Penthouse, Bonne Nouvelle, appartement haussmannien de 100 m² pouvant accueillir jusqu'à 30 personnes, et La Place, 160 m² sous verrière sur la place des Vosges, jusqu'à 80 personnes.",
     paymentAccepted: 'Virement bancaire, Carte bancaire',
     offers: {
       loft: "Espace privatif 110m², Place des Vosges, Paris 3e. Jusqu'à 25 personnes.",
       duplex: "Appartement haussmannien 300m², Paris 2e. Jusqu'à 40 personnes.",
       penthouse: "Penthouse 150m² + jardin 150m², La Défense. Jusqu'à 40 personnes.",
       bonneNouvelle: 'Appartement haussmannien de 100 m² au 20 boulevard Poissonnière, Paris 9e. Jusqu’à 30 personnes.',
+      laPlace: 'Lieu de 160 m² sous verrière au 3 place des Vosges, Paris 4e. Jusqu’à 60 personnes assises, 80 en cocktail.',
     },
     faq: [
       {
         question: "Qu'est-ce qu'OSMOZ ?",
-        answer: "OSMOZ est une société parisienne spécialisée dans la location d'espaces privatifs authentiques exclusivement pour les entreprises. Nos lieux : Le Loft au Marais, Le Duplex Haussmannien, le Penthouse à La Défense et Bonne Nouvelle, appartement haussmannien de 100 m² au 20 boulevard Poissonnière, Paris 9e, jusqu'à 30 personnes.",
+        answer: "OSMOZ est une société parisienne spécialisée dans la location d'espaces privatifs authentiques exclusivement pour les entreprises. Nos lieux : Le Loft au Marais, Le Duplex Haussmannien, le Penthouse à La Défense, Bonne Nouvelle, appartement haussmannien de 100 m² au 20 boulevard Poissonnière, Paris 9e, jusqu'à 30 personnes, et La Place, 160 m² sous verrière au 3 place des Vosges, Paris 4e, jusqu'à 80 personnes.",
       },
       {
         question: 'OSMOZ est-il ouvert aux particuliers ?',

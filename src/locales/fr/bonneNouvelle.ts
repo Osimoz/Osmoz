@@ -66,7 +66,7 @@ export const bonneNouvelle = {
     loft: { title: 'Le Loft', location: 'Marais, Paris 3e', surface: '110 m²', capacity: '25 pers.' },
     duplex: { title: 'Le Duplex Haussmannien', location: 'Montmartre, Paris 2e', surface: '300 m²', capacity: '40 pers.' },
     penthouse: { title: 'Le Penthouse', location: 'La Défense, Puteaux', surface: '150 m²', capacity: '40 pers.' },
-    laPlace: { title: 'La Place', location: 'Le Marais, Paris 4e', surface: '155 m²', capacity: '60 pers.' },
+    laPlace: { title: 'La Place', location: 'Le Marais, Paris 4e', surface: '160 m²', capacity: '60 pers.' },
   },
   jsonLd: {
     description: "Appartement haussmannien privatif de 100m² au 20 boulevard Poissonnière, Paris 9e. Parquet, moulures et lumière naturelle. Grand salon, salle de réunion, salle à manger et cuisine équipée. Idéal pour réunions, workshops, plénières, cocktails et déjeuners jusqu'à 30 personnes. Privatisation exclusive à la journée pour les entreprises.",
