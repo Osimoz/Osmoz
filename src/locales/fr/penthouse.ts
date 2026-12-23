@@ -1,9 +1,9 @@
 // Page /spaces/penthouse-osmoz (src/pages/PenthouseOsmoz.tsx).
 export const penthouse = {
-  kicker: 'Osmoz · La Défense',
+  kicker: 'OSMOZ · La Défense',
   name: 'Le Penthouse',
   location: 'La Défense · Puteaux',
-  heroAlt: 'Penthouse Osmoz – Séjour 4, La Défense',
+  heroAlt: 'Penthouse OSMOZ – Séjour 4, La Défense',
   pills: ['150 m² + jardin 150 m²', '40 pers. max', 'Vue panoramique Paris', 'À partir de 1 499€ HT'],
   stats: { surface: '150 m² + jardin 150 m²', people: '40 personnes max', address: 'Tour Cofonca, La Défense' },
   price: '1 499€',
@@ -12,7 +12,7 @@ export const penthouse = {
     text: "Un penthouse confidentiel de 150 m², entièrement privatisé, avec jardin suspendu de 150 m² et vue panoramique sur tout Paris. Lieu rare et inattendu, esthétique 70's, espaces baignés de lumière, salle de réunion confidentielle et jardin ouvert sur le ciel. L'ensemble compose un cadre pensé pour alterner temps de travail et moments plus informels, dans une atmosphère unique.",
     tags: ['Réunion', 'Séminaire', 'Workshop', 'Cocktail', 'Vue panoramique', 'Outdoor'],
   },
-  // Noms de pièces des photos (« <pièce> <n> » en galerie, « Penthouse Osmoz – <pièce> <n> » en lightbox).
+  // Noms de pièces des photos (« <pièce> <n> » en galerie, « Penthouse OSMOZ – <pièce> <n> » en lightbox).
   rooms: {
     rooftop: 'Rooftop',
     bureau: 'Bureau',
@@ -22,14 +22,14 @@ export const penthouse = {
     escalier: 'Escalier',
     sdb: 'SDB',
   },
-  lightboxPrefix: 'Penthouse Osmoz – ',
+  lightboxPrefix: 'Penthouse OSMOZ – ',
   configurations: [
     { label: 'Réunion confidentielle', description: 'Table en cuir noir, tapisserie ancienne, vue directe sur Paris. Idéal pour comités de direction et réunions stratégiques.' },
     { label: 'Workshop / Séjour', description: "Grand séjour 70's modulable. Canapés déplaçables, espace flexible adapté aux ateliers." },
     { label: 'Cocktail / Lounge', description: 'Séjour ouvert sur le jardin suspendu. Ambiance unique perchée au-dessus de Paris.' },
     { label: 'Jardin suspendu', description: '150 m² de gazon privatif au dernier étage. Vue panoramique sur Paris, la Tour Eiffel et La Défense.' },
   ],
-  configurationAltBefore: 'Penthouse Osmoz – configuration ',
+  configurationAltBefore: 'Penthouse OSMOZ – configuration ',
   configurationAltAfter: ' La Défense',
   amenities: ['Wifi haut débit', 'Écrans connectés', 'Salle de réunion confidentielle', 'Paperboard', 'Câble HDMI', 'Espaces modulables', 'Jardin privatif 150 m²', 'Vue panoramique sur Paris'],
   amenitiesOnDemand: ['Chef privé', 'Service traiteur', 'Activités team building', 'Œnologie', 'Activités outdoor'],
@@ -106,7 +106,7 @@ export const penthouse = {
       { badge: 'RER', station: 'La Défense', detail: '(RER A) — 5 min à pied' },
       { badge: 'T', station: 'La Défense', detail: '(Tram T2) — 3 min à pied' },
     ],
-    mapTitle: 'Localisation Penthouse Osmoz – Tour Cofonca La Défense',
+    mapTitle: 'Localisation Penthouse OSMOZ – Tour Cofonca La Défense',
   },
   otherSpaces: {
     loft: { title: 'Le Loft', location: 'Marais, Paris 3e', surface: '110 m²', capacity: '25 pers.' },

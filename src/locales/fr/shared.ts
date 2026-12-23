@@ -2,7 +2,7 @@
 export const shared = {
   newsletter: {
     kicker: 'Newsletter',
-    headline: 'Recevez les actualités d’Osmoz',
+    headline: 'Recevez les actualités d’OSMOZ',
     description: 'Conseils, inspirations, nouveaux espaces et actualités directement dans votre boîte mail.',
     submit: 'Je m’inscris',
     emailLabel: 'Votre adresse e-mail',
@@ -10,7 +10,7 @@ export const shared = {
     sending: 'Envoi…',
     subscribed: '✓ Inscrit !',
     alreadySubscribedShort: '✓ Déjà inscrit',
-    disclaimerBefore: "En vous inscrivant, vous acceptez de recevoir les actualités d'Osmoz par e-mail. Vous pouvez vous désinscrire à tout moment. Consultez notre ",
+    disclaimerBefore: "En vous inscrivant, vous acceptez de recevoir les actualités d'OSMOZ par e-mail. Vous pouvez vous désinscrire à tout moment. Consultez notre ",
     disclaimerLink: 'politique de confidentialité',
     disclaimerAfter: '.',
     errorRequired: 'Votre adresse e-mail est requise.',

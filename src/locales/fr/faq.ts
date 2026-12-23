@@ -37,31 +37,31 @@ export const faq: FaqDictionary = {
       label: 'Événements & accompagnement',
       items: [
         {
-          question: "Quels types d'événements d'entreprise peut-on organiser dans un lieu Osmoz ?",
-          answer: "Les espaces Osmoz accueillent tous les formats d'événements professionnels à la journée : réunions et comités de direction, séminaires d'équipe, workshops et ateliers, formations, conférences et plénières, cocktails et afterworks, déjeuners d'affaires, ainsi que tournages et shootings photo. Chaque lieu est modulable pour combiner plusieurs formats dans la même journée, par exemple une plénière le matin, des ateliers en îlots l'après-midi et un cocktail en soirée. Osmoz est réservé exclusivement aux entreprises : nous n'accueillons pas d'événements pour particuliers.",
+          question: "Quels types d'événements d'entreprise peut-on organiser dans un lieu OSMOZ ?",
+          answer: "Les espaces OSMOZ accueillent tous les formats d'événements professionnels à la journée : réunions et comités de direction, séminaires d'équipe, workshops et ateliers, formations, conférences et plénières, cocktails et afterworks, déjeuners d'affaires, ainsi que tournages et shootings photo. Chaque lieu est modulable pour combiner plusieurs formats dans la même journée, par exemple une plénière le matin, des ateliers en îlots l'après-midi et un cocktail en soirée. OSMOZ est réservé exclusivement aux entreprises : nous n'accueillons pas d'événements pour particuliers.",
           rich: [
-            "Les espaces Osmoz accueillent tous les formats d'événements professionnels à la journée : réunions et comités de direction, séminaires d'équipe, workshops et ateliers, formations, conférences et plénières, cocktails et afterworks, déjeuners d'affaires, ainsi que tournages et shootings photo. Chaque lieu est modulable pour combiner plusieurs formats dans la même journée, par exemple une plénière le matin, des ateliers en îlots l'après-midi et un cocktail en soirée. Osmoz est réservé exclusivement aux entreprises : nous n'accueillons pas d'événements pour particuliers. ",
+            "Les espaces OSMOZ accueillent tous les formats d'événements professionnels à la journée : réunions et comités de direction, séminaires d'équipe, workshops et ateliers, formations, conférences et plénières, cocktails et afterworks, déjeuners d'affaires, ainsi que tournages et shootings photo. Chaque lieu est modulable pour combiner plusieurs formats dans la même journée, par exemple une plénière le matin, des ateliers en îlots l'après-midi et un cocktail en soirée. OSMOZ est réservé exclusivement aux entreprises : nous n'accueillons pas d'événements pour particuliers. ",
             { text: 'Découvrir nos espaces →', to: '/spaces' },
           ],
         },
         {
-          question: 'Les espaces Osmoz sont-ils entièrement privatisés pour mon événement ?',
-          answer: "Oui, chaque lieu Osmoz est intégralement privatisé pour votre journée, sans cohabitation avec d'autres réservations. Cette privatisation exclusive garantit la confidentialité des échanges, la liberté de circulation entre les espaces et l'usage de l'intégralité du lieu (salle de réunion, salon, cuisine, extérieurs quand ils existent). C'est un parti pris d'Osmoz : contrairement à une marketplace, nous ne sous-louons pas au créneau. Chaque journée est dédiée à une seule entreprise.",
+          question: 'Les espaces OSMOZ sont-ils entièrement privatisés pour mon événement ?',
+          answer: "Oui, chaque lieu OSMOZ est intégralement privatisé pour votre journée, sans cohabitation avec d'autres réservations. Cette privatisation exclusive garantit la confidentialité des échanges, la liberté de circulation entre les espaces et l'usage de l'intégralité du lieu (salle de réunion, salon, cuisine, extérieurs quand ils existent). C'est un parti pris d'OSMOZ : contrairement à une marketplace, nous ne sous-louons pas au créneau. Chaque journée est dédiée à une seule entreprise.",
         },
         {
-          question: "Est-il possible d'organiser un événement en soirée ou le week-end chez Osmoz ?",
-          answer: "Oui, les quatre lieux Osmoz accueillent des événements en soirée jusqu'à 22 h, avec deux formules dédiées : « Soirée » (18 h 30 – 22 h) ou « Journée + soirée » (8 h 30 – 22 h). Les soirées sont idéales pour les cocktails d'entreprise, afterworks, dîners d'équipe ou lancements de produit. Les événements le week-end sont étudiés au cas par cas selon la disponibilité des lieux : précisez votre besoin dans la demande de devis et nous revenons sous 24 h.",
+          question: "Est-il possible d'organiser un événement en soirée ou le week-end chez OSMOZ ?",
+          answer: "Oui, les quatre lieux OSMOZ accueillent des événements en soirée jusqu'à 22 h, avec deux formules dédiées : « Soirée » (18 h 30 – 22 h) ou « Journée + soirée » (8 h 30 – 22 h). Les soirées sont idéales pour les cocktails d'entreprise, afterworks, dîners d'équipe ou lancements de produit. Les événements le week-end sont étudiés au cas par cas selon la disponibilité des lieux : précisez votre besoin dans la demande de devis et nous revenons sous 24 h.",
           rich: [
-            "Oui, les quatre lieux Osmoz accueillent des événements en soirée jusqu'à 22 h, avec deux formules dédiées : « Soirée » (18 h 30 – 22 h) ou « Journée + soirée » (8 h 30 – 22 h). Les soirées sont idéales pour les cocktails d'entreprise, afterworks, dîners d'équipe ou lancements de produit. Les événements le week-end sont étudiés au cas par cas : précisez votre besoin dans votre ",
+            "Oui, les quatre lieux OSMOZ accueillent des événements en soirée jusqu'à 22 h, avec deux formules dédiées : « Soirée » (18 h 30 – 22 h) ou « Journée + soirée » (8 h 30 – 22 h). Les soirées sont idéales pour les cocktails d'entreprise, afterworks, dîners d'équipe ou lancements de produit. Les événements le week-end sont étudiés au cas par cas : précisez votre besoin dans votre ",
             { text: 'demande de devis', to: '/reservation' },
             ' et nous revenons sous 24 h.',
           ],
         },
         {
-          question: 'Peut-on tourner un film ou organiser un shooting photo dans un espace Osmoz ?',
-          answer: "Oui, les lieux Osmoz accueillent régulièrement des productions audiovisuelles : tournages publicitaires, captations vidéo, shootings mode ou corporate, podcasts filmés. Le Loft (Marais) offre une verrière et un mur en pierre très photogéniques, Le Duplex Haussmannien (Paris 2e) un escalier sculptural avec moulures et parquet, Le Penthouse (La Défense) une vue panoramique sur Paris avec jardin suspendu, et Bonne Nouvelle (Paris 9e) un salon haussmannien lumineux, idéal pour les journées presse, showrooms et shootings mode ou design. La privatisation exclusive à la journée garantit à votre équipe un accès complet, sans interférence avec d'autres réservations.",
+          question: 'Peut-on tourner un film ou organiser un shooting photo dans un espace OSMOZ ?',
+          answer: "Oui, les lieux OSMOZ accueillent régulièrement des productions audiovisuelles : tournages publicitaires, captations vidéo, shootings mode ou corporate, podcasts filmés. Le Loft (Marais) offre une verrière et un mur en pierre très photogéniques, Le Duplex Haussmannien (Paris 2e) un escalier sculptural avec moulures et parquet, Le Penthouse (La Défense) une vue panoramique sur Paris avec jardin suspendu, et Bonne Nouvelle (Paris 9e) un salon haussmannien lumineux, idéal pour les journées presse, showrooms et shootings mode ou design. La privatisation exclusive à la journée garantit à votre équipe un accès complet, sans interférence avec d'autres réservations.",
           rich: [
-            'Oui, les lieux Osmoz accueillent régulièrement des productions audiovisuelles : tournages publicitaires, captations vidéo, shootings mode ou corporate, podcasts filmés. ',
+            'Oui, les lieux OSMOZ accueillent régulièrement des productions audiovisuelles : tournages publicitaires, captations vidéo, shootings mode ou corporate, podcasts filmés. ',
             { text: 'Le Loft (Marais)', to: '/spaces/loft-osmoz' },
             ' offre une verrière et un mur en pierre très photogéniques, ',
             { text: 'Le Duplex Haussmannien (Paris 2e)', to: '/spaces/duplex-osmoz' },
@@ -78,10 +78,10 @@ export const faq: FaqDictionary = {
       label: 'Lieux, capacités & accessibilité',
       items: [
         {
-          question: 'Combien de personnes peut-on accueillir dans les espaces Osmoz ?',
-          answer: "Les quatre lieux Osmoz accueillent de 5 à 40 personnes selon l'adresse et le format. Le Loft dans le Marais privatise jusqu'à 25 personnes sur 110 m², Le Duplex Haussmannien à Paris 2e reçoit 40 personnes sur 300 m² et deux niveaux, Le Penthouse à La Défense accueille 40 personnes sur 150 m² intérieurs plus 350 m² de jardin suspendu, et Bonne Nouvelle (Paris 9e) jusqu'à 30 personnes sur 100 m². Chaque espace propose plusieurs configurations (plénière, table en U, îlots, cocktail) pour s'adapter à votre format.",
+          question: 'Combien de personnes peut-on accueillir dans les espaces OSMOZ ?',
+          answer: "Les quatre lieux OSMOZ accueillent de 5 à 40 personnes selon l'adresse et le format. Le Loft dans le Marais privatise jusqu'à 25 personnes sur 110 m², Le Duplex Haussmannien à Paris 2e reçoit 40 personnes sur 300 m² et deux niveaux, Le Penthouse à La Défense accueille 40 personnes sur 150 m² intérieurs plus 350 m² de jardin suspendu, et Bonne Nouvelle (Paris 9e) jusqu'à 30 personnes sur 100 m². Chaque espace propose plusieurs configurations (plénière, table en U, îlots, cocktail) pour s'adapter à votre format.",
           rich: [
-            "Les quatre lieux Osmoz accueillent de 5 à 40 personnes selon l'adresse et le format. ",
+            "Les quatre lieux OSMOZ accueillent de 5 à 40 personnes selon l'adresse et le format. ",
             { text: 'Le Loft (Marais)', to: '/spaces/loft-osmoz' },
             " privatise jusqu'à 25 personnes sur 110 m², ",
             { text: 'Le Duplex Haussmannien (Paris 2e)', to: '/spaces/duplex-osmoz' },
@@ -93,11 +93,11 @@ export const faq: FaqDictionary = {
           ],
         },
         {
-          question: 'Dans quels quartiers de Paris se trouvent les espaces Osmoz ?',
-          answer: "Osmoz opère quatre adresses choisies pour leur centralité : Le Loft au cœur du Marais (10 rue Roger Verlomme, Paris 3e, à deux pas de la Place des Vosges), Le Duplex Haussmannien dans le quartier Bourse-Montmartre (146 rue Montmartre, Paris 2e), Bonne Nouvelle sur les Grands Boulevards (20 boulevard Poissonnière, Paris 9e) et Le Penthouse à La Défense (Tour Cofonca, 6-8 rue Jean Jaurès, Puteaux). Ces quatre localisations couvrent à la fois le cœur historique de Paris et le premier quartier d'affaires français.",
+          question: 'Dans quels quartiers de Paris se trouvent les espaces OSMOZ ?',
+          answer: "OSMOZ opère quatre adresses choisies pour leur centralité : Le Loft au cœur du Marais (10 rue Roger Verlomme, Paris 3e, à deux pas de la Place des Vosges), Le Duplex Haussmannien dans le quartier Bourse-Montmartre (146 rue Montmartre, Paris 2e), Bonne Nouvelle sur les Grands Boulevards (20 boulevard Poissonnière, Paris 9e) et Le Penthouse à La Défense (Tour Cofonca, 6-8 rue Jean Jaurès, Puteaux). Ces quatre localisations couvrent à la fois le cœur historique de Paris et le premier quartier d'affaires français.",
         },
         {
-          question: "Certains espaces Osmoz disposent-ils d'extérieurs ou d'une vue panoramique ?",
+          question: "Certains espaces OSMOZ disposent-ils d'extérieurs ou d'une vue panoramique ?",
           answer: "Oui. Le Penthouse à La Défense dispose d'un jardin suspendu privatif de 350 m² au dernier étage d'une tour, avec vue panoramique sur Paris et la Tour Eiffel, un extérieur rare pour un événement d'entreprise. Le Duplex Haussmannien (Paris 2e) possède une cour privée à l'arrière. Ces espaces extérieurs sont parfaits pour une pause café, un cocktail en plein air ou un moment de respiration entre deux sessions de travail.",
           rich: [
             'Oui. ',
@@ -108,7 +108,7 @@ export const faq: FaqDictionary = {
           ],
         },
         {
-          question: 'Les lieux Osmoz sont-ils accessibles aux personnes à mobilité réduite (PMR) et bien desservis par les transports ?',
+          question: 'Les lieux OSMOZ sont-ils accessibles aux personnes à mobilité réduite (PMR) et bien desservis par les transports ?',
           answer: "Côté transports, les quatre adresses sont à quelques minutes à pied d'un métro ou RER : Le Loft via Chemin Vert (ligne 8), Bastille (lignes 1, 5, 8) et Saint-Paul (ligne 1) ; Le Duplex via Bourse (ligne 3), Grands Boulevards (lignes 8, 9) et Sentier (ligne 3) ; Bonne Nouvelle via Grands Boulevards et Bonne Nouvelle (lignes 8, 9) ; Le Penthouse via La Défense – Grande Arche (ligne 1), RER A et tram T2. L'accessibilité PMR varie selon la configuration de chaque bâtiment : précisez ce besoin dans votre demande, nous vous orientons vers le lieu le plus adapté. Aucun parking privé, mais des parkings publics se trouvent à proximité immédiate.",
         },
       ],
@@ -117,7 +117,7 @@ export const faq: FaqDictionary = {
       label: 'Tarifs & réservation',
       items: [
         {
-          question: "Combien coûte la privatisation d'un lieu Osmoz pour un séminaire à Paris ?",
+          question: "Combien coûte la privatisation d'un lieu OSMOZ pour un séminaire à Paris ?",
           answer: "Les tarifs démarrent à 649 € HT la demi-journée pour Le Loft (Marais, jusqu'à 25 personnes), 1 000 € HT pour Bonne Nouvelle (Paris 9e, jusqu'à 30 personnes), 1 499 € HT pour Le Penthouse (La Défense, jusqu'à 40 personnes) et 1 499 € HT pour Le Duplex Haussmannien (Paris 2e, jusqu'à 40 personnes). En journée complète (8 h 30 – 18 h 30), comptez de 999 € à 2 499 € HT selon le lieu. Ces tarifs correspondent à la location seule : la restauration, les animations de team building et les extensions horaires sont chiffrées en option, sur devis.",
           rich: [
             'Les tarifs démarrent à 649 € HT la demi-journée pour ',
@@ -132,7 +132,7 @@ export const faq: FaqDictionary = {
           ],
         },
         {
-          question: 'Comment obtenir un devis pour privatiser un espace Osmoz ?',
+          question: 'Comment obtenir un devis pour privatiser un espace OSMOZ ?',
           answer: "Le plus simple est d'envoyer une demande via le formulaire de contact sur osmoz-space.com en précisant la date, le nombre de participants, le format souhaité (réunion, séminaire, cocktail, tournage…) et vos besoins en restauration ou animation. Nous revenons sous 24 h avec les disponibilités, un devis détaillé et des propositions d'options. La demande est gratuite et sans engagement.",
           rich: [
             "Le plus simple est d'envoyer une demande via ",
@@ -142,7 +142,7 @@ export const faq: FaqDictionary = {
         },
         {
           question: "Combien de temps à l'avance faut-il réserver un lieu pour un séminaire à Paris ?",
-          answer: "Pour un séminaire à Paris, comptez 3 à 6 semaines d'anticipation, et 2 à 3 mois pour les pics de saison (juin, septembre-octobre, décembre). Osmoz confirme la disponibilité et envoie un devis sous 24 h, et peut accueillir des demandes de dernière minute si le lieu est libre. Plus la demande arrive tôt, plus vous avez de latitude sur la date, le menu et les animations.",
+          answer: "Pour un séminaire à Paris, comptez 3 à 6 semaines d'anticipation, et 2 à 3 mois pour les pics de saison (juin, septembre-octobre, décembre). OSMOZ confirme la disponibilité et envoie un devis sous 24 h, et peut accueillir des demandes de dernière minute si le lieu est libre. Plus la demande arrive tôt, plus vous avez de latitude sur la date, le menu et les animations.",
         },
       ],
     },
@@ -151,14 +151,14 @@ export const faq: FaqDictionary = {
       items: [
         {
           question: "Quelle offre de restauration proposez-vous pour un événement d'entreprise ?",
-          answer: "Osmoz propose une offre de restauration complète, construite sur mesure selon le rythme de votre journée : petit déjeuner, déjeuner (plats à partager, buffet, lunchbox ou dîner assis), pause gourmande, cocktail dînatoire. Deux formats principaux : la Cheffe privée Fleur, qui cuisine sur place avec des produits de saison, ou nos traiteurs partenaires engagés (Brigat', Adar, Les Cuistots Migrateurs, Terroir du Nil, Karmama). Tout est préparé ou livré le jour même. Les régimes spécifiques (végétarien, vegan, sans gluten, allergies, halal) sont pris en compte sur demande.",
+          answer: "OSMOZ propose une offre de restauration complète, construite sur mesure selon le rythme de votre journée : petit déjeuner, déjeuner (plats à partager, buffet, lunchbox ou dîner assis), pause gourmande, cocktail dînatoire. Deux formats principaux : la Cheffe privée Fleur, qui cuisine sur place avec des produits de saison, ou nos traiteurs partenaires engagés (Brigat', Adar, Les Cuistots Migrateurs, Terroir du Nil, Karmama). Tout est préparé ou livré le jour même. Les régimes spécifiques (végétarien, vegan, sans gluten, allergies, halal) sont pris en compte sur demande.",
           rich: [
-            "Osmoz propose une offre de restauration complète, construite sur mesure selon le rythme de votre journée : petit déjeuner, déjeuner (plats à partager, buffet, lunchbox ou dîner assis), pause gourmande, cocktail dînatoire. Deux formats principaux : la Cheffe privée Fleur, qui cuisine sur place avec des produits de saison, ou nos traiteurs partenaires engagés (Brigat', Adar, Les Cuistots Migrateurs, Terroir du Nil, Karmama). Les régimes spécifiques (végétarien, vegan, sans gluten, allergies, halal) sont pris en compte sur demande. ",
+            "OSMOZ propose une offre de restauration complète, construite sur mesure selon le rythme de votre journée : petit déjeuner, déjeuner (plats à partager, buffet, lunchbox ou dîner assis), pause gourmande, cocktail dînatoire. Deux formats principaux : la Cheffe privée Fleur, qui cuisine sur place avec des produits de saison, ou nos traiteurs partenaires engagés (Brigat', Adar, Les Cuistots Migrateurs, Terroir du Nil, Karmama). Les régimes spécifiques (végétarien, vegan, sans gluten, allergies, halal) sont pris en compte sur demande. ",
             { text: "Découvrir l'offre culinaire →", to: '/experience' },
           ],
         },
         {
-          question: 'Quelles animations et activités de team building sont proposées chez Osmoz ?',
+          question: 'Quelles animations et activités de team building sont proposées chez OSMOZ ?',
           answer: "Trois familles d'animations sont disponibles directement dans le lieu : les animations culinaires (atelier pizzaiolo, atelier pâtisserie-chocolat, dégustation d'huîtres animée), les quiz et challenges (Bagel Quiz, blind test avec option chanteuse live, Meet & Win pour la cohésion), et les formats immersifs (atelier doublage de film, Green City pour sensibiliser aux enjeux RSE, escape game en réalité virtuelle avec débrief coach). Toutes ces activités sont intégrées à la journée, sans logistique supplémentaire de votre côté.",
           rich: [
             "Trois familles d'animations sont disponibles directement dans le lieu : les animations culinaires (atelier pizzaiolo, atelier pâtisserie-chocolat, dégustation d'huîtres animée), les quiz et challenges (Bagel Quiz, blind test avec option chanteuse live, Meet & Win), et les formats immersifs (atelier doublage de film, Green City RSE, escape game en réalité virtuelle). ",
@@ -166,7 +166,7 @@ export const faq: FaqDictionary = {
           ],
         },
         {
-          question: 'Les espaces Osmoz sont-ils équipés pour des réunions hybrides et des visioconférences ?',
+          question: 'Les espaces OSMOZ sont-ils équipés pour des réunions hybrides et des visioconférences ?',
           answer: "Oui, chaque lieu est équipé en standard pour les formats hybrides : wifi haut débit, écrans connectés, câble HDMI, paperboard. Caméras et micros adaptés à la visio (Teams, Zoom, Google Meet) sont disponibles sur demande selon la taille du groupe. Précisez le format hybride et le nombre de participants à distance dans votre demande : le setup technique est calé en amont pour que vous n'ayez rien à brancher vous-même le jour J.",
         },
       ],
@@ -175,10 +175,10 @@ export const faq: FaqDictionary = {
       label: 'Engagement RSE & différenciation',
       items: [
         {
-          question: "Osmoz propose-t-il une approche éco-responsable pour les événements d'entreprise ?",
-          answer: "Oui, la démarche RSE d'Osmoz repose sur quatre piliers concrets. Zéro déchet opérationnel : plastique à usage unique banni, tri sélectif intégré, filtration d'eau pour supprimer les bouteilles. Cuisine locale et responsable : produits de saison, circuit court, filières bio ou HVE, gestion active du gaspillage. Réhabilitation plutôt que construction : nos lieux sont des espaces existants transformés, pas de nouvelle construction. Mobilité sobre : Paris intra-muros ou proche, transports en commun à portée, éclairage LED. Des indicateurs de performance sont disponibles sur demande pour vos bilans RSE et rapports de durabilité.",
+          question: "OSMOZ propose-t-il une approche éco-responsable pour les événements d'entreprise ?",
+          answer: "Oui, la démarche RSE d'OSMOZ repose sur quatre piliers concrets. Zéro déchet opérationnel : plastique à usage unique banni, tri sélectif intégré, filtration d'eau pour supprimer les bouteilles. Cuisine locale et responsable : produits de saison, circuit court, filières bio ou HVE, gestion active du gaspillage. Réhabilitation plutôt que construction : nos lieux sont des espaces existants transformés, pas de nouvelle construction. Mobilité sobre : Paris intra-muros ou proche, transports en commun à portée, éclairage LED. Des indicateurs de performance sont disponibles sur demande pour vos bilans RSE et rapports de durabilité.",
           rich: [
-            "Oui, la démarche RSE d'Osmoz repose sur quatre piliers concrets : zéro déchet opérationnel, cuisine locale et responsable, réhabilitation plutôt que construction, et mobilité sobre. Des indicateurs de performance sont disponibles sur demande pour vos bilans RSE et rapports de durabilité. ",
+            "Oui, la démarche RSE d'OSMOZ repose sur quatre piliers concrets : zéro déchet opérationnel, cuisine locale et responsable, réhabilitation plutôt que construction, et mobilité sobre. Des indicateurs de performance sont disponibles sur demande pour vos bilans RSE et rapports de durabilité. ",
             { text: 'En savoir plus sur notre démarche RSE →', to: '/rse' },
           ],
         },

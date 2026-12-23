@@ -55,7 +55,7 @@ export function Footer({ minimal = false }: { minimal?: boolean }) {
           <div className="text-center md:text-left">
             <p className="t-quote text-base text-[#01142a] mb-1">{t.brand.motto}</p>
             <div className="text-sm text-gray-400 font-light">
-              © {currentYear} Osmoz. {t.footer.rights}
+              © {currentYear} OSMOZ. {t.footer.rights}
             </div>
           </div>
 

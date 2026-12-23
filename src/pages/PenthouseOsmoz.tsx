@@ -36,7 +36,7 @@ const configurations = [
 ];
 
 // Photos : « <pièce> <n> » (t.penthouse.rooms). Les 8 premières forment la
-// galerie ; toutes alimentent la lightbox avec le préfixe « Penthouse Osmoz – ».
+// galerie ; toutes alimentent la lightbox avec le préfixe « Penthouse OSMOZ – ».
 type Room = 'rooftop' | 'bureau' | 'sejour' | 'sejourReunion' | 'sejourConference' | 'escalier' | 'sdb';
 const photos: { file: string; room: Room; n: string }[] = [
   { file: 'Rooftop 1.JPG', room: 'rooftop', n: '1' },
@@ -549,7 +549,7 @@ export default function PenthouseOsmoz() {
                 <div className="aspect-[16/9] overflow-hidden bg-[#f0ede8]">
                   <img
                     src={s.image}
-                    alt={`${o.title} – Osmoz`}
+                    alt={`${o.title} – OSMOZ`}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

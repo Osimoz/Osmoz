@@ -514,7 +514,7 @@ export default function LoftOsmozV2() {
                     src={s.image}
                     srcSet={srcSet(s.image)}
                     sizes={SIZES.halfColumn}
-                    alt={`${o.title} – Osmoz`}
+                    alt={`${o.title} – OSMOZ`}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />

@@ -35,7 +35,7 @@ export const spaces = {
   },
   items: {
     loft: {
-      title: 'Le Loft Osmoz',
+      title: 'Le Loft OSMOZ',
       eyebrow: 'Marais · Paris 3e',
       description: "Un loft contemporain de 110 m² au cœur du Marais. Volumes épurés, lumière zénithale et mobilier modulable pour vos réunions et ateliers d'exception.",
       capacity: '25 personnes',

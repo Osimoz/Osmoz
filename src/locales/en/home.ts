@@ -31,7 +31,7 @@ export const home: HomeDictionary = {
       title: 'Le Duplex',
       stats: '300 m² · 40 people',
       pills: ['Meeting', 'Conference', 'Cocktail party', 'Off-site'],
-      alt: 'Le Duplex Haussmannien Osmoz – lounge with mouldings and parquet, Paris 2nd',
+      alt: 'Le Duplex Haussmannien OSMOZ – lounge with mouldings and parquet, Paris 2nd',
     },
     bonneNouvelle: {
       tag: 'Bonne Nouvelle · Paris',
@@ -89,7 +89,7 @@ export const home: HomeDictionary = {
     },
   ],
   finalCta: {
-    kicker: 'Osmoz',
+    kicker: 'OSMOZ',
     title: 'Ready to get out of the office?',
     cta: 'Book a space',
   },

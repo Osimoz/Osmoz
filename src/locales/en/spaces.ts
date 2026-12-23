@@ -36,7 +36,7 @@ export const spaces: SpacesDictionary = {
   },
   items: {
     loft: {
-      title: 'Le Loft Osmoz',
+      title: 'Le Loft OSMOZ',
       eyebrow: 'Le Marais · Paris 3rd',
       description: 'A contemporary 110 m² loft in the heart of Le Marais. Clean volumes, natural light from above and modular furniture for meetings and workshops that stand out.',
       capacity: '25 people',

@@ -2,7 +2,7 @@ import type { ReservationDictionary } from '../fr/reservation';
 
 export const reservation: ReservationDictionary = {
   header: {
-    kicker: 'Osmoz · Paris',
+    kicker: 'OSMOZ · Paris',
     title: 'Book a space',
     subtitle: 'Guaranteed reply within 24 hours · No date yet? No problem.',
   },
@@ -27,7 +27,7 @@ export const reservation: ReservationDictionary = {
     commentsPlaceholder: 'Specific needs, questions…',
   },
   spaces: {
-    loft: { label: 'Loft Osmoz', sub: 'Le Marais · 25 people' },
+    loft: { label: 'Loft OSMOZ', sub: 'Le Marais · 25 people' },
     duplex: { label: 'Duplex Haussmannien', sub: 'Paris 2nd · 40 people' },
     penthouse: { label: 'Le Penthouse', sub: 'La Défense · 40 people' },
     bonneNouvelle: { label: 'Bonne Nouvelle', sub: 'Paris 9th · 30 people' },
@@ -43,7 +43,7 @@ export const reservation: ReservationDictionary = {
     dataBefore: 'I agree to my data being used to process my request, in line with the ',
     dataLink: 'privacy policy',
     dataAfter: '.',
-    newsletter: 'I’d like to receive news, offers and inspiration from Osmoz by email.',
+    newsletter: 'I’d like to receive news, offers and inspiration from OSMOZ by email.',
   },
   validation: {
     required: 'Required',

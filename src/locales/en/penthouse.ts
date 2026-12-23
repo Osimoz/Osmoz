@@ -1,10 +1,10 @@
 import type { PenthouseDictionary } from '../fr/penthouse';
 
 export const penthouse: PenthouseDictionary = {
-  kicker: 'Osmoz · La Défense',
+  kicker: 'OSMOZ · La Défense',
   name: 'Le Penthouse',
   location: 'La Défense · Puteaux',
-  heroAlt: 'Penthouse Osmoz – Living room 4, La Défense',
+  heroAlt: 'Penthouse OSMOZ – Living room 4, La Défense',
   pills: ['150 m² + 150 m² garden', 'Up to 40 people', 'Panoramic view of Paris', 'From 1,499 € excl. VAT'],
   stats: { surface: '150 m² + 150 m² garden', people: 'Up to 40 people', address: 'Tour Cofonca, La Défense' },
   price: '1,499 €',
@@ -22,14 +22,14 @@ export const penthouse: PenthouseDictionary = {
     escalier: 'Staircase',
     sdb: 'Bathroom',
   },
-  lightboxPrefix: 'Penthouse Osmoz – ',
+  lightboxPrefix: 'Penthouse OSMOZ – ',
   configurations: [
     { label: 'Confidential meeting room', description: 'Black leather table, antique tapestry, direct view over Paris. Ideal for board meetings and strategy sessions.' },
     { label: 'Workshop / Living room', description: 'Large modular 70s living room. Movable sofas, a flexible space suited to workshops.' },
     { label: 'Cocktail / Lounge', description: 'Living room opening onto the hanging garden. A unique atmosphere perched above Paris.' },
     { label: 'Hanging garden', description: '150 m² of private lawn on the top floor. Panoramic view over Paris, the Eiffel Tower and La Défense.' },
   ],
-  configurationAltBefore: 'Penthouse Osmoz – layout ',
+  configurationAltBefore: 'Penthouse OSMOZ – layout ',
   configurationAltAfter: ' La Défense',
   amenities: ['High-speed wifi', 'Connected screens', 'Confidential meeting room', 'Flipchart', 'HDMI cable', 'Modular spaces', 'Private 150 m² garden', 'Panoramic view of Paris'],
   amenitiesOnDemand: ['Private chef', 'Catering', 'Team-building activities', 'Wine tasting', 'Outdoor activities'],
@@ -106,7 +106,7 @@ export const penthouse: PenthouseDictionary = {
       { badge: 'RER', station: 'La Défense', detail: '(RER A) — 5 min walk' },
       { badge: 'T', station: 'La Défense', detail: '(Tram T2) — 3 min walk' },
     ],
-    mapTitle: 'Penthouse Osmoz location – Tour Cofonca, La Défense',
+    mapTitle: 'Penthouse OSMOZ location – Tour Cofonca, La Défense',
   },
   otherSpaces: {
     loft: { title: 'Le Loft', location: 'Le Marais, Paris 3rd', surface: '110 m²', capacity: '25 people' },

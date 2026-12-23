@@ -31,7 +31,7 @@ export const home = {
       title: 'Le Duplex',
       stats: '300 m² · 40 personnes',
       pills: ['Réunion', 'Conférence', 'Cocktail', 'Séminaire'],
-      alt: 'Le Duplex Haussmannien Osmoz – salon moulures parquet Paris 2e',
+      alt: 'Le Duplex Haussmannien OSMOZ – salon moulures parquet Paris 2e',
     },
     bonneNouvelle: {
       tag: 'Bonne Nouvelle · Paris',
@@ -90,7 +90,7 @@ export const home = {
     },
   ],
   finalCta: {
-    kicker: 'Osmoz',
+    kicker: 'OSMOZ',
     title: 'Prêt à sortir du bureau ?',
     cta: 'Réserver un espace',
   },

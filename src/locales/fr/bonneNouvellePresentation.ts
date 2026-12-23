@@ -5,10 +5,10 @@
 // navigation, noindex, aucun tarif, aucune demande de devis, aucun lien vers
 // le reste du site. Seuls les contacts, en bas, permettent de donner suite.
 export const bonneNouvellePresentation = {
-  kicker: 'Osmoz · Paris 9e',
+  kicker: 'OSMOZ · Paris 9e',
   name: 'Bonne Nouvelle',
   location: 'Grands Boulevards · Paris 9e',
-  heroAlt: 'Bonne Nouvelle Osmoz – le salon de l’appartement haussmannien, Paris 9e',
+  heroAlt: 'Bonne Nouvelle OSMOZ – le salon de l’appartement haussmannien, Paris 9e',
   pills: ['100 m²', 'Jusqu’à 30 personnes', 'Entièrement privatisable', 'Appartement haussmannien'],
   stats: { surface: '100 m²', people: '30 personnes max', address: '20 bd Poissonnière, Paris 9e' },
   discover: 'Découvrir le lieu',
@@ -47,7 +47,7 @@ export const bonneNouvellePresentation = {
     cuisine: 'La cuisine',
     cuisineIlot: 'La cuisine, îlot et mange-debout',
   },
-  lightboxPrefix: 'Bonne Nouvelle Osmoz – ',
+  lightboxPrefix: 'Bonne Nouvelle OSMOZ – ',
   rooms: {
     kicker: 'Les espaces',
     title: 'Quatre espaces qui se répondent',
@@ -100,7 +100,7 @@ export const bonneNouvellePresentation = {
     kicker: 'Le plan',
     title: 'Plan des espaces',
     caption: '100 m² · Salon · Salle de réunion · Salle à manger · Cuisine ouverte · Vestiaire · Sanitaires · Balcon',
-    alt: 'Plan de l’appartement Bonne Nouvelle Osmoz : salon, salle de réunion, salle à manger, cuisine ouverte',
+    alt: 'Plan de l’appartement Bonne Nouvelle OSMOZ : salon, salle de réunion, salle à manger, cuisine ouverte',
   },
   amenities: {
     kicker: 'Services',
@@ -121,7 +121,7 @@ export const bonneNouvellePresentation = {
     kicker: 'Ils parlent d’OSMOZ',
     title: 'Ce que nos clients en disent',
     items: [
-      { company: 'L’Oréal', quote: 'Belle parenthèse de travail d’équipe hier chez Osmoz ! Un grand merci à Edouard pour son accueil attentionné et son professionnalisme. Un lieu qu’on recommande sans hésiter.' },
+      { company: 'L’Oréal', quote: 'Belle parenthèse de travail d’équipe hier chez OSMOZ ! Un grand merci à Edouard pour son accueil attentionné et son professionnalisme. Un lieu qu’on recommande sans hésiter.' },
       { company: 'Google', quote: 'Nous avons réuni 20 collaborateurs pour une journée de travail dans ce très bel appartement. Merci à Edouard et Emma pour votre aide.' },
       { company: 'Cartier', quote: 'Nous cherchions un lieu différent des salles de réunion classiques. Cet appartement correspondait parfaitement à ce que nous voulions, plein de charme et authentique. Mention spéciale pour la cuisinière Fleur.' },
     ],
@@ -138,7 +138,7 @@ export const bonneNouvellePresentation = {
       { badge: 'M', station: 'Strasbourg – Saint-Denis', detail: '(lignes 4, 8 et 9) — 5 min à pied' },
     ],
     map: 'Voir sur la carte',
-    mapTitle: 'Localisation Bonne Nouvelle Osmoz – 20 boulevard Poissonnière, Paris 9e',
+    mapTitle: 'Localisation Bonne Nouvelle OSMOZ – 20 boulevard Poissonnière, Paris 9e',
   },
   contacts: {
     kicker: 'Vos contacts',

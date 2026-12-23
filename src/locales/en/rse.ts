@@ -2,7 +2,7 @@ import type { RseDictionary } from '../fr/rse';
 
 export const rse: RseDictionary = {
   hero: {
-    kicker: 'Committed Osmoz · Our CSR approach',
+    kicker: 'Committed OSMOZ · Our CSR approach',
     titleLine1: 'Events',
     titleLine2Before: 'can ',
     titleLine2Em: 'live up to',

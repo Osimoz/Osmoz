@@ -1,10 +1,10 @@
 import type { BonneNouvellePresentationDictionary } from '../fr/bonneNouvellePresentation';
 
 export const bonneNouvellePresentation: BonneNouvellePresentationDictionary = {
-  kicker: 'Osmoz · Paris 9e',
+  kicker: 'OSMOZ · Paris 9e',
   name: 'Bonne Nouvelle',
   location: 'Grands Boulevards · Paris 9e',
-  heroAlt: 'Bonne Nouvelle Osmoz – the living room of the Haussmann apartment, Paris 9e',
+  heroAlt: 'Bonne Nouvelle OSMOZ – the living room of the Haussmann apartment, Paris 9e',
   pills: ['100 m²', 'Up to 30 people', 'Exclusive hire', 'Haussmann apartment'],
   stats: { surface: '100 m²', people: 'Up to 30 people', address: '20 bd Poissonnière, Paris 9e' },
   discover: 'Discover the venue',
@@ -41,7 +41,7 @@ export const bonneNouvellePresentation: BonneNouvellePresentationDictionary = {
     cuisine: 'The kitchen',
     cuisineIlot: 'The kitchen, island and standing tables',
   },
-  lightboxPrefix: 'Bonne Nouvelle Osmoz – ',
+  lightboxPrefix: 'Bonne Nouvelle OSMOZ – ',
   rooms: {
     kicker: 'The spaces',
     title: 'Four spaces that work together',
@@ -94,7 +94,7 @@ export const bonneNouvellePresentation: BonneNouvellePresentationDictionary = {
     kicker: 'Floor plan',
     title: 'Floor plan',
     caption: '100 m² · Living room · Meeting room · Dining room · Open kitchen · Cloakroom · Restrooms · Balcony',
-    alt: 'Floor plan of the Bonne Nouvelle Osmoz apartment: living room, meeting room, dining room, open kitchen',
+    alt: 'Floor plan of the Bonne Nouvelle OSMOZ apartment: living room, meeting room, dining room, open kitchen',
   },
   amenities: {
     kicker: 'Services',
@@ -115,7 +115,7 @@ export const bonneNouvellePresentation: BonneNouvellePresentationDictionary = {
     kicker: 'They talk about OSMOZ',
     title: 'What our clients say',
     items: [
-      { company: 'L’Oréal', quote: 'A lovely team-work interlude at Osmoz yesterday! Many thanks to Edouard for his attentive welcome and professionalism. A venue we recommend without hesitation.' },
+      { company: 'L’Oréal', quote: 'A lovely team-work interlude at OSMOZ yesterday! Many thanks to Edouard for his attentive welcome and professionalism. A venue we recommend without hesitation.' },
       { company: 'Google', quote: 'We gathered 20 colleagues for a working day in this beautiful apartment. Thank you to Edouard and Emma for your help.' },
       { company: 'Cartier', quote: 'We were looking for somewhere different from the usual meeting rooms. This apartment was exactly what we wanted, full of charm and authentic. Special mention for Fleur, the cook.' },
     ],
@@ -132,7 +132,7 @@ export const bonneNouvellePresentation: BonneNouvellePresentationDictionary = {
       { badge: 'M', station: 'Strasbourg – Saint-Denis', detail: '(lines 4, 8 and 9) — 5 min walk' },
     ],
     map: 'View on the map',
-    mapTitle: 'Bonne Nouvelle Osmoz location – 20 boulevard Poissonnière, Paris 9e',
+    mapTitle: 'Bonne Nouvelle OSMOZ location – 20 boulevard Poissonnière, Paris 9e',
   },
   contacts: {
     kicker: 'Your contacts',

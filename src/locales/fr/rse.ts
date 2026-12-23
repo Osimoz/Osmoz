@@ -1,7 +1,7 @@
 // Page /rse (src/pages/RSE.tsx). Les dégradés et numéros restent dans la page.
 export const rse = {
   hero: {
-    kicker: 'Osmoz Engagé · Notre démarche RSE',
+    kicker: 'OSMOZ Engagé · Notre démarche RSE',
     titleLine1: "L'événementiel",
     titleLine2Before: 'peut être ',
     titleLine2Em: 'à la hauteur',

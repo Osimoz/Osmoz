@@ -2,7 +2,7 @@
 // OSMOZ reste en français (voir la page) : seul le contenu visible est ici.
 export const reservation = {
   header: {
-    kicker: 'Osmoz · Paris',
+    kicker: 'OSMOZ · Paris',
     title: 'Réserver un espace',
     subtitle: 'Réponse garantie sous 24h · Pas encore fixé sur une date ? Aucun problème.',
   },
@@ -27,7 +27,7 @@ export const reservation = {
     commentsPlaceholder: 'Besoins spécifiques, questions…',
   },
   spaces: {
-    loft: { label: 'Loft Osmoz', sub: 'Marais · 25 pers.' },
+    loft: { label: 'Loft OSMOZ', sub: 'Marais · 25 pers.' },
     duplex: { label: 'Duplex Haussmannien', sub: 'Paris 2e · 40 pers.' },
     penthouse: { label: 'Le Penthouse', sub: 'La Défense · 40 pers.' },
     bonneNouvelle: { label: 'Bonne Nouvelle', sub: 'Paris 9e · 30 pers.' },
@@ -43,7 +43,7 @@ export const reservation = {
     dataBefore: "J'accepte que mes données soient utilisées dans le cadre du traitement de ma demande, conformément à la ",
     dataLink: 'politique de confidentialité',
     dataAfter: '.',
-    newsletter: "Je souhaite recevoir les actualités, offres et inspirations d'Osmoz par e-mail.",
+    newsletter: "Je souhaite recevoir les actualités, offres et inspirations d'OSMOZ par e-mail.",
   },
   validation: {
     required: 'Requis',

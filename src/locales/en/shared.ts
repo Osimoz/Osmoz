@@ -3,7 +3,7 @@ import type { SharedDictionary } from '../fr/shared';
 export const shared: SharedDictionary = {
   newsletter: {
     kicker: 'Newsletter',
-    headline: 'Get the latest from Osmoz',
+    headline: 'Get the latest from OSMOZ',
     description: 'Tips, inspiration, new spaces and news, straight to your inbox.',
     submit: 'Sign me up',
     emailLabel: 'Your email address',
@@ -11,7 +11,7 @@ export const shared: SharedDictionary = {
     sending: 'Sending…',
     subscribed: '✓ Subscribed!',
     alreadySubscribedShort: '✓ Already subscribed',
-    disclaimerBefore: 'By signing up, you agree to receive news from Osmoz by email. You can unsubscribe at any time. See our ',
+    disclaimerBefore: 'By signing up, you agree to receive news from OSMOZ by email. You can unsubscribe at any time. See our ',
     disclaimerLink: 'privacy policy',
     disclaimerAfter: '.',
     errorRequired: 'Your email address is required.',

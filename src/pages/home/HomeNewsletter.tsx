@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'rea
 import { NewsletterError, subscribeToNewsletter } from '../../lib/newsletter';
 import { useLocale } from '../../i18n/context';
 import { Arrow, Photo } from './Photo';
+import { Marque } from './Marque';
 import { usePhone } from './usePhone';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -177,6 +178,14 @@ export function HomeNewsletterPopup() {
     return () => window.removeEventListener('keydown', onKey);
   }, [visible, phone]);
 
+  // Essai (à retirer une fois la variante choisie) : ?marque=a, b ou b1 remplace « OSMOZ » dans le titre.
+  const essai = new URLSearchParams(window.location.search).get('marque');
+  const [avant, apres] = n.headline.split('OSMOZ');
+  const colle = avant.lastIndexOf(' ') + 1;
+  const titre = essai && apres !== undefined
+    ? <>{avant.slice(0, colle)}{essai === 'a' ? <Marque variant="logo" before={avant.slice(colle)} /> : <Marque variant="maison" o={essai === 'b1' ? 1 : 2} before={avant.slice(colle)} />}{apres}</>
+    : n.headline;
+
   return (
     <div className={`nlp${visible ? ' on' : ''}`} ref={card} role="dialog" aria-labelledby="nlp-titre" aria-hidden={!visible}>
       {!phone && <Photo name="actualite-osmoz" sizes="(max-width:1500px) 270px, 310px" loading="lazy" className="ph" />}
@@ -186,7 +195,7 @@ export function HomeNewsletterPopup() {
       <div className="bd">
         <div className="pt">
           <p className="k">{n.kicker}</p>
-          <h2 id="nlp-titre">{n.headline}</h2>
+          <h2 id="nlp-titre">{titre}</h2>
           <p className="ds">{n.description}</p>
         </div>
         <Form source="popup" buttonClass="go" inputRef={input} onSuccess={() => localStorage.setItem(STORAGE_KEY, '1')} />

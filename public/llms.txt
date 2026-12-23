@@ -1,4 +1,4 @@
-# Osmoz
+# OSMOZ
 > OSMOZ propose des espaces privatisables authentiques à Paris pour les entreprises : séminaires, réunions, journées d'étude, cocktails et productions audiovisuelles.
 
 ## Espaces

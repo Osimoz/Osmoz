@@ -34,7 +34,7 @@ export default function ImageGrid({ onImageClick }: ImageGridProps) {
         >
           <img
             src={getImagePath(num)}
-            alt={`Loft Osmoz ${num}`}
+            alt={`Loft OSMOZ ${num}`}
             className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105 group-hover:rotate-1"
           />
         </div>
