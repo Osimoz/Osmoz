@@ -11,13 +11,14 @@ import { BookButton } from './lieux/BookButton';
 import { LIEUX, type LieuPhoto } from './lieux/photos';
 import { Pic } from './lieux/Pic';
 import { usePage } from './lieux/usePage';
+import { useSlider } from './lieux/useSlider';
 
 const FLOU = 'https://www.flou-contact.com/traiteur';
 const DOLANOR = 'https://dolanor.fr/#about';
 const ANCHORS = ['cuisine', 'team-buildings', 'sur-mesure'];
 
 // Même ordre que t.experience.flou.formats, .moments et .workshops.
-const FORMATS: readonly LieuPhoto[] = ['xp-flou-2', 'xp-flou-4', 'xp-flou-6'];
+const FORMATS: readonly LieuPhoto[] = ['xp-flou-3', 'xp-flou-4', 'xp-flou-6'];
 const MOMENTS: readonly LieuPhoto[] = ['xp-petit-dej', 'xp-dejeuner', 'xp-pause', 'xp-diner'];
 const WORKSHOPS: readonly { photos: readonly LieuPhoto[]; url?: string }[] = [
   { photos: ['xp-dolanor-1', 'xp-dolanor-2'], url: DOLANOR },
@@ -25,12 +26,12 @@ const WORKSHOPS: readonly { photos: readonly LieuPhoto[]; url?: string }[] = [
 ];
 
 // Le bouton fixe ne recouvre jamais un texte ou un lien de la page.
-const GUARD = '.ho.exp :is(h1,h2,h3,h4,p,.pill,.som a,.idx button,.fli button,.cmd,.its li), .ho-pied :is(a,p)';
-const two = (n: number) => String(n).padStart(2, '0');
+const GUARD = '.ho.exp :is(h1,h2,h3,h4,p,.pill,.som a,.idx button,.flx,.its li), .ho-pied :is(a,p)';
 
 /**
- * La phrase qui se compose au défilement : la scène reste à l'écran, chaque
- * ligne arrive de son côté et s'éclaire à son tour. Le défilement n'est que lu.
+ * La phrase qui se compose au défilement. La section défile normalement, sans
+ * jamais se figer : chaque ligne arrive de son côté et s'éclaire pendant que
+ * la section monte dans l'écran, et la phrase est complète avant son milieu.
  */
 function usePhrase(ref: React.RefObject<HTMLElement>) {
   useEffect(() => {
@@ -45,10 +46,10 @@ function usePhrase(ref: React.RefObject<HTMLElement>) {
       const r = el.getBoundingClientRect();
       const H = window.innerHeight;
       if (r.bottom < -H || r.top > 2 * H) return;
-      // 0 : la scène arrive en bas de l'écran ; 1 : elle a fini de défiler.
-      const q = Math.max(0, Math.min(1, (H * 0.75 - r.top) / (r.height - H * 0.55)));
+      // 0 : le haut de la section entre par le bas ; 1 : son milieu atteint 60 % de l'écran.
+      const q = Math.max(0, Math.min(1, (H - r.top) / (0.4 * H + r.height / 2)));
       lines.forEach((ln, i) => {
-        const a = Math.max(0, Math.min(1, (q - i * 0.2) / 0.36));
+        const a = Math.max(0, Math.min(1, (q - 0.12 - i * 0.16) / 0.5));
         const e = 1 - (1 - a) ** 3;
         ln.style.opacity = (0.14 + 0.86 * e).toFixed(3);
         ln.style.transform = `translate3d(${((1 - e) * Number(ln.dataset.de) * (phone.matches ? 1.5 : 1)).toFixed(3)}vw,0,0)`;
@@ -72,13 +73,12 @@ export default function Experience() {
   const { lang, t, p } = useLocale();
   const e = t.experience;
   const h = t.home;
-  // Deux mises en page à comparer : /experience (A) et /experience?v=b (B).
-  const B = useSearchParams()[0].get('v') === 'b';
+  // Deux intégrations de la cheffe Fleur à comparer : /experience (bande) et /experience?f=2 (dans la section flou.).
+  const F2 = useSearchParams()[0].get('f') === '2';
   const page = useRef<HTMLDivElement>(null);
   const phrase = useRef<HTMLElement>(null);
   const pile = useRef<HTMLDivElement>(null);
   const [format, setFormat] = useState(0);
-  const [fiche, setFiche] = useState(0);
   usePage(page, lang);
   usePhrase(phrase);
 
@@ -87,43 +87,39 @@ export default function Experience() {
     ...e.workshops.map((w, i) => ({ titre: w.titre, sous: '', intro: w.intro, lien: w.link, alts: w.alts, ...WORKSHOPS[i], items: undefined })),
     ...e.activities.map((a) => ({ titre: a.titre, sous: a.soustitre, intro: a.intro, lien: '', alts: [] as readonly string[], photos: [] as readonly LieuPhoto[], url: undefined, items: a.items })),
   ];
-  const go = (i: number) => {
-    const n = (i + fiches.length) % fiches.length;
-    setFiche(n);
-    // Téléphone : les fiches se feuillettent au doigt ; un appui sur un nom y amène la rangée.
+  // Rangée qu'on fait glisser (doigt, pavé tactile, souris) ; flèches et noms y amènent une fiche.
+  const slider = useSlider(pile, fiches.length);
+  const fiche = slider.index;
+  const show = (i: number) => {
     const row = pile.current;
-    if (row && row.scrollWidth > row.clientWidth + 4) row.scrollLeft = (row.children[n] as HTMLElement).offsetLeft - (row.children[0] as HTMLElement).offsetLeft;
-  };
-  const onSwipe = () => {
-    const row = pile.current;
-    if (!row || row.scrollWidth <= row.clientWidth + 4) return;
-    const x = row.scrollLeft + (row.children[0] as HTMLElement).offsetLeft;
-    let best = 0;
-    [...row.children].forEach((c, i) => {
-      if (Math.abs((c as HTMLElement).offsetLeft - x) < Math.abs((row.children[best] as HTMLElement).offsetLeft - x)) best = i;
-    });
-    setFiche(best);
+    if (!row) return;
+    row.scrollTo({ left: (row.children[i] as HTMLElement).offsetLeft - (row.children[0] as HTMLElement).offsetLeft, behavior: 'smooth' });
   };
 
-  const Temps = ({ i }: { i: number }) => (
-    <p className="tps"><span>{two(i + 1)}</span>{e.chapters[i]}</p>
-  );
+  const Temps = ({ i }: { i: number }) => <p className="tps">{e.chapters[i]}</p>;
   const Devis = () => <Link className="pill" to={p('/contact')}>{e.flou.quote}<Arrow /></Link>;
+  const fleurTexte = (
+    <>
+      <p>{e.fleur.p1}</p>
+      <p>{e.fleur.p2}</p>
+      <p>{e.fleur.p3Before}{e.fleur.p3Em1}{e.fleur.p3Mid1}{e.fleur.p3Em2}{e.fleur.p3Mid2}{e.fleur.p3Em3}{e.fleur.p3After}</p>
+    </>
+  );
 
   return (
     <>
       <SEO route="experience" />
-      <div className={`ho exp ${B ? 'vb' : 'va'}`} ref={page}>
+      <div className="ho exp" ref={page}>
         {/* ── Ouverture et sommaire ── */}
         <section className="ouv dsec">
-          <Pic name="xp-flou-3" sizes="max(100vw, 67vh)" alt={e.hero.heroAlt} loading="eager" fetchPriority="high" />
+          <Pic name="xp-flou-7" sizes="max(100vw, 133vh)" alt={e.hero.heroAlt} loading="eager" fetchPriority="high" />
           <div className="tt">
             <p className="k">{e.hero.kicker}</p>
             <h1 className="t">{e.hero.titleLine1}<br />{e.hero.titleEm} {e.hero.titleLine3}</h1>
             <p className="ou">{e.hero.text}</p>
           </div>
           <nav className="som">
-            {e.chapters.map((c, i) => <a key={c} href={`#${ANCHORS[i]}`}><span>{two(i + 1)}</span>{c}</a>)}
+            {e.chapters.map((c, i) => <a key={c} href={`#${ANCHORS[i]}`}>{c}</a>)}
           </nav>
         </section>
 
@@ -136,7 +132,7 @@ export default function Experience() {
           </div>
         </section>
 
-        {/* ══ 01 · La cuisine ══ */}
+        {/* ══ La cuisine ══ */}
         <section className="xfl" id={ANCHORS[0]}>
           <div className="im">
             <Pic name="xp-flou-1" sizes="(max-width:760px) 90vw, 40vw" alt={e.hero.foundersAlt} loading="lazy" />
@@ -146,6 +142,16 @@ export default function Experience() {
             <h2 className="t rv">{e.flou.title}</h2>
             <p className="txt2">{e.flou.text}</p>
             <a className="pill" href={FLOU} target="_blank" rel="noopener noreferrer">{e.flou.link}<Arrow /></a>
+            {F2 && (
+              <div className="aussi">
+                <Pic name="xp-fleur-portrait" sizes="96px" alt={`Fleur, ${e.fleur.kicker}`} loading="lazy" />
+                <div>
+                  <p className="k">{e.fleur.also}</p>
+                  <h3 className="t">{e.fleur.titleLine1} {e.fleur.titleEm}</h3>
+                  {fleurTexte}
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
@@ -158,55 +164,33 @@ export default function Experience() {
           </h2>
         </section>
 
-        {/* ── Les trois formats de flou. ── */}
+        {/* ── Les trois formats de flou. : la photo qu'on survole s'élargit et révèle son texte ── */}
         <section className="xfo">
-          {B ? (
-            <div className="duo2">
-              <ul className="fli">
-                {e.flou.formats.map((f, i) => (
-                  <li key={f.title} className={format === i ? 'on' : ''}>
-                    <Pic name={FORMATS[i]} sizes="90vw" alt={f.alt} loading="lazy" />
-                    <button type="button" aria-expanded={format === i} onClick={() => setFormat(i)} onPointerEnter={(ev) => ev.pointerType === 'mouse' && setFormat(i)} onFocus={() => setFormat(i)}>
-                      <span>{two(i + 1)}</span><h3 className="t">{f.title}</h3>
-                    </button>
-                    <div className="pan"><p className="txt2">{f.text}</p></div>
-                  </li>
-                ))}
-              </ul>
-              <div className="fph" aria-hidden="true">
-                {FORMATS.map((name, i) => <Pic key={name} name={name} className={format === i ? 'on' : ''} sizes="42vw" alt="" loading="lazy" />)}
-              </div>
-            </div>
-          ) : (
-            <ul className="fmt">
-              {e.flou.formats.map((f, i) => (
-                <li key={f.title} className={format === i ? 'on' : ''} tabIndex={0} onPointerEnter={(ev) => ev.pointerType === 'mouse' && setFormat(i)} onFocus={() => setFormat(i)} onClick={() => setFormat(i)}>
-                  <Pic name={FORMATS[i]} sizes="(max-width:760px) 74vw, 50vw" alt={f.alt} loading="lazy" />
-                  <div className="xlg">
-                    <span>{two(i + 1)}</span>
-                    <h3 className="t">{f.title}</h3>
-                    <p>{f.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
+          <ul className="fmt">
+            {e.flou.formats.map((f, i) => (
+              <li key={f.title} className={format === i ? 'on' : ''} tabIndex={0} onPointerEnter={(ev) => ev.pointerType === 'mouse' && setFormat(i)} onFocus={() => setFormat(i)} onClick={() => setFormat(i)}>
+                <Pic name={FORMATS[i]} sizes="(max-width:760px) 74vw, 50vw" alt={f.alt} loading="lazy" />
+                <div className="xlg">
+                  <h3 className="t">{f.title}</h3>
+                  <p>{f.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
           <div className="act"><Devis /></div>
         </section>
 
-        {/* ── La cheffe Fleur : un encart discret ── */}
-        <section className="xfe">
-          <div className="enc">
-            <Pic name="xp-fleur" sizes="(max-width:760px) 90vw, 260px" alt={`Fleur – ${e.fleur.kicker}`} loading="lazy" />
-            <div>
-              <p className="k">{e.fleur.kicker}</p>
+        {/* ── La cheffe Fleur, aussi à nos côtés : une bande, sa photo qui déborde ── */}
+        {!F2 && (
+          <section className="xfe">
+            <div className="im"><Pic name="xp-fleur" sizes="(max-width:760px) 60vw, 30vw" alt={`Fleur, ${e.fleur.kicker}`} loading="lazy" /></div>
+            <div className="tx">
+              <p className="k">{e.fleur.also}</p>
               <h2 className="t">{e.fleur.titleLine1} {e.fleur.titleEm}</h2>
-              <p>{e.fleur.p1}</p>
-              <p>{e.fleur.p2}</p>
-              <p>{e.fleur.p3Before}{e.fleur.p3Em1}{e.fleur.p3Mid1}{e.fleur.p3Em2}{e.fleur.p3Mid2}{e.fleur.p3Em3}{e.fleur.p3After}</p>
+              {fleurTexte}
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* ── La journée, moment par moment ── */}
         <section className="xmo">
@@ -217,7 +201,6 @@ export default function Experience() {
           <ol>
             {e.moments.map((m, i) => (
               <li key={m.temps}>
-                <span className="n">{two(i + 1)}</span>
                 <Pic name={MOMENTS[i]} sizes="(max-width:760px) 34vw, 22vw" alt={m.alt} loading="lazy" />
                 <div>
                   <h3 className="t">{m.temps}</h3>
@@ -229,63 +212,58 @@ export default function Experience() {
           </ol>
         </section>
 
-        {/* ══ 02 · Les team buildings ══ */}
+        {/* ══ Les team buildings ══ */}
         <section className="xac" id={ANCHORS[1]}>
           <div className="xhd">
             <Temps i={1} />
             <h2 className="t rv">{e.activitiesSection.title}</h2>
             <p className="txt2">{e.activitiesSection.text}</p>
           </div>
-          <div className="cat2">
-            {B ? (
-              <ul className="idx">
-                {fiches.map((f, i) => (
-                  <li key={f.titre}><button type="button" className={fiche === i ? 'on' : ''} aria-pressed={fiche === i} onClick={() => go(i)}><span>{two(i + 1)}</span>{f.titre}</button></li>
-                ))}
-              </ul>
-            ) : null}
-            <div className="cmd">
-              <span className="cpt" aria-live="polite">{two(fiche + 1)} <i>/</i> {two(fiches.length)}</span>
-              <button type="button" className="fl g" aria-label={e.catalogue.previous} onClick={() => go(fiche - 1)}><Arrow /></button>
-              <button type="button" className="fl" aria-label={e.catalogue.next} onClick={() => go(fiche + 1)}><Arrow /></button>
-            </div>
-            <div className="pile" ref={pile} onScroll={onSwipe}>
-              {fiches.map((f, i) => (
-                <article key={f.titre} className={`fic${fiche === i ? ' on' : ''}${f.items ? ' sans' : ''}`} aria-hidden={fiche !== i || undefined}>
-                  <div className="visu">
-                    {f.items ? (
-                      <ul className="its">
-                        {f.items.map((x) => <li key={x.nom}><h4>{x.nom}</h4><span className="du">{x.duree}</span><p>{x.desc}</p></li>)}
-                      </ul>
-                    ) : (
-                      <div className={`phs n${f.photos.length}`} style={{ gridTemplateColumns: f.photos.map((n) => `${Math.round((LIEUX[n].w / LIEUX[n].h) * 1000)}fr`).join(' ') }}>
-                        {f.photos.map((name, k) => <Pic key={name} name={name} sizes="(max-width:760px) 84vw, 30vw" alt={f.alts[k]} loading="lazy" />)}
-                      </div>
-                    )}
+          <ul className="idx">
+            {fiches.map((f, i) => (
+              <li key={f.titre}><button type="button" className={fiche === i ? 'on' : ''} aria-pressed={fiche === i} onClick={() => show(i)}>{f.titre}</button></li>
+            ))}
+          </ul>
+          <div className="pile" ref={pile}>
+            {fiches.map((f, i) => (
+              <article key={f.titre} className={`fic${fiche === i ? ' on' : ''}${f.items ? ' sans' : ''}`} onClick={() => fiche !== i && show(i)}>
+                <div className="visu">
+                  {f.items ? (
+                    <ul className="its">
+                      {f.items.map((x) => <li key={x.nom}><h4>{x.nom}</h4><span className="du">{x.duree}</span><p>{x.desc}</p></li>)}
+                    </ul>
+                  ) : (
+                    <div className={`phs n${f.photos.length}`} style={{ gridTemplateColumns: f.photos.map((n) => `${Math.round((LIEUX[n].w / LIEUX[n].h) * 1000)}fr`).join(' ') }}>
+                      {f.photos.map((name, k) => <Pic key={name} name={name} sizes="(max-width:760px) 84vw, 30vw" alt={f.alts[k]} loading="lazy" />)}
+                    </div>
+                  )}
+                </div>
+                <div className="tx">
+                  <h3 className="t">{f.titre}</h3>
+                  {f.sous && <p className="tgs">{f.sous}</p>}
+                  <p className="txt2">{f.intro}</p>
+                  {f.url && f.lien && <a className="pill" href={f.url} target="_blank" rel="noopener noreferrer">{f.lien}<Arrow /></a>}
+                  <div className="flx">
+                    <button type="button" className="g" aria-label={e.catalogue.previous} disabled={i === 0} onClick={(ev) => { ev.stopPropagation(); show(i - 1); }}><Arrow /></button>
+                    <button type="button" aria-label={e.catalogue.next} disabled={i === fiches.length - 1} onClick={(ev) => { ev.stopPropagation(); show(i + 1); }}><Arrow /></button>
                   </div>
-                  <div className="tx">
-                    <h3 className="t">{f.titre}</h3>
-                    {f.sous && <p className="tgs">{f.sous}</p>}
-                    <p className="txt2">{f.intro}</p>
-                    {f.url && f.lien && <a className="pill" href={f.url} target="_blank" rel="noopener noreferrer" tabIndex={fiche === i ? undefined : -1}>{f.lien}<Arrow /></a>}
-                  </div>
-                </article>
-              ))}
-            </div>
+                </div>
+              </article>
+            ))}
           </div>
           <div className="act"><Devis /></div>
         </section>
 
-        {/* ══ 03 · Sur mesure ══ */}
-        <section className={`xpr${B ? '' : ' dsec'}`} id={ANCHORS[2]}>
+        {/* ══ Sur mesure ══ */}
+        <section className="xpr dsec" id={ANCHORS[2]}>
           <Temps i={2} />
           <h2 className="t rv">{e.promise.titleBefore}{e.promise.titleEm}</h2>
           <ul>
-            {e.reassurances.map((r, i) => (
-              <li key={r.titre}><span className="n">{two(i + 1)}</span><h3 className="t">{r.titre}</h3><p>{r.desc}</p></li>
+            {e.reassurances.map((r) => (
+              <li key={r.titre}><h3 className="t">{r.titre}</h3><p>{r.desc}</p></li>
             ))}
           </ul>
-          <div className="act"><Link className={`pill${B ? '' : ' w'}`} to={p('/contact')}>{e.flou.quote}<Arrow /></Link></div>
+          <div className="act"><Link className="pill w" to={p('/contact')}>{e.flou.quote}<Arrow /></Link></div>
         </section>
 
         {/* ── Prêt à sortir du bureau ? (la fin de l'accueil) ── */}

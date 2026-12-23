@@ -9,7 +9,7 @@ export const experience = {
     ctaDiscover: "Découvrir l'expérience",
     ctaRequest: 'Faire une demande',
     scroll: 'Défiler',
-    heroAlt: 'Buffet flou. : œufs mimosa, pain et tartinables',
+    heroAlt: 'Deux invités, assiettes et fourchettes en main',
     foundersAlt: 'Les deux fondatrices de flou. en cuisine',
   },
   intro: {
@@ -19,14 +19,15 @@ export const experience = {
     body: "Chez OSMOZ, l'expérience ne s'arrête pas à la porte de la salle. Nous avons sélectionné des partenaires culinaires qui partagent nos exigences : des produits de saison, une cuisine préparée sur place, un soin du détail qui se sent dans chaque assiette. Du petit déjeuner au dîner, chaque moment est pensé pour que votre équipe se sente vraiment accueillie.",
   },
   immersive: {
-    alt: 'Cuisine de Fleur — OSMOZ',
+    alt: 'Cuisine de Fleur, OSMOZ',
     kicker: 'La cuisine de Fleur',
     titleBefore: 'Une cuisine maison, ',
     titleEm: 'de saison,',
-    titleAfter: ' et colorée !',
+    titleAfter: ' et en circuit court !',
     scroll: 'Défiler',
   },
   fleur: {
+    also: 'Aussi à nos côtés',
     kicker: 'Cheffe privée',
     titleLine1: 'On vous présente',
     titleEm: 'notre Cheffe privée adorée !',
@@ -46,10 +47,10 @@ export const experience = {
     title: 'Chaque moment, pensé pour vous.',
   },
   moments: [
-    { temps: 'Petit déjeuner', tags: ["Brigat'", 'Terroir du Nil'], desc: 'Le ton est donné dès le matin. Viennoiseries et pains frais de nos boulangeries partenaires, pour un accueil à la hauteur de votre journée.', alt: 'Petit déjeuner OSMOZ — viennoiseries et pains frais' },
-    { temps: 'Déjeuner', tags: ['Cheffe privée flou.', 'Adar', 'Les Cuistots Migrateurs', 'Cheffe Fleur', 'Karmama'], desc: 'Des prestataires engagés dans une cuisine de qualité, préparée sur place. Plats à partager, buffet ou lunchbox : trois formats selon le rythme de votre événement.', alt: 'Déjeuner OSMOZ — cuisine de qualité' },
+    { temps: 'Petit déjeuner', tags: ["Brigat'", 'Terroir du Nil'], desc: 'Le ton est donné dès le matin. Viennoiseries et pains frais de nos boulangeries partenaires, pour un accueil à la hauteur de votre journée.', alt: 'Petit déjeuner OSMOZ, viennoiseries et pains frais' },
+    { temps: 'Déjeuner', tags: ['Cheffe privée flou.', 'Adar', 'Les Cuistots Migrateurs', 'Cheffe Fleur', 'Karmama'], desc: 'Des prestataires engagés dans une cuisine de qualité, préparée sur place. Plats à partager, buffet ou lunchbox : trois formats selon le rythme de votre événement.', alt: 'Déjeuner OSMOZ, cuisine de qualité' },
     { temps: 'Pause gourmande', tags: ['Café & thé', 'Douceurs du moment'], desc: 'Une pause pensée pour recharger les esprits autant que les corps. Un moment de respiration dans votre journée, soigné dans ses moindres détails.', alt: 'Pause gourmande OSMOZ' },
-    { temps: 'Dîner & cocktail', tags: ['Cheffe privée flou.', 'Cocktail dînatoire', 'Dîner assis'], desc: 'Pour terminer en beauté ou célébrer un moment fort. Nos espaces se transforment au fil de la journée, et la table avec eux.', alt: 'Dîner OSMOZ — soirée élégante' },
+    { temps: 'Dîner & cocktail', tags: ['Cheffe privée flou.', 'Cocktail dînatoire', 'Dîner assis'], desc: 'Pour terminer en beauté ou célébrer un moment fort. Nos espaces se transforment au fil de la journée, et la table avec eux.', alt: 'Dîner OSMOZ, soirée élégante' },
   ],
   activitiesSection: {
     kicker: 'Activités',
@@ -75,8 +76,8 @@ export const experience = {
       intro: 'Des formats ludiques et sur-mesure pour dynamiser vos équipes, créer de la cohésion et rendre vos événements mémorables.',
       items: [
         { nom: 'Bagel Quiz', duree: '1h', desc: "Questions ludiques via une web application : nuggets, sel ou poivre, menus, l'addition. Personnalisable selon vos objectifs. Proposé en ice breaker ou pour dynamiser une plénière." },
-        { nom: 'Blind Test', duree: '30min – 1h30', desc: "Culture pop', chansons cultes, phrases de films mythiques. Option : chanteuse en live. Contenu développé sur mesure." },
-        { nom: 'Meet & Win', duree: '1h – 1h30', desc: 'Créer de la valeur en équipe à partir de ressources limitées dans un temps imparti. Faible logistique, fort impact sur la cohésion.' },
+        { nom: 'Blind Test', duree: '30 min à 1h30', desc: "Culture pop', chansons cultes, phrases de films mythiques. Option : chanteuse en live. Contenu développé sur mesure." },
+        { nom: 'Meet & Win', duree: '1h à 1h30', desc: 'Créer de la valeur en équipe à partir de ressources limitées dans un temps imparti. Faible logistique, fort impact sur la cohésion.' },
       ],
     },
     {
@@ -85,8 +86,8 @@ export const experience = {
       soustitre: '2h à 3h · Cohésion & RSE',
       intro: 'Des expériences immersives qui mobilisent la créativité, la collaboration et la gestion de projet, avec ou sans réalité virtuelle.',
       items: [
-        { nom: 'Atelier Doublage', duree: '2h – 2h30', desc: 'Les équipes réécrivent et doublent un extrait de film en y intégrant leurs propres codes et créativité. Présentation en direct devant le groupe.' },
-        { nom: 'Green City, RSE', duree: '2h – 3h', desc: 'Construction en équipe de la maquette de la ville idéale de demain. Développe la créativité, la gestion de projet et sensibilise aux enjeux RSE.' },
+        { nom: 'Atelier Doublage', duree: '2h à 2h30', desc: 'Les équipes réécrivent et doublent un extrait de film en y intégrant leurs propres codes et créativité. Présentation en direct devant le groupe.' },
+        { nom: 'Green City, RSE', duree: '2h à 3h', desc: 'Construction en équipe de la maquette de la ville idéale de demain. Développe la créativité, la gestion de projet et sensibilise aux enjeux RSE.' },
         { nom: 'Réalité Virtuelle, Démineur', duree: 'Sur-mesure', desc: 'Coopérer en ayant différentes visions du monde. Communication rapide et efficace pour désamorcer une bombe virtuelle.' },
         { nom: 'Réalité Virtuelle, Minotaure', duree: 'Sur-mesure', desc: 'Plongée dans un univers inconnu pour révéler les modes de décision et réflexes sous pression. Débrief individuel avec coach inclus.' },
       ],
@@ -102,9 +103,9 @@ export const experience = {
     link: 'Découvrir flou.',
     quote: 'Demander un devis',
     formats: [
-      { title: 'Cocktail flou', text: 'Un cocktail déjeunatoire ou dînatoire de 18 pièces, salées et sucrées, pour circuler et échanger.', alt: 'flou. – dressage des assiettes' },
-      { title: 'Table flou', text: 'Des plats à partager, posés au centre de la table, pour un repas assis et convivial.', alt: 'flou. – plats à partager au centre de la table' },
-      { title: 'Buffet flou', text: 'Un format plus informel, où chacun se sert à son rythme.', alt: 'flou. – assiettes servies debout' },
+      { title: 'Cocktail flou', text: 'Un cocktail déjeunatoire ou dînatoire de 18 pièces, salées et sucrées, pour circuler et échanger.', alt: 'flou., buffet aux œufs mimosa' },
+      { title: 'Table flou', text: 'Des plats à partager, posés au centre de la table, pour un repas assis et convivial.', alt: 'flou., plats à partager au centre de la table' },
+      { title: 'Buffet flou', text: 'Un format plus informel, où chacun se sert à son rythme.', alt: 'flou., assiettes servies debout' },
     ],
   },
   // Deux ateliers ajoutés à la suite des activités, au même format.

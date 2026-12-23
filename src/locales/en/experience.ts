@@ -10,7 +10,7 @@ export const experience: ExperienceDictionary = {
     ctaDiscover: 'Discover the experience',
     ctaRequest: 'Make a request',
     scroll: 'Scroll',
-    heroAlt: 'flou. buffet: devilled eggs, bread and spreads',
+    heroAlt: 'Two guests, plates and forks in hand',
     foundersAlt: 'The two founders of flou. in the kitchen',
   },
   intro: {
@@ -20,19 +20,20 @@ export const experience: ExperienceDictionary = {
     body: 'At OSMOZ, the experience doesn’t stop at the meeting-room door. We’ve chosen catering partners who share our standards: seasonal produce, food cooked on site, an attention to detail you can taste in every plate. From breakfast to dinner, every moment is designed so your team feels genuinely welcome.',
   },
   immersive: {
-    alt: 'Fleur’s cooking — OSMOZ',
+    alt: 'Fleur’s cooking, OSMOZ',
     kicker: 'Fleur’s cooking',
     titleBefore: 'Home-made, ',
     titleEm: 'seasonal,',
-    titleAfter: ' colourful cooking!',
+    titleAfter: ' locally sourced cooking!',
     scroll: 'Scroll',
   },
   fleur: {
+    also: 'Also by our side',
     kicker: 'Private chef',
     titleLine1: 'Meet',
     titleEm: 'our much-loved private chef!',
     p1: 'Fleur joined OSMOZ a few months ago and we’d love you to discover her cooking. Apparently, food and wine make her happy. For us, it’s her cooking!',
-    p2: 'Everything is home-made with seasonal produce — as a buffet, cocktail bites or sharing dishes.',
+    p2: 'Everything is home-made with seasonal produce, as a buffet, cocktail bites or sharing dishes.',
     p3Before: 'Our favourites: her ',
     p3Em1: 'creamy prawn orzo',
     p3Mid1: ', her ',
@@ -47,10 +48,10 @@ export const experience: ExperienceDictionary = {
     title: 'Every moment, designed for you.',
   },
   moments: [
-    { temps: 'Breakfast', tags: ["Brigat'", 'Terroir du Nil'], desc: 'The tone is set from the morning. Pastries and fresh bread from our partner bakeries, for a welcome that matches your day.', alt: 'OSMOZ breakfast — pastries and fresh bread' },
-    { temps: 'Lunch', tags: ['Private chef flou.', 'Adar', 'Les Cuistots Migrateurs', 'Chef Fleur', 'Karmama'], desc: 'Partners committed to quality cooking, prepared on site. Sharing dishes, buffet or lunchbox: three formats to suit the rhythm of your event.', alt: 'OSMOZ lunch — quality cooking' },
+    { temps: 'Breakfast', tags: ["Brigat'", 'Terroir du Nil'], desc: 'The tone is set from the morning. Pastries and fresh bread from our partner bakeries, for a welcome that matches your day.', alt: 'OSMOZ breakfast, pastries and fresh bread' },
+    { temps: 'Lunch', tags: ['Private chef flou.', 'Adar', 'Les Cuistots Migrateurs', 'Chef Fleur', 'Karmama'], desc: 'Partners committed to quality cooking, prepared on site. Sharing dishes, buffet or lunchbox: three formats to suit the rhythm of your event.', alt: 'OSMOZ lunch, quality cooking' },
     { temps: 'Sweet break', tags: ['Coffee & tea', 'Treats of the moment'], desc: 'A break designed to recharge minds as much as bodies. A breather in your day, cared for down to the smallest detail.', alt: 'OSMOZ sweet break' },
-    { temps: 'Dinner & cocktail', tags: ['Private chef flou.', 'Cocktail dinner', 'Seated dinner'], desc: 'To end on a high or celebrate a milestone. Our spaces transform as the day goes on, and the table with them.', alt: 'OSMOZ dinner — an elegant evening' },
+    { temps: 'Dinner & cocktail', tags: ['Private chef flou.', 'Cocktail dinner', 'Seated dinner'], desc: 'To end on a high or celebrate a milestone. Our spaces transform as the day goes on, and the table with them.', alt: 'OSMOZ dinner, an elegant evening' },
   ],
   activitiesSection: {
     kicker: 'Activities',
@@ -76,8 +77,8 @@ export const experience: ExperienceDictionary = {
       intro: 'Playful, tailored formats to energise your teams, build cohesion and make your events memorable.',
       items: [
         { nom: 'Bagel Quiz', duree: '1h', desc: 'Fun questions through a web app: nuggets, salt or pepper, menus, the bill. Customisable to your goals. Offered as an ice-breaker or to liven up a plenary.' },
-        { nom: 'Blind Test', duree: '30min – 1h30', desc: 'Pop culture, cult songs, legendary film lines. Option: live singer. Content built to order.' },
-        { nom: 'Meet & Win', duree: '1h – 1h30', desc: 'Create value as a team from limited resources in a set time. Low logistics, high impact on cohesion.' },
+        { nom: 'Blind Test', duree: '30 min to 1h30', desc: 'Pop culture, cult songs, legendary film lines. Option: live singer. Content built to order.' },
+        { nom: 'Meet & Win', duree: '1h to 1h30', desc: 'Create value as a team from limited resources in a set time. Low logistics, high impact on cohesion.' },
       ],
     },
     {
@@ -86,8 +87,8 @@ export const experience: ExperienceDictionary = {
       soustitre: '2h to 3h · Cohesion & CSR',
       intro: 'Immersive experiences that draw on creativity, collaboration and project management, with or without virtual reality.',
       items: [
-        { nom: 'Dubbing workshop', duree: '2h – 2h30', desc: 'Teams rewrite and dub a film clip, weaving in their own codes and creativity. Live presentation to the group.' },
-        { nom: 'Green City, CSR', duree: '2h – 3h', desc: 'Building, as a team, a model of tomorrow’s ideal city. Develops creativity and project management, and raises awareness of CSR issues.' },
+        { nom: 'Dubbing workshop', duree: '2h to 2h30', desc: 'Teams rewrite and dub a film clip, weaving in their own codes and creativity. Live presentation to the group.' },
+        { nom: 'Green City, CSR', duree: '2h to 3h', desc: 'Building, as a team, a model of tomorrow’s ideal city. Develops creativity and project management, and raises awareness of CSR issues.' },
         { nom: 'Virtual reality, Bomb squad', duree: 'Tailored', desc: 'Cooperate while seeing the world differently. Fast, effective communication to defuse a virtual bomb.' },
         { nom: 'Virtual reality, Minotaur', duree: 'Tailored', desc: 'A dive into an unknown world to reveal decision-making styles and reflexes under pressure. Individual coach debrief included.' },
       ],
@@ -103,9 +104,9 @@ export const experience: ExperienceDictionary = {
     link: 'Discover flou.',
     quote: 'Request a quote',
     formats: [
-      { title: 'Cocktail flou', text: 'A lunch or evening cocktail of 18 pieces, savoury and sweet, to mingle and talk.', alt: 'flou. – plating the dishes' },
-      { title: 'Table flou', text: 'Sharing dishes, set in the middle of the table, for a relaxed sit-down meal.', alt: 'flou. – sharing dishes in the middle of the table' },
-      { title: 'Buffet flou', text: 'A more informal format, where everyone helps themselves at their own pace.', alt: 'flou. – plates served standing' },
+      { title: 'Cocktail flou', text: 'A lunch or evening cocktail of 18 pieces, savoury and sweet, to mingle and talk.', alt: 'flou., buffet with devilled eggs' },
+      { title: 'Table flou', text: 'Sharing dishes, set in the middle of the table, for a relaxed sit-down meal.', alt: 'flou., sharing dishes in the middle of the table' },
+      { title: 'Buffet flou', text: 'A more informal format, where everyone helps themselves at their own pace.', alt: 'flou., plates served standing' },
     ],
   },
   // Two workshops added after the activities, in the same format.
