@@ -1,0 +1,126 @@
+/* Réservation et Contact : le formulaire, dans un bloc clair posé sur une photo du lieu (tout sous .ho.frm).
+   Habillage seulement : aucun champ, aucune valeur, aucun envoi n'est défini ici. */
+.ho.frm{--trait:rgba(1,20,42,.2);--e:cubic-bezier(.2,.7,.2,1);position:relative;min-height:100vh;min-height:100svh;padding:clamp(104px,15vh,150px) 4.4vw clamp(60px,10vh,110px);background:var(--navy);clip-path:inset(0)}
+.ho.frm h3,.ho.frm b,.ho.frm strong{font-weight:inherit}
+
+/* Fond : photo fixe, filtre bleu nuit ; le clip-path du parent la retient dans la page (pied de page par-dessus) */
+.ho.frm .fdp{position:fixed;inset:0;z-index:0;pointer-events:none}
+.ho.frm .fdp>div{position:absolute;inset:0}
+.ho.frm .fdp>.dsec{position:absolute;inset:0}   /* repère : barre du haut en version sombre sur toute la page */
+.ho.frm .fdp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+.ho.frm .fdp img.on{opacity:1}
+.ho.frm .fdp:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(1,20,42,.66),rgba(1,20,42,.5) 30%,rgba(1,20,42,.58))}
+
+/* Le bloc clair */
+.ho.frm .bloc{position:relative;z-index:1;max-width:1120px;margin:0 auto;background:#fbfaf7;color:var(--navy);padding:clamp(30px,4.4vw,68px);box-shadow:0 30px 80px -30px rgba(1,10,24,.6);animation:monte .9s var(--e) both}
+.ho.frm header{max-width:44em;margin-bottom:clamp(30px,5vh,54px)}
+.ho.frm .k{font-size:clamp(12px,.95vw,15px);color:var(--accent)}
+.ho.frm h1{font-size:clamp(34px,3.75vw,56px);line-height:1.08;margin:12px 0 14px}
+.ho.frm .par{font-size:clamp(15px,1.1vw,17.5px);line-height:1.55;color:#4d4a45}
+.ho.frm .par a,.ho.frm .coche a{color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.ho.frm .par a:hover,.ho.frm .coche a:hover{color:var(--accent)}
+.ho.frm .colz{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(34px,5.4vw,84px)}
+.ho.frm .col{display:flex;flex-direction:column;gap:26px;min-width:0}
+.ho.frm .sec{font:var(--w-title) clamp(19px,1.5vw,24px)/1.2 var(--f-title);letter-spacing:-.015em;padding-bottom:14px;border-bottom:1px solid var(--navy)}
+.ho.frm .paire{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+
+/* Champs fins */
+.ho.frm .lb{display:block;font-size:13.5px;line-height:1.3;color:#4d4a45;margin-bottom:4px}
+.ho.frm .lb i,.ho.frm .coche i,.ho.frm .pied i{font-style:normal;color:var(--accent);margin-left:2px}
+.ho.frm .lb small{font-size:12.5px;color:#7a766f;margin-left:6px}
+.ho.frm :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid var(--trait);border-radius:0;background:transparent;color:var(--navy);font:400 17px/1.4 var(--f-text);transition:border-color .25s;-webkit-appearance:none;appearance:none}
+.ho.frm textarea{resize:vertical;min-height:72px}
+.ho.frm select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%2301142a' stroke-width='1.2'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") right 2px center/11px no-repeat;padding-right:22px;cursor:pointer}
+.ho.frm ::placeholder{color:#8b877f;opacity:1}
+.ho.frm :is(input:not([type=checkbox]),select,textarea):hover{border-bottom-color:rgba(1,20,42,.5)}
+.ho.frm :is(input:not([type=checkbox]),select,textarea):focus{outline:0;border-bottom-color:var(--navy);box-shadow:0 1px 0 var(--navy)}
+.ho.frm :is(input,select,textarea,button,a):focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.ho.frm :is(input:not([type=checkbox]),select,textarea):focus-visible{outline:0}
+.ho.frm [data-error] :is(input:not([type=checkbox]),select,textarea){border-bottom-color:#a3121f;box-shadow:0 1px 0 #a3121f}
+.ho.frm .er{font-size:13.5px;line-height:1.35;color:#a3121f;margin-top:6px}
+.ho.frm .er.gd{font-size:15px;margin:22px 0 0;padding:12px 16px;border-left:2px solid #a3121f;background:rgba(163,18,31,.06)}
+
+/* Puces (services) et choix (espace, créneau) */
+.ho.frm .puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ho.frm .puces button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:1px solid var(--trait);border-radius:999px;font-size:14.5px;color:var(--navy);cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
+.ho.frm .puces svg{width:13px;height:13px}
+.ho.frm .choix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ho.frm .choix.c4{grid-template-columns:repeat(4,1fr)}
+.ho.frm .choix button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:58px;padding:9px 14px;border:1px solid var(--trait);text-align:left;color:var(--navy);cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
+.ho.frm .choix b{display:block;font-size:15px;line-height:1.25}
+.ho.frm .choix span span{display:block;font-size:12.5px;line-height:1.3;color:#6b6760;margin-top:2px;transition:color .25s}
+.ho.frm .choix svg{flex:none;width:15px;height:15px}
+.ho.frm :is(.puces,.choix) button:hover{border-color:var(--navy)}
+.ho.frm :is(.puces,.choix) button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.ho.frm .choix button.on span span{color:rgba(255,255,255,.72)}
+
+/* Consentements, pied, bouton */
+.ho.frm .cons{margin-top:34px;padding-top:24px;border-top:1px solid var(--trait);display:grid;gap:14px}
+.ho.frm .coche{display:grid;grid-template-columns:22px 1fr;column-gap:12px;align-items:start}
+.ho.frm .coche input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--navy);cursor:pointer}
+.ho.frm .coche label{font-size:14.5px;line-height:1.5;color:#4d4a45;cursor:pointer}
+.ho.frm .cons>.er{margin:-8px 0 0 34px}
+.ho.frm .pied{display:flex;align-items:center;justify-content:space-between;gap:20px 30px;flex-wrap:wrap;margin-top:34px}
+.ho.frm .pied p{font-size:13.5px;color:#6b6760}
+.ho.frm .btn{margin-top:0;cursor:pointer}
+.ho.frm .btn svg{width:11px;height:11px}
+.ho.frm .btn:not(:disabled):hover{background:var(--accent);border-color:var(--accent)}
+.ho.frm .btn:disabled{opacity:.6;cursor:default}
+.ho.frm .envoi-fixe{display:none}
+
+/* Message envoyé */
+.ho.frm .fin{text-align:center}
+.ho.frm .bloc.fin{max-width:560px;margin-top:8vh}
+.ho.frm .rond{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 20px;border-radius:50%;background:rgba(134,38,55,.1);color:var(--accent)}
+.ho.frm .rond svg{width:28px;height:28px}
+.ho.frm .fin h1{font-size:clamp(30px,3vw,44px)}
+.ho.frm .fin h3{font-size:clamp(22px,1.9vw,28px);margin-bottom:10px}
+.ho.frm .fin .par strong{color:var(--navy);font-weight:500}
+.ho.frm .fin .btn{margin-top:30px}
+.ho.frm .lien{margin-top:22px;font-size:15px;color:var(--navy);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.ho.frm .lien:hover{color:var(--accent)}
+
+/* Contact */
+.ho.ctc .bloc{max-width:1040px}
+.ho.ctc .colz{grid-template-columns:1.25fr 1fr}
+.ho.ctc .col>.btn{align-self:flex-start;margin-top:6px}
+/* même hauteur que le formulaire : rien ne se glisse sous le doigt après l'envoi (double appui) */
+.ho.ctc .col .fin{min-height:560px;padding:6vh 0 0}
+.ho.ctc .coo{display:flex;align-items:center;gap:14px;margin-top:18px;font-size:16.5px;color:var(--navy);transition:color .25s}
+.ho.ctc .coo:hover{color:var(--accent)}
+.ho.ctc .coo svg{width:19px;height:19px;flex:none}
+.ho.ctc .cote{gap:40px}
+/* « Réserver un espace » : un bloc bleu nuit, bien à part du message */
+.ho.ctc .resa2{background:var(--navy);color:#fff;padding:clamp(24px,2.6vw,38px)}
+.ho.ctc .resa2 .t{font-size:clamp(22px,1.9vw,29px);line-height:1.15}
+.ho.ctc .resa2 .par{color:rgba(255,255,255,.82);margin:12px 0 24px}
+.ho.ctc .resa2 .btn{background:#fff;border-color:#fff;color:var(--navy);box-shadow:none}
+.ho.ctc .resa2 .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.ho.ctc .resa2 .btn:focus-visible{outline-color:#fff}
+/* Variante fond lin */
+.ho.frm.lin{background:#f4f1ed}
+.ho.frm.lin .bloc{background:#fff;box-shadow:none}
+
+@media (max-width:900px){
+  .ho.frm .colz,.ho.ctc .colz{grid-template-columns:1fr;row-gap:44px}
+}
+@media (max-width:760px){
+  .ho.frm{padding:92px 3.6vw 110px}
+  .ho.ctc{padding-bottom:60px}
+  .ho.frm .bloc{padding:28px 5.2vw 34px}
+  .ho.frm h1{font-size:clamp(31px,8.6vw,38px)}
+  .ho.frm .paire{grid-template-columns:1fr 1fr;column-gap:16px}
+  .ho.frm .col{gap:22px}
+  .ho.frm :is(input:not([type=checkbox]),select,textarea){min-height:48px;scroll-margin:110px 0 140px}
+  .ho.frm .puces button{min-height:44px}
+  .ho.frm .choix.c4{grid-template-columns:1fr 1fr}
+  .ho.frm .choix button{min-height:60px}
+  .ho.frm .coche{grid-template-columns:24px 1fr}.ho.frm .coche input{width:22px;height:22px}
+  .ho.frm .pied .btn{display:none}
+  /* bouton d'envoi toujours à portée, en bas de l'écran */
+  .ho.frm .envoi-fixe{display:block;position:fixed;z-index:40;left:0;right:0;bottom:0;padding:10px 3.6vw calc(10px + env(safe-area-inset-bottom));background:rgba(251,250,247,.96);border-top:1px solid var(--trait)}
+  .ho.frm .envoi-fixe .btn{width:100%;min-height:52px;box-shadow:none}
+  .ho.ctc .col>.btn{align-self:stretch}
+  .ho.ctc .resa2 .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.ho.frm .fdp img{transition:none}.ho.frm .bloc{animation:none}}

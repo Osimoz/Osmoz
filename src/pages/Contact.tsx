@@ -1,9 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { Mail, Phone, ArrowRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Mail, Phone } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Arrow, Photo } from './home/Photo';
+import './home/home.css';
+import './lieux/lieux.css';
+import './formulaires.css';
+import { usePage } from './lieux/usePage';
 
 const EMAILJS_SERVICE_ID = 'service_5dizo3p';
 const EMAILJS_TEMPLATE_ID = 'template_ttklrxv';
@@ -53,164 +58,108 @@ export default function Contact() {
     }
   };
 
+  // ── Habillage (aucun effet sur les données). Deux fonds à comparer : photo (défaut) ou lin (?fond=lin). ──
+  const lin = useSearchParams()[0].get('fond') === 'lin';
+  const page = useRef<HTMLDivElement>(null);
+  usePage(page, `${lang}${lin}`);
+
   return (
     <>
       <SEO route="contact" />
 
-      <div className="pt-32 pb-24 bg-[#fbfbf3]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className={`ho frm ctc ${lin ? 'lin' : 'dsec'}`} ref={page}>
+        {!lin && (
+          <div className="fdp" aria-hidden="true">
+            <i className="dsec" />
+            <div><Photo name="jardin-penthouse" sizes="max(100vw, 155vh)" alt="" className="on" /></div>
+          </div>
+        )}
 
-          {/* Header */}
-          <div className="max-w-2xl mb-16">
-            <p className="text-xs font-normal uppercase tracking-[0.3em] text-[#862637] mb-4">
-              {c.kicker}
-            </p>
-            <h1
-              className="t-h1 text-h1 text-[#01142a] mb-5"
-            >
-              {c.title}
-            </h1>
-            <p className="text-base font-normal text-gray-500 leading-relaxed">
+        <div className="bloc">
+          <header>
+            <p className="k">{c.kicker}</p>
+            <h1 className="t">{c.title}</h1>
+            <p className="par">
               {c.introBefore}
-              <Link to={p('/reservation')} className="text-[#862637] underline underline-offset-4 hover:text-[#01142a] transition-colors">
-                {c.introLink}
-              </Link>
+              <Link to={p('/reservation')}>{c.introLink}</Link>
               {c.introAfter}
             </p>
-          </div>
+          </header>
 
-          <div className="grid lg:grid-cols-2 gap-16 max-w-5xl">
-            {/* Form */}
-            <div className="bg-white rounded-3xl border border-[#e5e5e5] p-8 sm:p-10">
+          <div className="colz">
+            {/* Le message */}
+            <div className="col">
               {isSubmitted ? (
-                <div className="text-center py-8">
-                  <svg className="h-14 w-14 mx-auto mb-5" viewBox="0 0 20 20" fill="currentColor" style={{ color: '#862637' }}>
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                  <h3 className="text-xl font-normal text-[#01142a] mb-3">{c.sent.title}</h3>
-                  <p className="text-sm font-light text-gray-500 mb-6">
-                    {c.sent.text}
-                  </p>
-                  <button
-                    onClick={() => setIsSubmitted(false)}
-                    className="btn-label bg-[#862637] text-[#fee1d4] px-6 py-3 rounded-xl text-xs uppercase hover:bg-[#01142a] hover:text-white transition-all duration-300"
-                  >
-                    {c.sent.again}
-                  </button>
+                <div className="fin" role="status">
+                  <span className="rond">
+                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                  </span>
+                  <h3 className="t">{c.sent.title}</h3>
+                  <p className="par">{c.sent.text}</p>
+                  <button type="button" className="lien" onClick={() => setIsSubmitted(false)}>{c.sent.again}</button>
                 </div>
               ) : (
-                <div className="space-y-6">
-                  <h2 className="text-lg font-normal text-[#01142a] mb-2">{c.form.title}</h2>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-light uppercase tracking-[0.15em] text-gray-500">{c.form.lastName}</label>
-                      <input
-                        type="text"
-                        name="lastName"
-                        value={form.lastName}
-                        onChange={handleChange}
-                        className="w-full bg-transparent border-0 border-b border-gray-200 px-0 py-2 text-base text-[#01142a] focus:border-[#862637] focus:ring-0 transition-colors"
-                        style={{ outline: 'none', boxShadow: 'none' }}
-                      />
+                <>
+                  <h2 className="sec">{c.form.title}</h2>
+                  <div className="paire">
+                    <div className="ch">
+                      <label>
+                        <span className="lb">{c.form.lastName}</span>
+                        <input type="text" name="lastName" value={form.lastName} onChange={handleChange} />
+                      </label>
                     </div>
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-light uppercase tracking-[0.15em] text-gray-500">{c.form.firstName}</label>
-                      <input
-                        type="text"
-                        name="firstName"
-                        value={form.firstName}
-                        onChange={handleChange}
-                        className="w-full bg-transparent border-0 border-b border-gray-200 px-0 py-2 text-base text-[#01142a] focus:border-[#862637] focus:ring-0 transition-colors"
-                        style={{ outline: 'none', boxShadow: 'none' }}
-                      />
+                    <div className="ch">
+                      <label>
+                        <span className="lb">{c.form.firstName}</span>
+                        <input type="text" name="firstName" value={form.firstName} onChange={handleChange} />
+                      </label>
                     </div>
                   </div>
-
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-light uppercase tracking-[0.15em] text-gray-500">{c.form.email}</label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={form.email}
-                      onChange={handleChange}
-                      className="w-full bg-transparent border-0 border-b border-gray-200 px-0 py-2 text-base text-[#01142a] focus:border-[#862637] focus:ring-0 transition-colors"
-                      style={{ outline: 'none', boxShadow: 'none' }}
-                    />
+                  <div className="ch">
+                    <label>
+                      <span className="lb">{c.form.email}</span>
+                      <input type="email" name="email" value={form.email} onChange={handleChange} />
+                    </label>
                   </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-space" className="block text-xs font-light uppercase tracking-[0.15em] text-gray-500">{c.form.space}</label>
-                    <select
-                      id="contact-space"
-                      name="space"
-                      value={form.space}
-                      onChange={handleChange}
-                      className="w-full bg-transparent border-0 border-b border-gray-200 px-0 py-2 text-base text-[#01142a] focus:border-[#862637] focus:ring-0 transition-colors"
-                    >
+                  <div className="ch">
+                    <label htmlFor="contact-space" className="lb">{c.form.space}</label>
+                    <select id="contact-space" name="space" value={form.space} onChange={handleChange}>
                       <option value="">{c.form.anySpace}</option>
                       {(['loft', 'duplex', 'penthouse', 'bonneNouvelle'] as const).map((space) => (
                         <option key={space} value={space}>{c.form.spaces[space]}</option>
                       ))}
                     </select>
                   </div>
-
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-light uppercase tracking-[0.15em] text-gray-500">{c.form.message}</label>
-                    <textarea
-                      name="message"
-                      value={form.message}
-                      onChange={handleChange}
-                      rows={5}
-                      className="w-full bg-transparent border-0 border-b border-gray-200 px-0 py-2 text-base text-[#01142a] focus:border-[#862637] focus:ring-0 resize-none transition-colors"
-                      style={{ outline: 'none', boxShadow: 'none' }}
-                    />
+                  <div className="ch">
+                    <label>
+                      <span className="lb">{c.form.message}</span>
+                      <textarea name="message" value={form.message} onChange={handleChange} rows={5} />
+                    </label>
                   </div>
-
-                  {error && <p className="text-red-500 text-sm font-light">{error}</p>}
-
-
-
-                  <button
-                    type="button"
-                    onClick={handleSubmit}
-                    disabled={isSubmitting}
-                    className="btn-label bg-[#862637] text-[#fee1d4] px-7 py-3.5 rounded-xl text-xs uppercase hover:bg-[#01142a] hover:text-white transition-all duration-300 inline-flex items-center gap-2 disabled:opacity-60"
-                  >
+                  {error && <p className="er gd" role="alert">{error}</p>}
+                  <button type="button" className="btn" onClick={handleSubmit} disabled={isSubmitting}>
                     {isSubmitting ? c.form.sending : c.form.send}
-                    <ArrowRight className="h-4 w-4" />
+                    <Arrow />
                   </button>
-                </div>
+                </>
               )}
             </div>
 
-            {/* Coordonnées */}
-            <div className="flex flex-col justify-center space-y-10">
+            {/* Coordonnées, puis la réservation, bien à part */}
+            <div className="col cote">
               <div>
-                <p className="text-xs font-normal uppercase tracking-[0.3em] text-[#862637] mb-6">{c.details.kicker}</p>
-                <div className="space-y-5">
-                  <a href="mailto:contact@osmoz-space.com" className="flex items-center gap-4 text-[#01142a] hover:text-[#862637] transition-colors">
-                    <Mail className="h-5 w-5 flex-shrink-0" />
-                    <span className="font-light text-sm">contact@osmoz-space.com</span>
-                  </a>
-                  <a href="tel:+33675186932" className="flex items-center gap-4 text-[#01142a] hover:text-[#862637] transition-colors">
-                    <Phone className="h-5 w-5 flex-shrink-0" />
-                    <span className="font-light text-sm">+33 6 75 18 69 32</span>
-                  </a>
-                </div>
+                <p className="sec">{c.details.kicker}</p>
+                <a className="coo" href="mailto:contact@osmoz-space.com"><Mail strokeWidth={1.4} /><span>contact@osmoz-space.com</span></a>
+                <a className="coo" href="tel:+33675186932"><Phone strokeWidth={1.4} /><span>+33 6 75 18 69 32</span></a>
               </div>
-
-              <div className="border border-[#e5e5e5] rounded-2xl p-7 bg-white">
-                <p className="text-xs font-normal uppercase tracking-[0.3em] text-gray-400 mb-3">{c.book.kicker}</p>
-                <p className="text-sm font-light text-gray-500 leading-relaxed mb-5">
-                  {c.book.text}
-                </p>
-                <Link
-                  to={p('/reservation')}
-                  className="btn-label inline-flex items-center gap-2 bg-[#01142a] text-white px-6 py-3 rounded-xl text-xs uppercase hover:bg-[#862637] hover:text-[#fee1d4] transition-all duration-300"
-                >
+              <div className="resa2">
+                <p className="t">{c.book.kicker}</p>
+                <p className="par">{c.book.text}</p>
+                <Link to={p('/reservation')} className="btn">
                   {c.book.button}
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <Arrow />
                 </Link>
               </div>
             </div>

@@ -1,11 +1,21 @@
-import React, { useState, useEffect } from 'react';
-import { Check, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Check } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
 import { useSearchParams } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import { sendBookingWebhook } from '../lib/bookingWebhook';
+import { Arrow, Photo } from './home/Photo';
+import './home/home.css';
+import './lieux/lieux.css';
+import './formulaires.css';
+import type { LieuPhoto } from './lieux/photos';
+import { Pic } from './lieux/Pic';
+import { usePage } from './lieux/usePage';
+
+// Habillage seulement : la photo d'ouverture de la fiche de chaque lieu, en fond.
+const FONDS: Record<string, LieuPhoto> = { loft: 'lf-21', duplex: 'dx-salon-1', penthouse: 'pt-sejour-4', bonneNouvelle: 'bn-salon' };
 
 const EMAILJS_SERVICE_ID = 'service_5dizo3p';
 const EMAILJS_TEMPLATE_ID = 'template_ffl7k88';
@@ -141,240 +151,213 @@ export default function Reservation() {
     } finally { setSubmitting(false); }
   };
 
+  // ── Habillage : fond photo qui suit l'espace choisi (aucun effet sur les données) ──
+  const page = useRef<HTMLDivElement>(null);
+  usePage(page, lang);
+  const [seen, setSeen] = useState<string[]>(sp ? [sp] : []);
+  const [loaded, setLoaded] = useState<string[]>([]);
+  const [shown, setShown] = useState(sp);
+  useEffect(() => {
+    if (form.space && !seen.includes(form.space)) setSeen(x => [...x, form.space]);
+    // La photo précédente reste en place tant que la nouvelle n'est pas chargée.
+    if (!form.space || loaded.includes(form.space)) setShown(form.space);
+  }, [form.space, seen, loaded]);
+  const fond = (
+    <div className="fdp" aria-hidden="true">
+      <i className="dsec" />
+      <div>
+        <Photo name="jardin-penthouse" sizes="max(100vw, 155vh)" alt="" loading={sp ? 'lazy' : 'eager'} className={shown ? '' : 'on'} />
+        {seen.filter(id => FONDS[id]).map(id => (
+          <Pic key={id} name={FONDS[id]} sizes="max(100vw, 150vh)" alt="" className={shown === id ? 'on' : ''} onLoad={() => setLoaded(x => (x.includes(id) ? x : [...x, id]))} />
+        ))}
+      </div>
+    </div>
+  );
+
   if (submitted) return (
     <>
       <Helmet><html lang={lang} /><title>{r.sent.metaTitle}</title></Helmet>
-      <div className="pt-32 pb-24 min-h-screen flex items-center bg-[#fbfbf3]">
-        <div className="max-w-md mx-auto px-6 text-center">
-          <div className="w-14 h-14 rounded-full bg-[#862637]/10 flex items-center justify-center mx-auto mb-5">
-            <Check className="h-7 w-7 text-[#862637]" strokeWidth={1.5} />
-          </div>
-          <h1 className="t-h1 text-[#01142a] mb-3" style={{ fontSize: 'clamp(2rem,4vw,2.4rem)' }}>
-            {r.sent.title}
-          </h1>
-          <p className="text-sm font-light text-gray-500 leading-relaxed mb-8">
-            {r.sent.textBefore}<strong className="font-normal text-[#01142a]">{r.sent.textStrong}</strong>{r.sent.textAfter}
-          </p>
-          <a href={p('/')} className="btn-label inline-block bg-[#01142a] text-white px-8 py-3 rounded-xl text-xs uppercase hover:bg-[#862637] transition-all duration-300">
-            {r.sent.home}
-          </a>
+      <div className="ho frm dsec" ref={page}>
+        {fond}
+        <div className="bloc fin" role="status">
+          <span className="rond"><Check strokeWidth={1.5} /></span>
+          <h1 className="t">{r.sent.title}</h1>
+          <p className="par">{r.sent.textBefore}<strong>{r.sent.textStrong}</strong>{r.sent.textAfter}</p>
+          <a href={p('/')} className="btn">{r.sent.home}</a>
         </div>
       </div>
     </>
   );
 
-  /* ── label helper ── */
   const L = ({ t, opt }: { t: string; opt?: boolean }) => (
-    <p className="text-[10px] font-normal uppercase tracking-[0.18em] text-gray-400 mb-1.5">
-      {t}{opt ? <span className="normal-case tracking-normal ml-1 text-gray-300">{r.optional}</span> : <span className="text-[#862637] ml-0.5">*</span>}
-    </p>
+    <span className="lb">{t}{opt ? <small>{r.optional}</small> : <i>*</i>}</span>
   );
-  const inputCls = (err?: string) =>
-    `w-full bg-transparent border-b py-1.5 text-base text-[#01142a] focus:outline-none transition-colors ${err ? 'border-red-400' : 'border-gray-200 focus:border-[#01142a]'}`;
+  const champ = (name: 'firstName' | 'lastName' | 'phone' | 'email' | 'company', type: string, label: string) => (
+    <div className="ch" data-error={errors[name] ? true : undefined}>
+      <label>
+        <L t={label} />
+        <input type={type} name={name} value={form[name]} onChange={onChange} aria-invalid={errors[name] ? true : undefined} />
+      </label>
+      {errors[name] && <p className="er" role="alert">{errors[name]}</p>}
+    </div>
+  );
 
   return (
     <>
       <SEO route="reservation" />
+      <div className="ho frm dsec" ref={page}>
+        {fond}
 
-      {/* Mobile sticky CTA */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 sm:hidden bg-white/95 backdrop-blur border-t border-[#e5e5e5] px-4 py-3">
-        <button type="button" onClick={handleSubmit} disabled={submitting}
-          className="btn-label w-full bg-[#862637] text-[#fee1d4] py-3.5 rounded-xl text-xs uppercase hover:bg-[#01142a] transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-60">
-          {submitting ? r.sending : r.submit}
-          {!submitting && <ChevronRight className="h-3.5 w-3.5" />}
-        </button>
-      </div>
+        {/* Téléphone : le bouton d'envoi reste accessible en bas de l'écran */}
+        <div className="envoi-fixe">
+          <button type="button" className="btn" onClick={handleSubmit} disabled={submitting}>
+            {submitting ? r.sending : r.submit}
+            {!submitting && <Arrow />}
+          </button>
+        </div>
 
-      <div className="pt-20 pb-28 sm:pb-12 bg-[#fbfbf3]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="bloc">
+          <header>
+            <p className="k">{r.header.kicker}</p>
+            <h1 className="t">{r.header.title}</h1>
+            <p className="par">{r.header.subtitle}</p>
+          </header>
 
-          {/* Header — ultra compact */}
-          <div className="text-center mb-6">
-            <p className="text-[10px] font-normal uppercase tracking-[0.3em] text-[#862637] mb-1.5">{r.header.kicker}</p>
-            <h1 className="t-h1 text-[#01142a]" style={{ fontSize: 'clamp(2rem,3.5vw,2.4rem)' }}>
-              {r.header.title}
-            </h1>
-            <p className="text-xs font-light text-gray-400 mt-1">{r.header.subtitle}</p>
-          </div>
+          <div className="colz">
+            {/* Vos coordonnées */}
+            <div className="col">
+              <p className="sec">{r.sections.details}</p>
+              <div className="paire">
+                {champ('firstName', 'text', r.fields.firstName)}
+                {champ('lastName', 'text', r.fields.lastName)}
+              </div>
+              <div className="paire">
+                {champ('phone', 'tel', r.fields.phone)}
+                {champ('email', 'email', r.fields.email)}
+              </div>
+              {champ('company', 'text', r.fields.company)}
 
-          <div className="bg-white rounded-2xl border border-[#e5e5e5] p-5 sm:p-7">
-            {/* ── Two-column layout on desktop ── */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-0">
-
-              {/* LEFT: Coordonnées */}
-              <div className="space-y-4 pb-5 sm:pb-0 border-b sm:border-b-0 sm:border-r border-[#f0f0e8] sm:pr-8">
-                <p className="text-[10px] font-normal uppercase tracking-[0.25em] text-gray-300">{r.sections.details}</p>
-
-                <div className="grid grid-cols-2 gap-x-3">
-                  <div data-error={errors.firstName ? true : undefined}>
-                    <L t={r.fields.firstName} />
-                    <input type="text" name="firstName" value={form.firstName} onChange={onChange} className={inputCls(errors.firstName)} />
-                    {errors.firstName && <p className="text-[9px] text-red-400 mt-0.5">{errors.firstName}</p>}
-                  </div>
-                  <div data-error={errors.lastName ? true : undefined}>
-                    <L t={r.fields.lastName} />
-                    <input type="text" name="lastName" value={form.lastName} onChange={onChange} className={inputCls(errors.lastName)} />
-                    {errors.lastName && <p className="text-[9px] text-red-400 mt-0.5">{errors.lastName}</p>}
-                  </div>
+              <div className="ch" role="group" aria-label={r.fields.services}>
+                <L t={r.fields.services} opt />
+                <div className="puces">
+                  {r.services.map(s => {
+                    const on = form.services.includes(s);
+                    return (
+                      <button key={s} type="button" className={on ? 'on' : ''} aria-pressed={on} onClick={() => toggleService(s)}>
+                        {on && <Check strokeWidth={2.5} />}
+                        {s}
+                      </button>
+                    );
+                  })}
                 </div>
+              </div>
+            </div>
 
-                <div className="grid grid-cols-2 gap-x-3">
-                  <div data-error={errors.phone ? true : undefined}>
-                    <L t={r.fields.phone} />
-                    <input type="tel" name="phone" value={form.phone} onChange={onChange} className={inputCls(errors.phone)} />
-                    {errors.phone && <p className="text-[9px] text-red-400 mt-0.5">{errors.phone}</p>}
-                  </div>
-                  <div data-error={errors.email ? true : undefined}>
-                    <L t={r.fields.email} />
-                    <input type="email" name="email" value={form.email} onChange={onChange} className={inputCls(errors.email)} />
-                    {errors.email && <p className="text-[9px] text-red-400 mt-0.5">{errors.email}</p>}
-                  </div>
-                </div>
+            {/* Votre événement */}
+            <div className="col">
+              <p className="sec">{r.sections.event}</p>
 
-                <div data-error={errors.company ? true : undefined}>
-                  <L t={r.fields.company} />
-                  <input type="text" name="company" value={form.company} onChange={onChange} className={inputCls(errors.company)} />
-                  {errors.company && <p className="text-[9px] text-red-400 mt-0.5">{errors.company}</p>}
-                </div>
-
-                {/* Services */}
-                <div className="pt-1">
-                  <L t={r.fields.services} opt />
-                  <div className="flex flex-wrap gap-1.5 mt-0.5">
-                    {r.services.map(s => {
-                      const on = form.services.includes(s);
-                      return (
-                        <button key={s} type="button" onClick={() => toggleService(s)}
-                          className={`flex items-center gap-1 px-3 py-1.5 rounded-full border text-[11px] font-light transition-all duration-150 ${
-                            on ? 'border-[#862637] bg-[#862637] text-white' : 'border-[#e5e5e5] text-[#01142a] hover:border-[#862637]/40'
-                          }`}>
-                          {on && <Check className="h-2.5 w-2.5" strokeWidth={2.5} />}
-                          {s}
-                        </button>
-                      );
-                    })}
-                  </div>
+              <div className="ch" role="group" aria-label={r.fields.space}>
+                <L t={r.fields.space} opt />
+                <div className="choix">
+                  {spaceIds.map(id => (
+                    <button key={id} type="button" className={form.space===id ? 'on' : ''} aria-pressed={form.space===id} onClick={() => set('space', form.space===id ? '' : id)}>
+                      <span>
+                        <b>{r.spaces[id].label}</b>
+                        <span>{r.spaces[id].sub}</span>
+                      </span>
+                      {form.space===id && <Check strokeWidth={2} />}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              {/* RIGHT: Événement */}
-              <div className="space-y-4 pt-5 sm:pt-0 sm:pl-0">
-                <p className="text-[10px] font-normal uppercase tracking-[0.25em] text-gray-300">{r.sections.event}</p>
-
-                {/* Espace — one compact button per venue */}
-                <div>
-                  <L t={r.fields.space} opt />
-                  <div className="flex flex-col gap-1.5">
-                    {spaceIds.map(id => (
-                      <button key={id} type="button" onClick={() => set('space', form.space===id ? '' : id)}
-                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left transition-all duration-150 ${
-                          form.space===id ? 'border-[#01142a] bg-[#01142a] text-white' : 'border-[#e5e5e5] text-[#01142a] hover:border-[#01142a]/30'
-                        }`}>
-                        <span>
-                          <span className="block text-xs font-light">{r.spaces[id].label}</span>
-                          <span className={`block text-[10px] font-light ${form.space===id ? 'text-white/50' : 'text-gray-400'}`}>{r.spaces[id].sub}</span>
-                        </span>
-                        {form.space===id && <Check className="h-3.5 w-3.5 flex-shrink-0" strokeWidth={2} />}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Date + Personnes */}
-                <div className="grid grid-cols-2 gap-x-3">
-                  <div>
+              <div className="paire">
+                <div className="ch">
+                  <label>
                     <L t={r.fields.date} opt />
                     <input type="date" name="date" value={form.date} onChange={onChange}
-                      min={new Date().toISOString().split('T')[0]}
-                      className={inputCls()} />
-                  </div>
-                  <div>
+                      min={new Date().toISOString().split('T')[0]} />
+                  </label>
+                </div>
+                <div className="ch">
+                  <label>
                     <L t={r.fields.guests} opt />
-                    <select name="guests" value={form.guests} onChange={onChange}
-                      className={`${inputCls()} appearance-none cursor-pointer`}>
+                    <select name="guests" value={form.guests} onChange={onChange}>
                       <option value="">–</option>
                       {guestOptions.map(o => <option key={o} value={o}>{o} {r.fields.guestsSuffix}</option>)}
                     </select>
-                  </div>
+                  </label>
                 </div>
+              </div>
 
-                {/* Créneau */}
-                <div>
-                  <L t={r.fields.timeSlot} opt />
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {timeSlotIds.map(id => (
-                      <button key={id} type="button" onClick={() => set('timeSlot', form.timeSlot===id ? '' : id)}
-                        className={`border rounded-xl px-3 py-2.5 text-left transition-all duration-150 ${
-                          form.timeSlot===id ? 'border-[#01142a] bg-[#01142a] text-white' : 'border-[#e5e5e5] text-[#01142a] hover:border-[#01142a]/30'
-                        }`}>
-                        <p className="text-xs font-light">{r.timeSlots[id].label}</p>
-                        <p className={`text-[10px] font-light ${form.timeSlot===id ? 'text-white/50' : 'text-gray-400'}`}>{r.timeSlots[id].hours}</p>
-                      </button>
-                    ))}
-                  </div>
+              <div className="ch" role="group" aria-label={r.fields.timeSlot}>
+                <L t={r.fields.timeSlot} opt />
+                <div className="choix c4">
+                  {timeSlotIds.map(id => (
+                    <button key={id} type="button" className={form.timeSlot===id ? 'on' : ''} aria-pressed={form.timeSlot===id} onClick={() => set('timeSlot', form.timeSlot===id ? '' : id)}>
+                      <span>
+                        <b>{r.timeSlots[id].label}</b>
+                        <span>{r.timeSlots[id].hours}</span>
+                      </span>
+                    </button>
+                  ))}
                 </div>
+              </div>
 
-                {/* Commentaires */}
-                <div>
+              <div className="ch">
+                <label>
                   <L t={r.fields.comments} opt />
                   <textarea name="comments" value={form.comments} onChange={onChange} rows={2}
-                    placeholder={r.fields.commentsPlaceholder}
-                    className="w-full bg-transparent border-b border-gray-200 py-1.5 text-base text-[#01142a] focus:outline-none focus:border-[#01142a] resize-none placeholder:text-gray-300 font-light transition-colors" />
-                </div>
-              </div>
-            </div>
-
-            {/* Consent Checkboxes */}
-            <div className="space-y-4 mt-6 pt-6 border-t border-[#f0f0e8]">
-              <div className="flex items-start gap-3">
-                <input
-                  type="checkbox"
-                  id="accept-data-policy"
-                  checked={form.acceptDataPolicy}
-                  onChange={() => toggleCheckbox('acceptDataPolicy')}
-                  className="mt-1 w-4 h-4 rounded border-gray-300 text-[#862637] accent-[#862637]"
-                  aria-describedby="data-policy-desc"
-                  required
-                />
-                <label htmlFor="accept-data-policy" className="text-xs leading-relaxed text-gray-600 cursor-pointer">
-                  {r.consent.dataBefore}
-                  <a href={p('/politique-de-confidentialite')} target="_blank" rel="noopener noreferrer" className="text-[#862637] hover:text-[#01142a] underline">
-                    {r.consent.dataLink}
-                  </a>
-                  {r.consent.dataAfter} <span className="text-[#862637] font-semibold">*</span>
-                </label>
-              </div>
-              {errors.acceptDataPolicy && <p className="text-[9px] text-red-400 ml-7">{errors.acceptDataPolicy}</p>}
-
-              <div className="flex items-start gap-3">
-                <input
-                  type="checkbox"
-                  id="accept-newsletter"
-                  checked={form.acceptNewsletter}
-                  onChange={() => toggleCheckbox('acceptNewsletter')}
-                  className="mt-1 w-4 h-4 rounded border-gray-300 text-[#862637] accent-[#862637]"
-                />
-                <label htmlFor="accept-newsletter" className="text-xs leading-relaxed text-gray-600 cursor-pointer">
-                  {r.consent.newsletter}
+                    placeholder={r.fields.commentsPlaceholder} />
                 </label>
               </div>
             </div>
+          </div>
 
-            {/* Submit error */}
-            {submitErr && <p className="text-xs text-red-500 font-light mt-4">{submitErr}</p>}
-
-
-            {/* Desktop CTA */}
-            <div className="hidden sm:flex items-center justify-between mt-6 pt-5 border-t border-[#f0f0e8]">
-              <p className="text-[10px] font-light text-gray-400">
-                {r.footer.requiredBefore}<span className="text-[#862637]">*</span>{r.footer.requiredAfter}
-              </p>
-              <button type="button" onClick={handleSubmit} disabled={submitting}
-                className="btn-label bg-[#862637] text-[#fee1d4] px-8 py-3 rounded-xl text-xs uppercase hover:bg-[#01142a] hover:text-white transition-all duration-300 inline-flex items-center gap-2 disabled:opacity-60">
-                {submitting ? r.sending : r.submit}
-                {!submitting && <ChevronRight className="h-3.5 w-3.5" />}
-              </button>
+          {/* Consentements */}
+          <div className="cons">
+            <div className="coche" data-error={errors.acceptDataPolicy ? true : undefined}>
+              <input
+                type="checkbox"
+                id="accept-data-policy"
+                checked={form.acceptDataPolicy}
+                onChange={() => toggleCheckbox('acceptDataPolicy')}
+                aria-invalid={errors.acceptDataPolicy ? true : undefined}
+                required
+              />
+              <label htmlFor="accept-data-policy">
+                {r.consent.dataBefore}
+                <a href={p('/politique-de-confidentialite')} target="_blank" rel="noopener noreferrer">
+                  {r.consent.dataLink}
+                </a>
+                {r.consent.dataAfter} <i>*</i>
+              </label>
             </div>
+            {errors.acceptDataPolicy && <p className="er" role="alert">{errors.acceptDataPolicy}</p>}
+            <div className="coche">
+              <input
+                type="checkbox"
+                id="accept-newsletter"
+                checked={form.acceptNewsletter}
+                onChange={() => toggleCheckbox('acceptNewsletter')}
+              />
+              <label htmlFor="accept-newsletter">
+                {r.consent.newsletter}
+              </label>
+            </div>
+          </div>
+
+          {submitErr && <p className="er gd" role="alert">{submitErr}</p>}
+
+          <div className="pied">
+            <p>
+              {r.footer.requiredBefore}<i>*</i>{r.footer.requiredAfter}
+            </p>
+            <button type="button" className="btn" onClick={handleSubmit} disabled={submitting}>
+              {submitting ? r.sending : r.submit}
+              {!submitting && <Arrow />}
+            </button>
           </div>
         </div>
       </div>
