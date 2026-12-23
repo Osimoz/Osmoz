@@ -41,9 +41,9 @@ export const laPlace: LaPlaceDictionary = {
   tour: 'Take the virtual tour',
   site: 'Visit La Place’s website',
   tarifs: [
-    { label: 'Half day', hours: '8:30am - 12pm  or  2pm - 6pm', price: '1,000 €' },
-    { label: 'Full day', hours: '8:30am - 6:30pm', price: '1,800 €' },
-    { label: 'After-work', hours: '6:30pm - 10pm', price: '2,000 €' },
+    { label: 'Half day', hours: '8:30am - 12pm  or  2pm - 6pm', price: 'From 1,000 €' },
+    { label: 'Full day', hours: '8:30am - 6:30pm', price: 'From 1,800 €' },
+    { label: 'After-work', hours: '6:30pm - 10pm', price: 'From 2,000 €' },
   ],
   access: {
     street: '3 place des Vosges',
@@ -66,15 +66,15 @@ export const laPlace: LaPlaceDictionary = {
     description: 'In the very heart of Paris, on Place des Vosges, La Place is a unique 160 m² space, bathed in natural light and fully private for the day.',
     amenities: ['Interactive screen', 'Video-conference screen', 'Video projector', 'Sound system', 'Flipchart', 'Fitted kitchen', 'Cloakroom'],
     offers: [
-      { name: 'Half day', description: 'Half-day private hire — 8:30am-12pm or 2pm-6pm' },
-      { name: 'Full day', description: 'Full-day private hire — 8:30am-6:30pm' },
-      { name: 'After-work', description: 'After-work private hire — 6:30pm-10pm' },
+      { name: 'Half day', description: 'Half-day private hire — 8:30am-12pm or 2pm-6pm, from 1,000 € excl. VAT depending on group size' },
+      { name: 'Full day', description: 'Full-day private hire — 8:30am-6:30pm, from 1,800 € excl. VAT depending on group size' },
+      { name: 'After-work', description: 'After-work private hire — 6:30pm-10pm, from 2,000 € excl. VAT depending on group size' },
     ],
     breadcrumb: 'La Place',
     faq: [
       { question: 'How many people can La Place OSMOZ host?', answer: 'La Place OSMOZ hosts up to 60 people seated and 80 people for a cocktail party over 160 m². The space is fully private for the day.' },
       { question: 'Where is La Place OSMOZ?', answer: 'La Place OSMOZ is at 3 place des Vosges, 75004 Paris, in Le Marais. The entrance is through the courtyard.' },
-      { question: 'How much does it cost to hire La Place OSMOZ?', answer: 'La Place OSMOZ is available from 1,000 € excl. VAT for a half day, 1,800 € excl. VAT for a full day and 2,000 € excl. VAT for an after-work event. Tailored quote within 24 hours.' },
+      { question: 'How much does it cost to hire La Place OSMOZ?', answer: 'La Place OSMOZ is available from 1,000 € excl. VAT for a half day, from 1,800 € excl. VAT for a full day and from 2,000 € excl. VAT for an after-work event, depending on group size. Tailored quote within 24 hours.' },
     ],
   },
 };

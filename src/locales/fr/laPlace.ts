@@ -43,9 +43,9 @@ export const laPlace = {
   tour: 'Faire la visite virtuelle',
   site: 'Voir le site de La Place',
   tarifs: [
-    { label: 'Demi-journée', hours: '08h30 - 12h  ou  14h - 18h', price: '1 000€' },
-    { label: 'Journée', hours: '08h30 - 18h30', price: '1 800€' },
-    { label: 'Afterwork', hours: '18h30 - 22h', price: '2 000€' },
+    { label: 'Demi-journée', hours: '08h30 - 12h  ou  14h - 18h', price: 'À partir de 1 000€' },
+    { label: 'Journée', hours: '08h30 - 18h30', price: 'À partir de 1 800€' },
+    { label: 'Afterwork', hours: '18h30 - 22h', price: 'À partir de 2 000€' },
   ],
   access: {
     street: '3 place des Vosges',
@@ -68,15 +68,15 @@ export const laPlace = {
     description: 'Située en plein cœur de Paris, sur la place des Vosges, La Place est un lieu unique de 160 m², baigné de lumière naturelle et entièrement privatisé pour la journée.',
     amenities: ['Écran interactif', 'Écran de visioconférence', 'Vidéoprojecteur', 'Sonorisation', 'Paperboard', 'Cuisine équipée', 'Vestiaire'],
     offers: [
-      { name: 'Demi-journée', description: 'Privatisation demi-journée — 08h30-12h ou 14h-18h' },
-      { name: 'Journée complète', description: 'Privatisation journée complète — 08h30-18h30' },
-      { name: 'Afterwork', description: 'Privatisation afterwork — 18h30-22h' },
+      { name: 'Demi-journée', description: 'Privatisation demi-journée — 08h30-12h ou 14h-18h, à partir de 1 000 € HT selon le nombre de personnes' },
+      { name: 'Journée complète', description: 'Privatisation journée complète — 08h30-18h30, à partir de 1 800 € HT selon le nombre de personnes' },
+      { name: 'Afterwork', description: 'Privatisation afterwork — 18h30-22h, à partir de 2 000 € HT selon le nombre de personnes' },
     ],
     breadcrumb: 'La Place',
     faq: [
       { question: 'Combien de personnes peut accueillir La Place OSMOZ ?', answer: 'La Place OSMOZ accueille jusqu’à 60 personnes assises et 80 personnes en cocktail sur 160 m². Le lieu est entièrement privatisé pour la journée.' },
       { question: 'Où se trouve La Place OSMOZ ?', answer: 'La Place OSMOZ est située au 3 place des Vosges, 75004 Paris, dans le Marais. L’entrée se fait sur cour.' },
-      { question: 'Quel est le tarif de location de La Place OSMOZ ?', answer: 'La Place OSMOZ est disponible à partir de 1 000€ HT pour une demi-journée, 1 800€ HT pour une journée complète et 2 000€ HT pour un afterwork. Devis personnalisé sous 24h.' },
+      { question: 'Quel est le tarif de location de La Place OSMOZ ?', answer: 'La Place OSMOZ est disponible à partir de 1 000€ HT la demi-journée, à partir de 1 800€ HT la journée complète et à partir de 2 000€ HT l’afterwork, selon le nombre de personnes. Devis personnalisé sous 24h.' },
     ],
   },
 };
