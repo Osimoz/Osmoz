@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router';
 import ScrollToTop from './components/ScrollToTop';
 import LangLayout from './components/LangLayout';
 import { usePageTracking } from './lib/analytics';
@@ -55,7 +55,7 @@ function RouteAnalytics() {
 
 export default function App() {
   return (
-    <BrowserRouter future={{ v7_relativeSplatPath: true }}>
+    <BrowserRouter>
       <ScrollToTop />
       <RouteAnalytics />
       <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#fbfbf3' }}>

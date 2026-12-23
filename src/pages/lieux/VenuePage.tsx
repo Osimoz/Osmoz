@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 import { useLocale } from '../../i18n/context';
 import { HomeNewsletterPopup } from '../home/HomeNewsletter';
 import { Arrow } from '../home/Photo';

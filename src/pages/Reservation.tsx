@@ -3,7 +3,7 @@ import { Check, ChevronRight } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router';
 import emailjs from '@emailjs/browser';
 import { sendBookingRequest } from '../lib/bookingWebhook';
 

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { X } from 'lucide-react';
 import { dictionaries } from '../locales';
 import { useLocale } from '../i18n/context';

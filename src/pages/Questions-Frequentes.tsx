@@ -3,7 +3,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import AProposTabs from '../components/AProposTabs';
 import type { RichSegment } from '../locales/fr/faq';
 

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useLocale } from '../../i18n/context';
 import { Arrow } from '../home/Photo';
 import type { Lieu } from './lieux';

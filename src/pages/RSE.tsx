@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import type { CSSProperties } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
 import AProposTabs from '../components/AProposTabs';

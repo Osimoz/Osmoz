@@ -3,7 +3,7 @@ import { Mail, Phone, ArrowRight } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const EMAILJS_SERVICE_ID = 'service_5dizo3p';
 const EMAILJS_TEMPLATE_ID = 'template_ttklrxv';
