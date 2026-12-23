@@ -9,7 +9,7 @@ export const experience = {
     ctaDiscover: "Découvrir l'expérience",
     ctaRequest: 'Faire une demande',
     scroll: 'Défiler',
-    heroAlt: 'Fleur, cheffe privée OSMOZ',
+    heroAlt: 'Les deux fondatrices de flou. en cuisine',
   },
   intro: {
     kicker: 'Notre approche',
@@ -39,65 +39,7 @@ export const experience = {
     p3Em3: 'tiramisu',
     p3After: ", qui font l'unanimité à chaque fois !",
     tags: ['Cuisine sur place', 'Produits de saison', 'Maison & généreux'],
-    mosaicAlt: 'Mosaïque des plats de Fleur — OSMOZ',
   },
-  menusSection: {
-    kicker: 'Ses menus',
-    title: 'Ce que Fleur prépare pour vous.',
-    hint: 'Cliquez sur un menu pour découvrir les plats.',
-  },
-  menus: [
-    {
-      num: '01',
-      titre: 'Plats à partager, Automne / Hiver',
-      soustitre: '',
-      occasion: 'Déjeuner · Dîner',
-      intro: "Une cuisine maison, de saison, préparée sur place et pensée pour être partagée au centre de la table. Le repas est composé d'une entrée, d'un plat et d'un dessert, choisis à l'avance par le groupe.",
-      note: "Un choix unique pour l'ensemble du groupe · Minimum 5 personnes · Cuisine préparée sur place",
-      colonnes: [
-        { label: 'Entrées (1 choix pour le groupe)', items: ['Aubergines rôties, courgettes au citron, feta fouettée', 'Poivrons rôtis, chèvre frais, basilic', 'Soupe de patate douce, gingembre, lait de coco', 'Velouté de courge rôtie, cumin, noisettes'] },
-        { label: 'Plats (1 choix pour le groupe)', items: ['Crumble salé champignons, chèvre, noisettes', 'Orzo crémeux aux crevettes, citron, herbes fraîches', 'Polpettes al sugo, boulettes de bœuf mijotées, semoule ou fregola sarda'] },
-        { label: 'Desserts (1 choix pour le groupe)', items: ['Tarte au citron', 'Crumble pommes poires, cannelle, chantilly maison', 'Tiramisu the Italian way'] },
-      ],
-    },
-    {
-      num: '02',
-      titre: 'Plats à partager, Printemps / Été',
-      soustitre: '',
-      occasion: 'Déjeuner · Dîner',
-      intro: 'La version estivale des plats à partager : des saveurs fraîches et légères, préparées sur place par Fleur avec les produits du marché.',
-      note: "Un choix unique pour l'ensemble du groupe · Minimum 5 personnes",
-      colonnes: [
-        { label: 'Entrées (1 choix pour le groupe)', items: ['Salade de tagliatelles de carottes', "Taboulé d'été", 'Tarte au confit de tomates'] },
-        { label: 'Plats (1 choix pour le groupe)', items: ['Dahl de lentilles corail, patates douces, lait de coco, riz', 'Poulet mariné au citron et aux herbes, semoule', 'Lieu noir à la sicilienne aux olives et câpres, salade de fenouil et parmesan'] },
-        { label: 'Desserts (1 choix pour le groupe)', items: ["Tiramisu à l'italienne", 'Crème vegan au chocolat et lait de coco', 'Poire pochée, émietté de palet breton au sarrasin et crème fouettée'] },
-      ],
-    },
-    {
-      num: '03',
-      titre: 'Buffet de Fleur',
-      soustitre: '',
-      occasion: 'Déjeuner · Cocktail',
-      intro: 'Un buffet maison, de saison, préparé sur place par Fleur. Des plats frais, colorés, salés et sucrés, à picorer à votre rythme. La formule : 4 plats au choix parmi notre sélection.',
-      note: 'Minimum 10 personnes · Formule 4 plats au choix (ex : 2 salés + 2 desserts)',
-      colonnes: [
-        { label: 'Plats salés', items: ['Gaspacho petits pois, menthe et concombre', 'Salade de pommes de terre', 'Crumble de courgettes, chèvre frais et pesto', 'Tarte au confit de tomates', 'Tarte petits pois, ricotta et citron', "Taboulé d'été", 'Cake chorizo, mozzarella et basilic', 'Salade quinoa, asperges vertes, petits pois, feta et citron'] },
-        { label: 'Desserts', items: ['Tiramisu café', 'Tarte au citron', 'Cake citron-pavot', "Gâteau au fromage blanc et fleur d'oranger", 'Fondant poire-chocolat', 'Crème chocolat et lait de coco (vegan)'] },
-      ],
-    },
-    {
-      num: '04',
-      titre: 'Cocktail Fingerfood',
-      soustitre: '',
-      occasion: 'Cocktail · Soirée',
-      intro: "Des assortiments de fingerfood préparés sur place par Fleur. Du soin dans chaque bouchée, du salé jusqu'au sucré.",
-      note: 'Minimum 10 personnes · Service debout',
-      colonnes: [
-        { label: 'Salé', items: ['Rouleau de printemps frais, sauce cacahuète onctueuse', 'Brioche tiède au porc effiloché, crème légère au curry doux & concombre croquant', 'Bouchées feuilletées, crème fouettée et œufs de lompe', "Mini croque-monsieur jambon blanc & sel au piment d'Espelette", "Œuf mimosa, mayonnaise à l'estragon frais"] },
-        { label: 'Sucré', items: ['Mini moelleux chocolat à la crème de marron'] },
-      ],
-    },
-  ],
   momentsSection: {
     kicker: 'La journée',
     title: 'Chaque moment, pensé pour vous.',
@@ -147,6 +89,35 @@ export const experience = {
         { nom: 'Réalité Virtuelle, Démineur', duree: 'Sur-mesure', desc: 'Coopérer en ayant différentes visions du monde. Communication rapide et efficace pour désamorcer une bombe virtuelle.' },
         { nom: 'Réalité Virtuelle, Minotaure', duree: 'Sur-mesure', desc: 'Plongée dans un univers inconnu pour révéler les modes de décision et réflexes sous pression. Débrief individuel avec coach inclus.' },
       ],
+    },
+  ],
+  flou: {
+    kicker: 'La cuisine',
+    title: 'flou.',
+    text: "Pour vos déjeuners et dîners, OSMOZ s'associe à flou., un concept imaginé par deux fondatrices, dont une cheffe privée. Une cuisine maison, de saison et en circuit court, pensée pour être partagée.",
+    link: 'Découvrir flou.',
+    quote: 'Demander un devis',
+    formats: [
+      { title: 'Cocktail flou', text: 'Un cocktail déjeunatoire ou dînatoire de 18 pièces, salées et sucrées, pour circuler et échanger.', alt: 'flou. – dressage des assiettes' },
+      { title: 'Table flou', text: 'Des plats à partager, posés au centre de la table, pour un repas assis et convivial.', alt: 'flou. – plats à partager au centre de la table' },
+      { title: 'Buffet flou', text: 'Un format plus informel, où chacun se sert à son rythme.', alt: 'flou. – buffet, œufs mimosa' },
+    ],
+  },
+  // Deux ateliers ajoutés à la suite des activités, au même format.
+  workshops: [
+    {
+      num: '04',
+      titre: 'Atelier peinture avec Dolanor',
+      intro: "Dolanor est le nom d'artiste d'Emma Orlando, peintre figurative installée à Paris. Ses toiles solaires racontent des scènes de voyage et d'été. Elle anime chez OSMOZ des ateliers peinture pour vos équipes : un team building qui sort de l'ordinaire, et l'occasion de découvrir un talent caché parmi vos collègues.",
+      link: 'Découvrir Dolanor',
+      alts: ['Dolanor dans son atelier', 'Peinture de Dolanor : un hamac face à la mer'],
+    },
+    {
+      num: '05',
+      titre: 'Atelier mixologie avec flou.',
+      intro: 'Shaker en main, vos équipes composent leurs propres cocktails, guidées par flou. : jus frais, sirops maison et agrumes.',
+      link: '',
+      alts: ['Atelier mixologie avec flou.'],
     },
   ],
   promise: {

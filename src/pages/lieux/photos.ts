@@ -218,6 +218,18 @@ export const LIEUX = {
   'lf-35': { w: 4608, h: 3072, widths: [640, 1000, 1600] },
   'lf-36': { w: 4608, h: 3072, widths: [640, 1000, 1600] },
   'lf-37': { w: 4187, h: 2791, widths: [640, 1000, 1600] },
+  'xp-flou-1': { w: 1536, h: 2304, widths: [640, 1000, 1536] },
+  'xp-flou-2': { w: 1536, h: 2304, widths: [480, 800, 1200] },
+  'xp-flou-3': { w: 1536, h: 2304, widths: [480, 800, 1200] },
+  'xp-flou-4': { w: 1932, h: 2576, widths: [480, 800, 1200] },
+  'xp-flou-5': { w: 1932, h: 2576, widths: [480, 800, 1200] },
+  'xp-dolanor-1': { w: 938, h: 1146, widths: [480, 800, 938] },
+  'xp-dolanor-2': { w: 1236, h: 1242, widths: [480, 800, 1200] },
+  'xp-fleur': { w: 4000, h: 2250, widths: [480, 800, 1200] },
+  'xp-petit-dej': { w: 1280, h: 1920, widths: [480, 800, 1200] },
+  'xp-dejeuner': { w: 1280, h: 1920, widths: [480, 800, 1200] },
+  'xp-pause': { w: 1536, h: 1920, widths: [480, 800, 1200] },
+  'xp-diner': { w: 1280, h: 1920, widths: [480, 800, 1200] },
 } as const;
 
 export type LieuPhoto = keyof typeof LIEUX;

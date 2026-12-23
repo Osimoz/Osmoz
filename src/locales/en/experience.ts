@@ -10,7 +10,7 @@ export const experience: ExperienceDictionary = {
     ctaDiscover: 'Discover the experience',
     ctaRequest: 'Make a request',
     scroll: 'Scroll',
-    heroAlt: 'Fleur, OSMOZ private chef',
+    heroAlt: 'The two founders of flou. in the kitchen',
   },
   intro: {
     kicker: 'Our approach',
@@ -40,65 +40,7 @@ export const experience: ExperienceDictionary = {
     p3Em3: 'tiramisu',
     p3After: ', which win everyone over every single time!',
     tags: ['Cooked on site', 'Seasonal produce', 'Home-made & generous'],
-    mosaicAlt: 'Mosaic of Fleur’s dishes — OSMOZ',
   },
-  menusSection: {
-    kicker: 'Her menus',
-    title: 'What Fleur cooks for you.',
-    hint: 'Click a menu to see the dishes.',
-  },
-  menus: [
-    {
-      num: '01',
-      titre: 'Sharing dishes, Autumn / Winter',
-      soustitre: '',
-      occasion: 'Lunch · Dinner',
-      intro: 'Home-made, seasonal cooking, prepared on site and meant to be shared in the middle of the table. The meal is a starter, a main and a dessert, chosen in advance by the group.',
-      note: 'One choice for the whole group · Minimum 5 people · Cooked on site',
-      colonnes: [
-        { label: 'Starters (1 choice for the group)', items: ['Roasted aubergines, lemon courgettes, whipped feta', 'Roasted peppers, fresh goat’s cheese, basil', 'Sweet potato soup, ginger, coconut milk', 'Roasted squash velouté, cumin, hazelnuts'] },
-        { label: 'Mains (1 choice for the group)', items: ['Savoury mushroom crumble, goat’s cheese, hazelnuts', 'Creamy prawn orzo, lemon, fresh herbs', 'Polpette al sugo — slow-cooked beef meatballs, semolina or fregola sarda'] },
-        { label: 'Desserts (1 choice for the group)', items: ['Lemon tart', 'Apple and pear crumble, cinnamon, home-made whipped cream', 'Tiramisu the Italian way'] },
-      ],
-    },
-    {
-      num: '02',
-      titre: 'Sharing dishes, Spring / Summer',
-      soustitre: '',
-      occasion: 'Lunch · Dinner',
-      intro: 'The summer version of the sharing dishes: fresh, light flavours, cooked on site by Fleur with produce from the market.',
-      note: 'One choice for the whole group · Minimum 5 people',
-      colonnes: [
-        { label: 'Starters (1 choice for the group)', items: ['Carrot tagliatelle salad', 'Summer tabbouleh', 'Tomato confit tart'] },
-        { label: 'Mains (1 choice for the group)', items: ['Red lentil dahl, sweet potato, coconut milk, rice', 'Lemon and herb marinated chicken, semolina', 'Sicilian-style pollock with olives and capers, fennel and parmesan salad'] },
-        { label: 'Desserts (1 choice for the group)', items: ['Italian-style tiramisu', 'Vegan chocolate and coconut-milk cream', 'Poached pear, crumbled buckwheat shortbread and whipped cream'] },
-      ],
-    },
-    {
-      num: '03',
-      titre: 'Fleur’s buffet',
-      soustitre: '',
-      occasion: 'Lunch · Cocktail party',
-      intro: 'A home-made, seasonal buffet prepared on site by Fleur. Fresh, colourful dishes, savoury and sweet, to graze on at your own pace. The formula: 4 dishes of your choice from our selection.',
-      note: 'Minimum 10 people · 4 dishes of your choice (e.g. 2 savoury + 2 desserts)',
-      colonnes: [
-        { label: 'Savoury dishes', items: ['Pea, mint and cucumber gazpacho', 'Potato salad', 'Courgette crumble, fresh goat’s cheese and pesto', 'Tomato confit tart', 'Pea, ricotta and lemon tart', 'Summer tabbouleh', 'Chorizo, mozzarella and basil loaf', 'Quinoa salad, green asparagus, peas, feta and lemon'] },
-        { label: 'Desserts', items: ['Coffee tiramisu', 'Lemon tart', 'Lemon and poppy seed loaf', 'Fromage blanc and orange blossom cake', 'Pear and chocolate fondant', 'Chocolate and coconut-milk cream (vegan)'] },
-      ],
-    },
-    {
-      num: '04',
-      titre: 'Finger-food cocktail',
-      soustitre: '',
-      occasion: 'Cocktail party · Evening',
-      intro: 'Finger-food assortments prepared on site by Fleur. Care in every bite, from savoury to sweet.',
-      note: 'Minimum 10 people · Standing service',
-      colonnes: [
-        { label: 'Savoury', items: ['Fresh spring roll, silky peanut sauce', 'Warm pulled-pork brioche, light mild-curry cream & crunchy cucumber', 'Puff-pastry bites, whipped cream and lumpfish roe', 'Mini ham croque-monsieur with Espelette pepper salt', 'Devilled egg, fresh tarragon mayonnaise'] },
-        { label: 'Sweet', items: ['Mini chocolate and chestnut-cream fondant'] },
-      ],
-    },
-  ],
   momentsSection: {
     kicker: 'The day',
     title: 'Every moment, designed for you.',
@@ -148,6 +90,35 @@ export const experience: ExperienceDictionary = {
         { nom: 'Virtual reality, Bomb squad', duree: 'Tailored', desc: 'Cooperate while seeing the world differently. Fast, effective communication to defuse a virtual bomb.' },
         { nom: 'Virtual reality, Minotaur', duree: 'Tailored', desc: 'A dive into an unknown world to reveal decision-making styles and reflexes under pressure. Individual coach debrief included.' },
       ],
+    },
+  ],
+  flou: {
+    kicker: 'The food',
+    title: 'flou.',
+    text: 'For your lunches and dinners, OSMOZ teams up with flou., a concept created by two founders, one of them a private chef. Homemade, seasonal, locally sourced food, made to be shared.',
+    link: 'Discover flou.',
+    quote: 'Request a quote',
+    formats: [
+      { title: 'Cocktail flou', text: 'A lunch or evening cocktail of 18 pieces, savoury and sweet, to mingle and talk.', alt: 'flou. – plating the dishes' },
+      { title: 'Table flou', text: 'Sharing dishes, set in the middle of the table, for a relaxed sit-down meal.', alt: 'flou. – sharing dishes in the middle of the table' },
+      { title: 'Buffet flou', text: 'A more informal format, where everyone helps themselves at their own pace.', alt: 'flou. – buffet, devilled eggs' },
+    ],
+  },
+  // Two workshops added after the activities, in the same format.
+  workshops: [
+    {
+      num: '04',
+      titre: 'Painting workshop with Dolanor',
+      intro: 'Dolanor is the artist name of Emma Orlando, a figurative painter based in Paris. Her sun-filled canvases tell stories of travel and summer. At OSMOZ she runs painting workshops for your teams: a team-building session out of the ordinary, and a chance to discover a hidden talent among your colleagues.',
+      link: 'Discover Dolanor',
+      alts: ['Dolanor in her studio', 'Painting by Dolanor: a hammock facing the sea'],
+    },
+    {
+      num: '05',
+      titre: 'Mixology workshop with flou.',
+      intro: 'Shaker in hand, your teams create their own cocktails, guided by flou.: fresh juices, homemade syrups and citrus.',
+      link: '',
+      alts: ['Mixology workshop with flou.'],
     },
   ],
   promise: {
