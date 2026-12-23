@@ -195,7 +195,7 @@ export default function Experience() {
 
         {/* ── La cheffe Fleur, aussi à nos côtés : une bande, sa photo qui déborde ── */}
         <section className="xfe">
-          <div className="im"><Pic name="xp-fleur" sizes="(max-width:760px) 60vw, 30vw" alt={e.fleur.alt} loading="lazy" /></div>
+          <div className="im"><Pic name="xp-fleur" sizes="(max-width:760px) 100vw, 30vw" alt={e.fleur.alt} loading="lazy" /></div>
           <div className="tx">
             <p className="k">{e.fleur.also}</p>
             <h2 className="t">{e.fleur.title}</h2>
@@ -214,7 +214,7 @@ export default function Experience() {
           <ol>
             {e.moments.map((m, i) => (
               <li key={m.temps}>
-                <Pic name={MOMENTS[i]} sizes="(max-width:760px) 34vw, 22vw" alt={m.alt} loading="lazy" />
+                <Pic name={MOMENTS[i]} sizes="(max-width:760px) 90vw, 22vw" alt={m.alt} loading="lazy" />
                 <div>
                   <h3 className="t">{m.temps}</h3>
                   <p className="tgs">{m.tags.join(' · ')}</p>

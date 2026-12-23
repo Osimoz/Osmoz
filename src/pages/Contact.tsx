@@ -3,7 +3,7 @@ import { Mail, Phone } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Arrow, Photo } from './home/Photo';
 import './home/home.css';
 import './lieux/lieux.css';
@@ -58,8 +58,7 @@ export default function Contact() {
     }
   };
 
-  // ── Habillage (aucun effet sur les données). Deux versions à comparer : panneau « verre dépoli » (défaut) ou formulaire posé sur la photo (?v=2). ──
-  const v2 = useSearchParams()[0].get('v') === '2';
+  // ── Habillage (aucun effet sur les données).
   const page = useRef<HTMLDivElement>(null);
   usePage(page, lang);
 
@@ -67,7 +66,7 @@ export default function Contact() {
     <>
       <SEO route="contact" />
 
-      <div className={`ho frm ctc ${v2 ? 'v2' : 'v1'}`} ref={page}>
+      <div className={`ho frm ctc v2`} ref={page}>
         <div className="fdp" aria-hidden="true">
           <i className="dsec" />
           <div><Photo name="jardin-penthouse" sizes="max(100vw, 155vh)" alt="" className="on" /></div>

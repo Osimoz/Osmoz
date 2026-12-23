@@ -162,8 +162,6 @@ export default function Reservation() {
     // La photo précédente reste en place tant que la nouvelle n'est pas chargée.
     if (!form.space || loaded.includes(form.space)) setShown(form.space);
   }, [form.space, seen, loaded]);
-  // Deux habillages à comparer : panneau « verre dépoli » (défaut) ou formulaire posé directement sur la photo (?v=2).
-  const v2 = searchParams.get('v') === '2';
   const fond = (
     <div className="fdp" aria-hidden="true">
       <i className="dsec" />
@@ -187,7 +185,7 @@ export default function Reservation() {
   if (submitted) return (
     <>
       <Helmet><html lang={lang} /><title>{r.sent.metaTitle}</title></Helmet>
-      <div className={`ho frm ${v2 ? 'v2' : 'v1'}`} ref={page}>
+      <div className={`ho frm v2`} ref={page}>
         {fond}
         <div className="bloc fin" role="status">
           <span className="rond"><Check strokeWidth={1.5} /></span>
@@ -215,7 +213,7 @@ export default function Reservation() {
   return (
     <>
       <SEO route="reservation" />
-      <div className={`ho frm ${v2 ? 'v2' : 'v1'}`} ref={page}>
+      <div className={`ho frm v2`} ref={page}>
         {fond}
 
         {/* Téléphone : le bouton d'envoi reste accessible en bas de l'écran */}

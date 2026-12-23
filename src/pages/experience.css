@@ -143,14 +143,16 @@
   .ho .fmt .xlg{position:static;padding:14px 0 0;color:var(--navy)}
   .ho .fmt h3{font-size:24px}
   .ho .fmt p,.ho .fmt li.on p{width:auto;max-height:none;opacity:1;margin-top:8px;color:var(--taupe-dark)}
-  .ho .xfe{grid-template-columns:38vw 1fr;column-gap:5vw;align-items:start;margin-top:34px;padding:0 5vw 30px 0}
-  .ho .xfe .im{align-self:start;margin-top:-34px}.ho .xfe img{aspect-ratio:4/5;object-position:64% 20%}
-  .ho .xfe .tx{padding:22px 0 0}.ho .xfe h2{font-size:19px;margin:6px 0 8px}.ho .xfe .tx p:not(.k){font-size:14px}
+  /* Fleur : une seule colonne, photo entière sur toute la largeur puis le texte */
+  .ho .xfe{display:block;margin-top:0;padding:0 0 60px}
+  .ho .xfe .im{margin:0}.ho .xfe img{aspect-ratio:auto;object-fit:fill}
+  .ho .xfe .tx{max-width:none;padding:32px 5vw 0}.ho .xfe h2{font-size:clamp(27px,7.6vw,34px);line-height:1.12;margin:12px 0 0}
+  .ho .xfe .tx p:not(.k){font-size:var(--txt);line-height:1.6;margin-top:14px}.ho .xfe .tx h2+p:not(.k){margin-top:20px}
   .ho .xmo{padding:60px 5vw 60px}
   .ho .xmo ol{display:block}
-  .ho .xmo li{display:grid;grid-template-columns:30vw 1fr;column-gap:16px;align-items:start;padding:20px 0;border-top:1px solid var(--trait)}
-  .ho .xmo li:last-child{border-bottom:1px solid var(--trait)}
-  .ho .xmo img{margin:0}.ho .xmo h3{font-size:21px}.ho .xmo .tgs{margin:6px 0 8px;font-size:13px}.ho .xmo .txt2{font-size:14.5px}
+  /* une seule colonne : la photo sur toute la largeur, puis le texte */
+  .ho .xmo li{display:block;padding:0 0 34px;border-top:0}.ho .xmo li:last-child{padding-bottom:0}
+  .ho .xmo img{aspect-ratio:4/3;margin:0 0 18px}.ho .xmo li:first-child img{object-position:50% 28%}.ho .xmo h3{font-size:24px}.ho .xmo .tgs{margin:8px 0 10px;font-size:14px}.ho .xmo .txt2{font-size:var(--txt)}
   .ho .xac{padding:60px 5vw 54px}
   /* une seule fiche à la fois, sur toute la largeur ; on glisse au doigt, la fiche se cale (seul endroit du site où une rangée se cale) */
   .ho .barre{align-items:center;border-bottom:0;margin-top:-6px}

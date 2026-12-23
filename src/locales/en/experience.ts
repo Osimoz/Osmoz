@@ -30,10 +30,10 @@ export const experience: ExperienceDictionary = {
   fleur: {
     also: 'Also by our side',
     alt: 'Fleur, private chef',
-    title: 'Meet our much-loved private chef!',
-    p1: 'Fleur joined OSMOZ a few months ago and we’d love you to discover her cooking. Apparently, food and wine make her happy. For us, it’s her cooking!',
-    p2: 'Everything is home-made with seasonal produce, as a buffet, cocktail bites or sharing dishes.',
-    p3: 'Our favourites: her creamy prawn orzo, her polpette al sugo and the tiramisu, which win everyone over every single time!',
+    title: 'Meet Fleur, our private chef!',
+    p1: 'Fleur joined the OSMOZ adventure a few months ago, and it was high time we introduced you to her cooking. What makes her happy? Good food and big tables. For us, it’s her cooking!',
+    p2: 'Homemade food, seasonal produce and generous cooking, served as buffets, cocktails or large sharing dishes.',
+    p3: 'Our favourites? Her creamy prawn orzo, her polpette al sugo and her unmissable tiramisu, which win everyone over every time!',
   },
   momentsSection: {
     kicker: 'The day',
