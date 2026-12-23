@@ -231,7 +231,7 @@ export const LIEUX = {
   'xp-diner': { w: 1280, h: 1920, widths: [480, 800, 1200] },
   'xp-flou-6': { w: 1536, h: 2304, widths: [480, 800, 1200] },
   'xp-flou-7': { w: 1538, h: 1092, widths: [640, 1000, 1538] },
-  'xp-fleur-portrait': { w: 1350, h: 1350, widths: [160, 320, 640] },
+  'xp-pizza': { w: 728, h: 1040, widths: [364, 728] },
 } as const;
 
 export type LieuPhoto = keyof typeof LIEUX;

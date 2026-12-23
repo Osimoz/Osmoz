@@ -32,12 +32,6 @@
 .ho .xfl h2{font-size:var(--hero);line-height:1;margin:3vh 0 3.4vh}
 .ho .xfl .txt2{max-width:29em;font-size:clamp(17px,1.35vw,23px);line-height:1.5;color:var(--navy)}
 .ho .xfl .pill{margin-top:4vh}
-/* Idée 2 : Fleur dans la section des cheffes, en plus petit, sous flou. */
-.ho .aussi{display:grid;grid-template-columns:96px 1fr;column-gap:22px;align-items:start;max-width:33em;margin-top:7vh;padding-top:4vh;border-top:1px solid var(--trait)}
-.ho .aussi img{display:block;width:96px;height:96px;border-radius:50%}
-.ho .aussi h3{font-size:clamp(17px,1.25vw,21px);line-height:1.2;margin:6px 0 8px}
-.ho .aussi p:not(.k){font-size:clamp(13.5px,.95vw,15.5px);line-height:1.55;color:var(--taupe-dark);margin-top:6px}
-
 /* La phrase : une section bleu nuit qui défile normalement, sans se figer */
 .ho .phr{background:var(--navy);color:#fff;padding:19vh 0;overflow:hidden}
 .ho .phr h2{font-size:var(--hero);line-height:1.25}
@@ -57,7 +51,7 @@
 .ho .fmt p{width:min(24em,34vw);font-size:var(--txt);line-height:1.5;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--e),opacity .35s,margin .6s var(--e)}
 .ho .fmt li.on p{max-height:8em;opacity:1;margin-top:12px;transition-delay:0s,.18s,0s}
 
-/* Idée 1 : Fleur, aussi à nos côtés. Une bande sur toute la largeur, sans cadre ; sa photo part du bord et déborde au-dessus. */
+/* Fleur, aussi à nos côtés. Une bande sur toute la largeur, sans cadre ; sa photo part du bord et déborde au-dessus. */
 .ho .xfe{display:grid;grid-template-columns:30vw 1fr;column-gap:7vw;align-items:center;background:var(--lin);margin-top:7vh;padding-right:var(--m)}
 .ho .xfe .im{align-self:end;margin-top:-7vh}
 .ho .xfe img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:68% 20%}
@@ -101,6 +95,9 @@
 .ho .phs{display:grid;gap:clamp(8px,1vw,16px);align-items:start}
 .ho .phs img{display:block;width:100%;height:auto}
 .ho .phs.n1{max-width:min(100%,calc(66vh*.75))}
+/* petite photo (728 px) : jamais plus large que 364 px, pour rester nette */
+.ho .phs.pt{max-width:364px;margin:0 auto}
+.ho .fic .tx>.its{margin-top:3vh}
 .ho .its li{display:grid;grid-template-columns:1fr auto;column-gap:20px;border-top:1px solid var(--trait);padding:16px 0}
 .ho .its li:last-child{border-bottom:1px solid var(--trait)}
 .ho .its h4{font:var(--w-title) clamp(17px,1.3vw,22px)/1.25 var(--f-title);letter-spacing:-.01em}
@@ -134,7 +131,6 @@
   .ho .xfl{display:block;padding:48px 5vw 56px}
   .ho .xfl .im img{width:100%;max-height:none}.ho .xfl .tx{margin-top:28px}
   .ho .xfl h2{font-size:clamp(44px,13vw,58px);margin:14px 0 18px}.ho .xfl .txt2{font-size:18px}.ho .xfl .pill{margin-top:22px}
-  .ho .aussi{grid-template-columns:72px 1fr;column-gap:16px;margin-top:40px;padding-top:26px}.ho .aussi img{width:72px;height:72px}
   .ho .phr{padding:84px 0}.ho .phr h2{font-size:8.2vw}.ho .phr .ln{padding-left:6vw}.ho .phr .ln:nth-of-type(2){padding-left:24vw}.ho .phr .ln:nth-of-type(3){padding-left:11vw}
   .ho .xfo{padding:60px 0 54px}
   /* les trois photos se font défiler au doigt */
@@ -161,7 +157,7 @@
   .ho .fic .tx{margin-top:18px}.ho .fic.sans .tx{order:-1;margin:0 0 16px}
   .ho .fic h3{font-size:26px}.ho .fic .txt2{margin-top:10px}.ho .fic .pill{margin-top:14px}
   .ho .flx{margin-top:18px}.ho.ho .flx button{width:48px;height:48px}.ho .fic:not(.on) .flx{visibility:visible}
-  .ho .phs.n1{max-width:none}
+  .ho .phs.n1{max-width:none}.ho .phs.pt{max-width:min(100%,364px);margin:0}
   .ho .xpr{padding:60px 5vw 60px}.ho .xpr h2{font-size:clamp(27px,7.6vw,34px);margin-top:12px}
   .ho .xpr ul{display:block;margin-top:30px}.ho .xpr li{padding:20px 0}.ho .xpr h3{font-size:21px;margin-bottom:8px}
 }
