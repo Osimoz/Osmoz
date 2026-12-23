@@ -162,6 +162,8 @@ export default function Reservation() {
     // La photo précédente reste en place tant que la nouvelle n'est pas chargée.
     if (!form.space || loaded.includes(form.space)) setShown(form.space);
   }, [form.space, seen, loaded]);
+  // Deux habillages à comparer : panneau « verre dépoli » (défaut) ou formulaire posé directement sur la photo (?v=2).
+  const v2 = searchParams.get('v') === '2';
   const fond = (
     <div className="fdp" aria-hidden="true">
       <i className="dsec" />
@@ -173,11 +175,19 @@ export default function Reservation() {
       </div>
     </div>
   );
+  // Le nom du lieu, en grand sur la photo : il change avec elle.
+  const lieu = (
+    <div className="lieu" aria-hidden="true">
+      {spaceIds.map(id => (
+        <p key={id} className={shown === id ? 'on' : ''}><b className="t">{r.spaces[id].label}</b><span>{r.spaces[id].sub}</span></p>
+      ))}
+    </div>
+  );
 
   if (submitted) return (
     <>
       <Helmet><html lang={lang} /><title>{r.sent.metaTitle}</title></Helmet>
-      <div className="ho frm dsec" ref={page}>
+      <div className={`ho frm ${v2 ? 'v2' : 'v1'}`} ref={page}>
         {fond}
         <div className="bloc fin" role="status">
           <span className="rond"><Check strokeWidth={1.5} /></span>
@@ -205,7 +215,7 @@ export default function Reservation() {
   return (
     <>
       <SEO route="reservation" />
-      <div className="ho frm dsec" ref={page}>
+      <div className={`ho frm ${v2 ? 'v2' : 'v1'}`} ref={page}>
         {fond}
 
         {/* Téléphone : le bouton d'envoi reste accessible en bas de l'écran */}
@@ -216,13 +226,16 @@ export default function Reservation() {
           </button>
         </div>
 
-        <div className="bloc">
-          <header>
+        <div className="scene">
+          {/* Sur la photo : le titre, et le nom du lieu choisi */}
+          <header className="gauche">
             <p className="k">{r.header.kicker}</p>
             <h1 className="t">{r.header.title}</h1>
             <p className="par">{r.header.subtitle}</p>
+            {lieu}
           </header>
 
+        <div className="bloc">
           <div className="colz">
             {/* Vos coordonnées */}
             <div className="col">
@@ -359,6 +372,7 @@ export default function Reservation() {
               {!submitting && <Arrow />}
             </button>
           </div>
+        </div>
         </div>
       </div>
     </>

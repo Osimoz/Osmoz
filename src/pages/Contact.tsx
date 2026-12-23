@@ -58,111 +58,105 @@ export default function Contact() {
     }
   };
 
-  // ── Habillage (aucun effet sur les données). Deux fonds à comparer : photo (défaut) ou lin (?fond=lin). ──
-  const lin = useSearchParams()[0].get('fond') === 'lin';
+  // ── Habillage (aucun effet sur les données). Deux versions à comparer : panneau « verre dépoli » (défaut) ou formulaire posé sur la photo (?v=2). ──
+  const v2 = useSearchParams()[0].get('v') === '2';
   const page = useRef<HTMLDivElement>(null);
-  usePage(page, `${lang}${lin}`);
+  usePage(page, lang);
 
   return (
     <>
       <SEO route="contact" />
 
-      <div className={`ho frm ctc ${lin ? 'lin' : 'dsec'}`} ref={page}>
-        {!lin && (
-          <div className="fdp" aria-hidden="true">
-            <i className="dsec" />
-            <div><Photo name="jardin-penthouse" sizes="max(100vw, 155vh)" alt="" className="on" /></div>
+      <div className={`ho frm ctc ${v2 ? 'v2' : 'v1'}`} ref={page}>
+        <div className="fdp" aria-hidden="true">
+          <i className="dsec" />
+          <div><Photo name="jardin-penthouse" sizes="max(100vw, 155vh)" alt="" className="on" /></div>
+        </div>
+
+        <div className="scene">
+          {/* Sur la photo : une question, c'est ici ; une réservation, c'est par là */}
+          <div className="gauche">
+            <header>
+              <p className="k">{c.kicker}</p>
+              <h1 className="t">{c.title}</h1>
+              <p className="par">
+                {c.introBefore}
+                <Link to={p('/reservation')}>{c.introLink}</Link>
+                {c.introAfter}
+              </p>
+            </header>
+            <div className="coos">
+              <p className="sec">{c.details.kicker}</p>
+              <a className="coo" href="mailto:contact@osmoz-space.com"><Mail strokeWidth={1.4} /><span>contact@osmoz-space.com</span></a>
+              <a className="coo" href="tel:+33675186932"><Phone strokeWidth={1.4} /><span>+33 6 75 18 69 32</span></a>
+            </div>
+            <div className="resa2">
+              <p className="t">{c.book.kicker}</p>
+              <p className="par">{c.book.text}</p>
+              <Link to={p('/reservation')} className="btn">
+                {c.book.button}
+                <Arrow />
+              </Link>
+            </div>
           </div>
-        )}
 
-        <div className="bloc">
-          <header>
-            <p className="k">{c.kicker}</p>
-            <h1 className="t">{c.title}</h1>
-            <p className="par">
-              {c.introBefore}
-              <Link to={p('/reservation')}>{c.introLink}</Link>
-              {c.introAfter}
-            </p>
-          </header>
-
-          <div className="colz">
-            {/* Le message */}
-            <div className="col">
-              {isSubmitted ? (
-                <div className="fin" role="status">
-                  <span className="rond">
-                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                  </span>
-                  <h3 className="t">{c.sent.title}</h3>
-                  <p className="par">{c.sent.text}</p>
-                  <button type="button" className="lien" onClick={() => setIsSubmitted(false)}>{c.sent.again}</button>
+          <div className="bloc">
+            {isSubmitted ? (
+              <div className="fin" role="status">
+                <span className="rond">
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                </span>
+                <h3 className="t">{c.sent.title}</h3>
+                <p className="par">{c.sent.text}</p>
+                <button type="button" className="lien" onClick={() => setIsSubmitted(false)}>{c.sent.again}</button>
+              </div>
+            ) : (
+              <div className="col">
+                <h2 className="sec">{c.form.title}</h2>
+                <div className="paire">
+                  <div className="ch">
+                    <label>
+                      <span className="lb">{c.form.lastName}</span>
+                      <input type="text" name="lastName" value={form.lastName} onChange={handleChange} />
+                    </label>
+                  </div>
+                  <div className="ch">
+                    <label>
+                      <span className="lb">{c.form.firstName}</span>
+                      <input type="text" name="firstName" value={form.firstName} onChange={handleChange} />
+                    </label>
+                  </div>
                 </div>
-              ) : (
-                <>
-                  <h2 className="sec">{c.form.title}</h2>
-                  <div className="paire">
-                    <div className="ch">
-                      <label>
-                        <span className="lb">{c.form.lastName}</span>
-                        <input type="text" name="lastName" value={form.lastName} onChange={handleChange} />
-                      </label>
-                    </div>
-                    <div className="ch">
-                      <label>
-                        <span className="lb">{c.form.firstName}</span>
-                        <input type="text" name="firstName" value={form.firstName} onChange={handleChange} />
-                      </label>
-                    </div>
-                  </div>
-                  <div className="ch">
-                    <label>
-                      <span className="lb">{c.form.email}</span>
-                      <input type="email" name="email" value={form.email} onChange={handleChange} />
-                    </label>
-                  </div>
-                  <div className="ch">
-                    <label htmlFor="contact-space" className="lb">{c.form.space}</label>
-                    <select id="contact-space" name="space" value={form.space} onChange={handleChange}>
-                      <option value="">{c.form.anySpace}</option>
-                      {(['loft', 'duplex', 'penthouse', 'bonneNouvelle'] as const).map((space) => (
-                        <option key={space} value={space}>{c.form.spaces[space]}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="ch">
-                    <label>
-                      <span className="lb">{c.form.message}</span>
-                      <textarea name="message" value={form.message} onChange={handleChange} rows={5} />
-                    </label>
-                  </div>
-                  {error && <p className="er gd" role="alert">{error}</p>}
-                  <button type="button" className="btn" onClick={handleSubmit} disabled={isSubmitting}>
-                    {isSubmitting ? c.form.sending : c.form.send}
-                    <Arrow />
-                  </button>
-                </>
-              )}
-            </div>
-
-            {/* Coordonnées, puis la réservation, bien à part */}
-            <div className="col cote">
-              <div>
-                <p className="sec">{c.details.kicker}</p>
-                <a className="coo" href="mailto:contact@osmoz-space.com"><Mail strokeWidth={1.4} /><span>contact@osmoz-space.com</span></a>
-                <a className="coo" href="tel:+33675186932"><Phone strokeWidth={1.4} /><span>+33 6 75 18 69 32</span></a>
-              </div>
-              <div className="resa2">
-                <p className="t">{c.book.kicker}</p>
-                <p className="par">{c.book.text}</p>
-                <Link to={p('/reservation')} className="btn">
-                  {c.book.button}
+                <div className="ch">
+                  <label>
+                    <span className="lb">{c.form.email}</span>
+                    <input type="email" name="email" value={form.email} onChange={handleChange} />
+                  </label>
+                </div>
+                <div className="ch">
+                  <label htmlFor="contact-space" className="lb">{c.form.space}</label>
+                  <select id="contact-space" name="space" value={form.space} onChange={handleChange}>
+                    <option value="">{c.form.anySpace}</option>
+                    {(['loft', 'duplex', 'penthouse', 'bonneNouvelle'] as const).map((space) => (
+                      <option key={space} value={space}>{c.form.spaces[space]}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="ch">
+                  <label>
+                    <span className="lb">{c.form.message}</span>
+                    <textarea name="message" value={form.message} onChange={handleChange} rows={5} />
+                  </label>
+                </div>
+                {error && <p className="er gd" role="alert">{error}</p>}
+                <button type="button" className="btn" onClick={handleSubmit} disabled={isSubmitting}>
+                  {isSubmitting ? c.form.sending : c.form.send}
                   <Arrow />
-                </Link>
+                </button>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>
