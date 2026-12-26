@@ -80,6 +80,7 @@ export const Navigation = ({ belowBanner = false, minimal = false }: { belowBann
                     { to: '/', label: t.nav.home },
                     { to: '/spaces', label: t.nav.spaces },
                     { to: '/experience', label: t.nav.experience },
+                    { to: '/realisations', label: t.nav.realisations },
                     { to: '/articles', label: t.nav.articles },
                   ].map(({ to, label }) => (
                     <Link
@@ -188,6 +189,7 @@ export const Navigation = ({ belowBanner = false, minimal = false }: { belowBann
                   { to: '/', label: t.nav.home },
                   { to: '/spaces', label: t.nav.spaces },
                   { to: '/experience', label: t.nav.experience },
+                  { to: '/realisations', label: t.nav.realisations },
                   { to: '/articles', label: t.nav.articles },
                 ].map(({ to, label }) => (
                   <Link

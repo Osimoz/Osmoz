@@ -43,6 +43,7 @@ export function HomeHeader({ belowBanner = false }: { belowBanner?: boolean }) {
   const tabs = [
     { to: '/spaces', label: t.nav.spaces },
     { to: '/experience', label: t.nav.experience },
+    { to: '/realisations', label: t.nav.realisations },
     { to: '/articles', label: t.nav.articles },
   ];
   const about = [

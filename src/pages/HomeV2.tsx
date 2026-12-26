@@ -45,7 +45,6 @@ const LOGOS: readonly [string, string][] = [
 const SPACES = [
   { key: 'bonneNouvelle', link: '/spaces/bonne-nouvelle-osmoz', photo: 'bonne-nouvelle-salon', small: 'bonne-nouvelle-pleniere', sizes: '(max-width:760px) max(90vw, 110vh), max(64vw, 148vh)', isNew: true, lieu: false },
   { key: 'duplex', link: '/spaces/duplex-osmoz', photo: 'duplex-salon', small: 'duplex-reunion', sizes: '(max-width:760px) max(90vw, 110vh), max(64vw, 149vh)', isNew: false, lieu: false },
-  { key: 'laPlace', link: '/spaces/la-place-osmoz', photo: 'lp-s10', small: 'lp-13', sizes: '(max-width:760px) max(90vw, 110vh), max(64vw, 149vh)', isNew: false, lieu: true },
 ] as const;
 
 export default function HomeV2() {
@@ -161,7 +160,7 @@ export default function HomeV2() {
                   </div>
                 </div>
                 <div className="txt" id="txt">
-                  {h.moments.items.map((m, i) => <p key={i}>{m.text}</p>)}
+                  {h.moments.items.map((m, i) => <p key={i}>{m.text}{i === 3 && <> <Link className="vers" to={p('/realisations')}>{t.realisations.link}<Arrow /></Link></>}</p>)}
                 </div>
               </div>
             </div>
