@@ -42,6 +42,10 @@ const clamp = (x: number) => Math.max(0, Math.min(1, x));
  *
  * Le dessin est fait en WebGL (lieux/colonne.ts). Sans WebGL, la colonne
  * défile quand même, à plat. Le défilement de la page est seulement lu.
+ *
+ * Téléphone : même principe. Le titre reste en haut, la colonne est centrée
+ * dessous ; Edouard s'agrandit jusqu'à la largeur de l'écran (en entier), puis
+ * la scène repart avec la page et le texte suit. Rien ne retient le doigt.
  */
 function useColonne(scene: React.RefObject<HTMLElement>, key: string) {
   useEffect(() => {
@@ -51,7 +55,8 @@ function useColonne(scene: React.RefObject<HTMLElement>, key: string) {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     const stage = root.querySelector<HTMLElement>('.q-d')!;
     const canvas = root.querySelector<HTMLCanvasElement>('.q-gl')!;
-    const items = [...root.querySelectorAll<HTMLImageElement>('.q-cy > img:not(.q-bis)')];
+    const items = [...root.querySelectorAll<HTMLImageElement>('.q-cy > img')];
+    const titre = root.querySelector<HTMLElement>('.q-st')!;
     const ed = root.querySelector<HTMLElement>('.q-ed')!;
     const edImg = ed.querySelector<HTMLImageElement>('img')!;
     const cap = ed.querySelector<HTMLElement>('figcaption')!;
@@ -59,7 +64,7 @@ function useColonne(scene: React.RefObject<HTMLElement>, key: string) {
     const A = 0.4; // jusque-là la colonne tourne librement
     const S = 0.8; // là elle est arrêtée sur Edouard ; ensuite sa photo s'agrandit
     const GAP = 10; // le fin espace blanc entre deux photos
-    const active = () => wide.matches && !still.matches;
+    const active = () => !still.matches;
     let col: Colonne | null = null;
     let raf = 0;
     let drift = 0;
@@ -69,7 +74,7 @@ function useColonne(scene: React.RefObject<HTMLElement>, key: string) {
     let pointer: [number, number] | null = null;
     const dim = items.map(() => 1);
     const clear = () => {
-      for (const el of [...items, ed]) el.style.cssText = '';
+      for (const el of [...items, ed, titre]) el.style.cssText = '';
       cap.style.cssText = '';
       root.classList.remove('q-ok');
     };
@@ -85,13 +90,20 @@ function useColonne(scene: React.RefObject<HTMLElement>, key: string) {
       const dt = Math.min(64, last ? now - last : 16);
       last = now;
       const H = stage.clientHeight;
-      const cx = stage.clientWidth / 2;
+      const tel = !wide.matches;
+      const Wd = stage.clientWidth;
+      const cx = Wd / 2;
       const box = root.getBoundingClientRect();
       if (box.bottom < -H || box.top > 2 * H) return;
       const w = ed.offsetWidth;
       const h = w * 1.5;
       const step = h + GAP;
-      const T = 2.3 * H; // longueur de défilement de l'ouverture (voir .q-ti en CSS)
+      const T = 2.3 * H; // longueur de défilement de l'ouverture (voir .q-ti et .q-o en CSS)
+      // Téléphone : la colonne vit sous le titre ; Edouard finit au milieu de l'écran, sous le menu.
+      const haut = tel ? titre.offsetHeight : 0;
+      const yc = (haut + H) / 2;
+      const menu = tel ? 56 : 0;
+      const yf = tel ? (menu + H - 34) / 2 : H / 2;
       const p = clamp(-box.top / T);
       if (p < A) drift += dt * 0.026; // 26 px par seconde, toute seule
       const c = 1.55;
@@ -111,13 +123,14 @@ function useColonne(scene: React.RefObject<HTMLElement>, key: string) {
       const bend = -Math.max(-1, Math.min(1, speed / 2.4)) * 0.42;
       const grow = clamp((p - S) / (1 - S));
       const g = grow * grow * (3 - 2 * grow);
-      const big = 1 / 0.6; // rapport entre --fw et --iw (quisommesnous.css)
+      // Ordinateur : rapport entre --fw et --iw (quisommesnous.css). Téléphone : toute la largeur, sans jamais dépasser la hauteur libre.
+      const big = tel ? Math.min(Wd, (H - menu - 44) / 1.5) / w : 1 / 0.6;
 
       const vues: Vue[] = [];
       let over = -1;
       const ys = items.map((_, i) => {
         const n = i + N * Math.round((off / step - i) / N);
-        const y = H / 2 + n * step - off;
+        const y = yc + n * step - off;
         if (n < land && g < 0.01 && pointer && Math.abs(pointer[0] - cx) <= w / 2 && Math.abs(pointer[1] - y) <= h / 2) over = i;
         return n >= land ? NaN : y;
       });
@@ -135,13 +148,15 @@ function useColonne(scene: React.RefObject<HTMLElement>, key: string) {
           el.style.transform = `translate3d(-50%,calc(-50% + ${(y - H / 2).toFixed(1)}px),0)`;
         } else el.style.visibility = 'hidden';
       });
-      const ey = H / 2 + land * step - off;
+      const ey = yc + land * step - off + g * (yf - yc);
       const es = 1 + g * (big - 1);
       const eSeen = Math.abs(ey - H / 2) < H / 2 + (h * es) / 2 + 60;
       if (col && eSeen) vues.push({ i: N, x: cx, y: ey, w: w * es, h: h * es, alpha: 1 });
       ed.style.visibility = eSeen ? 'visible' : 'hidden';
       ed.style.transform = `translate3d(-50%,calc(-50% + ${(ey - H / 2).toFixed(1)}px),0) scale(${es.toFixed(4)})`;
       cap.style.opacity = g.toFixed(3);
+      // Téléphone : le titre laisse la place à la photo qui s'agrandit.
+      titre.style.opacity = tel ? Math.max(0, 1 - g * 2.2).toFixed(3) : '';
       stage.style.cursor = over >= 0 ? 'pointer' : '';
       if (col) {
         col.taille();
@@ -180,49 +195,6 @@ function useColonne(scene: React.RefObject<HTMLElement>, key: string) {
   }, [scene, key]);
 }
 
-/**
- * Téléphone : la bande de photos avance toute seule, lentement. C'est une
- * rangée qu'on fait aussi glisser au doigt ; on la laisse tranquille pendant
- * qu'on la touche et un instant après.
- */
-function useBande(scene: React.RefObject<HTMLElement>, key: string) {
-  useEffect(() => {
-    const row = scene.current?.querySelector<HTMLElement>('.q-cy');
-    if (!row) return;
-    const phone = window.matchMedia('(max-width:760px)');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0;
-    let last = 0;
-    let x = 0;
-    let wait = 0;
-    const frame = (now: number) => {
-      raf = requestAnimationFrame(frame);
-      const dt = Math.min(64, last ? now - last : 16);
-      last = now;
-      if (!phone.matches || now < wait) {
-        x = row.scrollLeft;
-        return;
-      }
-      const box = row.getBoundingClientRect();
-      if (box.bottom < 0 || box.top > window.innerHeight) return;
-      const half = (row.children[PHOTOS.length] as HTMLElement).offsetLeft - (row.children[0] as HTMLElement).offsetLeft;
-      x += dt * 0.03;
-      if (x >= half) x -= half;
-      row.scrollLeft = x;
-    };
-    const hold = () => {
-      wait = performance.now() + 2600;
-    };
-    const stop = new AbortController();
-    for (const ev of ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'wheel'] as const) row.addEventListener(ev, hold, { passive: true, signal: stop.signal });
-    raf = requestAnimationFrame(frame);
-    return () => {
-      cancelAnimationFrame(raf);
-      stop.abort();
-    };
-  }, [scene, key]);
-}
-
 export default function QuiSommesNous() {
   const { lang, t, p } = useLocale();
   const a = t.about;
@@ -231,7 +203,6 @@ export default function QuiSommesNous() {
   const scene = useRef<HTMLDivElement>(null);
   usePage(page, lang);
   useColonne(scene, lang);
-  useBande(scene, lang);
 
   const liens = (text: string): ReactNode =>
     text.split(NOMS).map((part, i) => {
@@ -244,7 +215,9 @@ export default function QuiSommesNous() {
       <SEO route="about" />
       <div className="ho qsn" ref={page}>
         <div className="q-w" ref={scene}>
-          <div className="q-g">
+          {/* L'ouverture : le titre et la scène. Sur ordinateur ce bloc s'efface (display:contents) et la scène reste à l'écran
+              à côté du texte ; sur téléphone il donne sa durée à l'ouverture, puis le texte suit en dessous. */}
+          <div className="q-o">
             <header className="q-ti">
               <div className="q-st">
                 <p className="k">{a.kicker}</p>
@@ -252,23 +225,21 @@ export default function QuiSommesNous() {
                 <p className="q-li">{t.brand.motto}</p>
               </div>
             </header>
-            <div className="q-tx">
-              {a.paragraphs.map((x) => <p className="rv" key={x}>{liens(x)}</p>)}
-              <p className="q-fin t rv">{a.closing.map((x) => <span key={x}>{x}</span>)}</p>
-              <div className="rv"><Link className="pill big" to={p('/spaces')}>{a.cta}<Arrow /></Link></div>
+            <div className="q-d">
+              <canvas className="q-gl" aria-hidden="true" />
+              <div className="q-cy" role="group" aria-label={a.photosLabel}>
+                {PHOTOS.map((name, i) => <Pic key={name} name={name} sizes="(max-width:760px) 60vw, 24vw" alt={a.alts[i]} loading="eager" />)}
+              </div>
+              <figure className="q-ed">
+                <Pic name="qs-edouard" sizes="(max-width:760px) 100vw, 40vw" alt={a.edouardAlt} loading="eager" />
+                <figcaption>{a.caption}</figcaption>
+              </figure>
             </div>
           </div>
-          <div className="q-d">
-            <canvas className="q-gl" aria-hidden="true" />
-            <div className="q-cy" role="group" aria-label={a.photosLabel}>
-              {PHOTOS.map((name, i) => <Pic key={name} name={name} sizes="(max-width:760px) 62vw, 24vw" alt={a.alts[i]} loading="eager" />)}
-              {/* la même suite une seconde fois : sur téléphone la bande tourne en boucle */}
-              {PHOTOS.map((name) => <Pic key={name} className="q-bis" name={name} sizes="62vw" alt="" aria-hidden="true" loading="lazy" />)}
-            </div>
-            <figure className="q-ed">
-              <Pic name="qs-edouard" sizes="(max-width:760px) 90vw, 40vw" alt={a.edouardAlt} loading="eager" />
-              <figcaption>{a.caption}</figcaption>
-            </figure>
+          <div className="q-tx">
+            {a.paragraphs.map((x) => <p className="rv" key={x}>{liens(x)}</p>)}
+            <p className="q-fin t rv">{a.closing.map((x) => <span key={x}>{x}</span>)}</p>
+            <div className="rv"><Link className="pill big" to={p('/spaces')}>{a.cta}<Arrow /></Link></div>
           </div>
         </div>
 

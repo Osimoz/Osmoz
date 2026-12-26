@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { useLocale } from '../../i18n/context';
 import { Lecture } from '../lieux/Film';
 import { Pic } from '../lieux/Pic';
-import { MUR, VISIBLES, largeurs, media, type Media, type ProjetId, type VarianteProps } from './projets';
+import { MUR, largeurs, media, type Media, type VarianteProps } from './projets';
 
 const useMedia = (query: string) => useSyncExternalStore(
   (cb) => {
@@ -38,7 +38,7 @@ function Boucle({ m, sizes }: { m: Media; sizes: string }) {
 }
 
 /**
- * Variante A : le mur d'images. Des colonnes collées, dont les largeurs sont calculées pour que
+ * Le mur d'images, un bloc par projet ; le nom du projet et le lieu sont écrits sur chaque image. Des colonnes collées, dont les largeurs sont calculées pour que
  * chaque bande soit un rectangle parfait sans recadrer aucune image. Les colonnes glissent à des
  * vitesses légèrement différentes au milieu de chaque bande et se réalignent à ses deux bouts :
  * les gouttières ne bougent jamais à l'écran. Le défilement est seulement lu.
@@ -49,7 +49,6 @@ export function Mur({ ouvrir }: VarianteProps) {
   const etroit = useMedia('(max-width:760px)');
   const bandes = etroit ? MUR.etroit : MUR.large;
   const mur = useRef<HTMLDivElement>(null);
-  const [vise, setVise] = useState<ProjetId | null>(null);
 
   useEffect(() => {
     const root = mur.current;
@@ -89,61 +88,30 @@ export function Mur({ ouvrir }: VarianteProps) {
     };
   }, [etroit]);
 
-  const premier = (id: ProjetId) => {
-    for (const b of bandes) for (const c of b) for (const tu of c) if (tu.p === id && !media(tu).film) return tu;
-    return { p: id, k: 0 };
-  };
-
   return (
     <>
-      {/* Les projets : nom, lieu, crédit. Le survol met en avant leurs images, le clic les ouvre. */}
-      <ul className="rzi">
-        {VISIBLES.map(({ id }) => {
-          const x = r.projects[id];
-          return (
-            <li key={id}>
-              <button
-                type="button"
-                onMouseEnter={() => setVise(id)}
-                onMouseLeave={() => setVise(null)}
-                onFocus={() => setVise(id)}
-                onBlur={() => setVise(null)}
-                onClick={() => ouvrir(premier(id))}
-              >
-                {x.name && <b className="t">{x.name}</b>}
-                <span>{x.where}</span>
-                {x.credit && <i>{x.credit}</i>}
-              </button>
-              {x.text && <p>{x.text}</p>}
-            </li>
-          );
-        })}
-      </ul>
-
-      <div className="rzm" ref={mur} data-vise={vise ?? undefined} key={etroit ? 'e' : 'l'}>
+      <div className="rzm" ref={mur} key={etroit ? 'e' : 'l'}>
         {bandes.map((bande, bi) => {
-          const vus = new Set<ProjetId>();
           const ws = largeurs(bande);
+          // Jamais plus large que ce que permet la plus petite image de la bande (taille réelle).
+          const cap = Math.floor(Math.min(MAX, ...bande.flatMap((col, ci) => col.map((tu) => media(tu).w / ws[ci].a))));
           return (
-            <div className="rzb" key={bi}>
+            <div className="rzb" key={bi} style={{ maxWidth: cap }}>
               {bande.map((col, ci) => {
                 const { a, b } = ws[ci];
-                const sizes = `(max-width:760px) ${Math.ceil(a * 100)}vw, min(${Math.ceil(a * 100)}vw, ${Math.ceil(a * MAX)}px)`;
+                const sizes = `(max-width:760px) ${Math.ceil(a * 100)}vw, min(${Math.ceil(a * 100)}vw, ${Math.ceil(a * cap)}px)`;
                 return (
                   <div className="rzc" key={ci} data-v={VITESSES[(ci + bi) % 3]} style={{ width: `calc(${(a * 100).toFixed(4)}% + ${b.toFixed(4)} * var(--g))` }}>
                     {col.map((tu, ti) => {
                       const m = media(tu);
                       const x = r.projects[tu.p];
-                      // Sans survol (téléphone), le nom s'affiche sur la première image du projet dans la bande.
-                      const tete = ti === 0 && !vus.has(tu.p);
-                      if (ti === 0) vus.add(tu.p);
                       const label = [x.name, x.where, m.film ? r.film : `${r.image} ${tu.k + 1}`].filter(Boolean).join(', ');
                       return (
                         <button type="button" className="rzt" key={`${tu.p}${tu.k}`} data-p={tu.p} aria-label={label} onClick={() => ouvrir(tu)}>
                           <span className="rzf">
                             {m.video ? <Boucle m={m} sizes={sizes} /> : <Pic name={m.name} sizes={sizes} alt="" loading={bi === 0 && ti === 0 ? 'eager' : 'lazy'} style={{ aspectRatio: `${m.w}/${m.h}` }} />}
                             {m.film && <Lecture />}
-                            <span className={`rzn${tete ? ' vu' : ''}`}>{x.name && <b>{x.name}</b>}<i>{x.where}</i></span>
+                            <span className="rzn">{x.name && <b>{x.name}</b>}<i>{x.where}</i></span>
                           </span>
                         </button>
                       );

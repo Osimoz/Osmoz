@@ -59,45 +59,33 @@ export const projet = (id: ProjetId) => PROJETS.find((x) => x.id === id)!;
 export interface Tuile { p: ProjetId; k: number }
 export type Bande = readonly (readonly Tuile[])[];
 
-const mg = (n: number): Tuile => ({ p: 'margiela', k: n - 1 });
-const mc = (n: number): Tuile => ({ p: 'mcm', k: n - 1 });
-const hu = (n: number): Tuile => ({ p: 'hube', k: n - 1 });
-const leFilm = mc(10);
-const generique = mc(11);
-const paul: Tuile = { p: 'paul', k: 0 };
-const judor: Tuile = { p: 'paul', k: 1 };
+/** L'ordre des projets dans la page, et celui de leurs images (les vidéos MCM sont glissées parmi les photos). */
+const ORDRE: readonly (readonly [ProjetId, readonly number[]])[] = [
+  ['margiela', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]],
+  ['mcm', [1, 10, 2, 3, 4, 11, 5, 6, 7, 8, 9]],
+  ['paul', [1, 2]],
+  ['hube', [1, 2, 3]],
+];
+const haut = (t: Tuile) => projet(t.p).medias[t.k].h / projet(t.p).medias[t.k].w;
+/** Range des images dans n colonnes, chacune dans la colonne la moins haute : les colonnes restent équilibrées. */
+function repartir(tuiles: readonly Tuile[], n: number): Bande {
+  const cols: Tuile[][] = Array.from({ length: n }, () => []);
+  const h = cols.map(() => 0);
+  for (const t of tuiles) {
+    const i = h.indexOf(Math.min(...h));
+    cols[i].push(t);
+    h[i] += haut(t);
+  }
+  return cols;
+}
+const blocs = ORDRE.map(([p, ks]) => ks.map((k): Tuile => ({ p, k: k - 1 })));
 
+/** Un bloc par projet, jamais mélangé avec un autre : chaque image vient du dossier de son projet. */
 export const MUR: { large: readonly Bande[]; etroit: readonly Bande[] } = {
-  // Ordinateur : trois colonnes, la grande change de côté d'une bande à l'autre.
-  // Les petites images (Hube, boucle, images des films) restent dans les colonnes étroites.
-  large: [
-    [
-      [mg(1), mc(8), mg(3)],
-      [mc(1), mg(6), leFilm, mg(4), mc(2), hu(2)],
-      [mg(2), mc(3), hu(1), mg(11), mc(4)],
-    ],
-    [
-      [mc(5), hu(3), mg(7), judor, mc(9), mg(14)],
-      [mg(5), paul, mg(10)],
-      [mc(6), mg(8), generique, mg(9), mc(7), mg(12), mg(13)],
-    ],
-  ],
-  // Téléphone : deux colonnes, et quelques images sur toute la largeur.
-  etroit: [
-    [[mg(1)]],
-    [
-      [mc(1), mg(6), mc(8), mg(3), hu(2), mg(7)],
-      [mg(2), mc(3), mg(4), hu(1), mc(9), mg(11)],
-    ],
-    [[leFilm]],
-    [
-      [mg(5), mc(5), mg(8), hu(3), mc(6), mg(12)],
-      [mc(2), mg(10), mc(4), mg(9), generique, mc(7), mg(13)],
-    ],
-    [[paul]],
-    [[judor]],
-    [[mg(14)]],
-  ],
+  // Ordinateur : jusqu'à trois colonnes par projet.
+  large: blocs.map((b) => repartir(b, Math.min(3, b.length))),
+  // Téléphone (maquette d'Emma) : une grande image sur toute la largeur, puis les autres deux par deux.
+  etroit: blocs.flatMap(([une, ...reste]) => [[[une]], ...(reste.length > 1 ? [repartir(reste, 2)] : reste.map((x): Bande => [[x]]))]),
 };
 
 export const media = (t: Tuile) => projet(t.p).medias[t.k];

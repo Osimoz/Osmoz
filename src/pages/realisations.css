@@ -7,51 +7,32 @@
 .ho.ho.rea .cta{transition:opacity .25s,background-color .3s,border-color .3s,color .3s,translate .4s cubic-bezier(.2,.7,.2,1)}
 .ho.ho.rea .cta.away:not(:focus-visible){opacity:0;pointer-events:none}
 
-/* Ouverture : le titre à gauche, la phrase à droite */
-.ho.rea .rzo{display:grid;grid-template-columns:1fr minmax(0,35vw);align-items:end;column-gap:5vw;padding:max(21vh,150px) var(--m) clamp(26px,4.6vh,50px)}
-.ho.rea .rzo>*{animation:monte .9s cubic-bezier(.2,.7,.2,1) both}.ho.rea .rzo>div{animation-delay:.1s}
+/* Ouverture (maquette d'Emma) : le titre, un petit trait, une courte introduction ; la grille suit tout de suite */
+.ho.rea .rzo{padding:max(17vh,128px) var(--m) clamp(24px,4vh,44px)}
+.ho.rea .rzo>*{animation:monte .9s cubic-bezier(.2,.7,.2,1) both}.ho.rea .rzo .in{animation-delay:.1s}
 .ho.rea .rzo h1{font-size:var(--hero);line-height:1.05}
-.ho.rea .rzo .k{margin-bottom:.9em}
-.ho.rea .rzo .in{font-size:var(--txt);line-height:1.6;color:var(--taupe-dark);text-wrap:pretty}
-
-/* Les projets : nom, lieu, crédit */
-.ho.rea .rzi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(18px,2vw,36px);padding:0 var(--m) clamp(22px,4vh,44px)}
-.ho.rea .rzi button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;height:100%;text-align:left;padding:16px 0 6px;border-top:1px solid var(--trait);transition:border-color .3s}
-.ho.rea .rzi b{font-size:clamp(18px,1.5vw,27px);line-height:1.15;transition:color .3s}
-.ho.rea .rzi span{font-size:clamp(13px,.95vw,16px);line-height:1.4;color:var(--taupe-dark)}
-.ho.rea .rzi li>button>span:first-child{font-size:clamp(18px,1.5vw,27px);line-height:1.15;color:var(--navy);font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:-.025em;transition:color .3s}   /* projet sans titre : le lieu en tient lieu */
-.ho.rea .rzi i{font-style:normal;font-size:clamp(12px,.82vw,14px);line-height:1.45;color:var(--taupe-dark);opacity:.85;margin-top:3px;text-wrap:pretty}
-.ho.rea .rzi p{font-size:var(--txt);line-height:1.6;color:var(--taupe-dark);margin-top:10px}
-.ho.rea .rzi button:is(:hover,:focus-visible){border-color:var(--accent)}.ho.rea .rzi button:is(:hover,:focus-visible) :is(b,span:first-child){color:var(--accent)}
+.ho.rea .rzl{display:block;width:44px;height:1.5px;background:var(--navy);margin:clamp(18px,2.6vh,30px) 0 clamp(14px,2vh,22px)}
+.ho.rea .rzo .in{max-width:34em;font-size:var(--txt);line-height:1.55;color:var(--taupe-dark);text-wrap:pretty}
 
 /* Le mur : des bandes de colonnes collées. Les largeurs (posées par Mur.tsx) font de chaque bande un rectangle. */
 .ho.rea .rzm{display:flex;flex-direction:column;gap:var(--g);max-width:calc(1880px + 2*var(--g));margin:0 auto;padding:0 var(--g)}
-.ho.rea .rzb{display:flex;align-items:flex-start;gap:var(--g)}
+.ho.rea .rzb{display:flex;align-items:flex-start;gap:var(--g);width:100%;align-self:center}
 .ho.rea .rzc{position:relative;flex:none;min-width:0;display:flex;flex-direction:column;gap:var(--g);will-change:transform}
 .ho.rea .rzt{position:relative;display:block;width:100%;opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.ho.rea .rzt.on{opacity:1;transform:none}
 .ho.rea .rzf{position:relative;display:block;background:var(--lin);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
 .ho.rea .rzf :is(img,video){display:block;width:100%;height:auto;object-fit:cover}   /* proportions réelles, posées par Mur.tsx : les fichiers réduits ont un pixel d'arrondi */
 .ho.rea .rzf .lect{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(15px,1.5vw,22px);transition:background-color .3s}
-.ho.rea .rzn{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:3.2em clamp(10px,1vw,18px) clamp(9px,.9vw,16px);text-align:left;color:#fff;background:linear-gradient(rgba(1,20,42,0),rgba(1,20,42,.66));opacity:0;transition:opacity .4s ease;pointer-events:none}
+.ho.rea .rzn{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:3.2em clamp(10px,1vw,18px) clamp(9px,.9vw,16px);text-align:left;color:#fff;background:linear-gradient(rgba(1,20,42,0),rgba(1,20,42,.62));pointer-events:none}
 .ho.rea .rzn b{font:var(--w-title) clamp(14px,1.2vw,21px)/1.15 var(--f-title);letter-spacing:-.02em}
 .ho.rea .rzn i{font-style:normal;font-size:clamp(11px,.85vw,14px);line-height:1.35;opacity:.9}
 .ho.rea .rzt:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;z-index:3}
-.ho.rea .rzt:focus-visible .rzn{opacity:1}
-/* Un projet visé dans la liste : ses images restent, les autres s'estompent */
-.ho.rea .rzm[data-vise=margiela] .rzt:not([data-p=margiela]) .rzf,
-.ho.rea .rzm[data-vise=mcm] .rzt:not([data-p=mcm]) .rzf,
-.ho.rea .rzm[data-vise=paul] .rzt:not([data-p=paul]) .rzf,
-.ho.rea .rzm[data-vise=hube] .rzt:not([data-p=hube]) .rzf{opacity:.28}
 /* Survol : l'image grossit un peu, les autres s'estompent, le nom du projet et du lieu s'affichent */
 @media (hover:hover){
   .ho.rea .rzm:has(.rzt:hover) .rzt:not(:hover) .rzf{opacity:.3}
   .ho.rea .rzt:hover{z-index:2}.ho.rea .rzc:has(.rzt:hover){z-index:2}
   .ho.rea .rzt:hover .rzf{transform:scale(1.035)}
-  .ho.rea .rzt:hover .rzn{opacity:1}
   .ho.rea .rzt:hover .lect{background:var(--accent)}
 }
-/* Sans survol : le nom reste visible sur la première image de chaque projet */
-@media (hover:none){.ho.rea .rzn.vu{opacity:1}}
 
 .ho.rea .ou2{margin-top:clamp(44px,9vh,110px)}
 
@@ -76,15 +57,9 @@
 
 @media (max-width:760px){
   .ho.rea{--g:5px}
-  .ho.rea .rzo{display:block;padding:132px var(--m) 26px}
-  .ho.rea .rzo h1{margin-bottom:18px}
-  .ho.rea .rzi{display:block;padding-bottom:22px}
-  .ho.rea .rzi button{padding:12px 0 11px;gap:3px}
-  .ho.rea .rzi b,.ho.rea .rzi li>button>span:first-child{font-size:19px}
-  .ho.rea .rzi span{font-size:14px}.ho.rea .rzi i{font-size:12.5px;margin-top:2px}
-  .ho.rea .rzi li:last-child button{border-bottom:1px solid var(--trait)}
-  .ho.rea .rzn{padding:2.6em 9px 8px}.ho.rea .rzn b{font-size:13.5px}.ho.rea .rzn i{font-size:10.5px}
-  .ho.rea .rzn.vu{opacity:1}
+  .ho.rea .rzo{padding:118px var(--m) 22px}
+  .ho.rea .rzl{width:34px;margin:16px 0 14px}
+  .ho.rea .rzn{padding:3em 10px 9px}.ho.rea .rzn b{font-size:15px}.ho.rea .rzn i{font-size:12px}
   .ho.rea .rzf .lect{font-size:17px}
   .ho.rea .ou2{margin-top:44px}
   .ho.rea .vis .scn img[width="634"]{max-width:min(634px,100vw)}.ho.rea .vis .scn img[width="651"]{max-width:min(651px,100vw)}

@@ -12,7 +12,7 @@ export const realisations: RealisationsDictionary = {
   projects: {
     margiela: { name: 'Maison Margiela', where: 'Le Penthouse · Photo shoot', credit: '', text: '' },
     mcm: { name: 'MCM', where: 'Le Penthouse · Brand production', credit: '“The MCM’s – Domestic Geometry”, a film by Lucio Castro, shot at the OSMOZ Penthouse.', text: '' },
-    hube: { name: 'Hube Magazine', where: 'Le Penthouse', credit: '', text: '' },
+    hube: { name: 'Hube Magazine', where: 'Le Penthouse · Photo shoot', credit: '', text: '' },
     paul: { name: '“Paul”, a Prime Video series', where: 'Le Duplex · Filming', credit: '', text: '' },
   },
   venues: 'The venues behind these projects',
