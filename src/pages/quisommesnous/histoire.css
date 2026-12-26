@@ -1,0 +1,60 @@
+/* « Qui sommes-nous ? », version « histoire » (?v=2) : tout sous .ho.qh, classes en qh-.
+   Une scène qui reste à l'écran (.qh-s) dans une section haute (.qh-w) : chaque étape dure --qh-d écran de défilement
+   (0,9 sur ordinateur comme « Pour quels moments » sur l'accueil ; 0,7 sur téléphone, environ un geste).
+   9 étapes, la dernière tenue une demi-étape de plus : (8,5 × durée + 1) écrans. Hauteurs en svh : stables sur téléphone. */
+.ho.qh{--qh-d:.9;--qh-m:max(6vw,56px);background:var(--navy)}
+.ho.qh .qh-w{position:relative;height:calc((8.5 * var(--qh-d) + 1) * 100vh);height:calc((8.5 * var(--qh-d) + 1) * 100svh);background:var(--navy)}
+.ho.qh .qh-s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff}
+/* Les fonds, empilés ; chacun se fond par-dessus le précédent */
+.ho.qh .qh-f{position:absolute;inset:0}
+.ho.qh .qh-w .qh-f>*{position:absolute;inset:0;opacity:0;visibility:hidden;will-change:opacity,transform;transform-origin:50% 0}
+.ho.qh .qh-w .qh-f>:first-child{opacity:1;visibility:visible}
+.ho.qh .qh-f img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--qh-o,50% 50%)}
+.ho.qh .qh-f .qh-e{background:var(--navy)}.ho.qh .qh-f .qh-e img{visibility:hidden}   /* ordinateur : bleu nuit uni derrière le portrait */
+/* Le voile : assez foncé pour lire le texte sur les photos les plus claires */
+.ho.qh .qh-v{position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,20,42,.86),rgba(1,20,42,.7) 55%,rgba(1,20,42,.6))}
+/* Les textes : un seul visible à la fois, au même endroit */
+.ho.qh .qh-w .qh-t{position:absolute;left:var(--qh-m);top:max(7.8vh,52px);bottom:104px;width:min(36em,46vw);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;opacity:0;will-change:opacity,transform;pointer-events:none}
+.ho.qh .qh-w .qh-t:first-of-type,.ho.qh .qh-w .qh-0{opacity:1}
+.ho.qh .qh-w .qh-t.qh-on{pointer-events:auto}
+.ho.qh .qh-t{font-size:clamp(17px,1.38vw,23px)}
+.ho.qh .qh-x{line-height:1.58;text-wrap:pretty;color:#fff}
+.ho.qh .qh-l{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:rgba(255,255,255,.6);transition:text-decoration-color .3s}
+.ho.qh .qh-l:hover{text-decoration-color:#fff}
+.ho.qh .qh-t .k{color:rgba(255,255,255,.78);margin-bottom:2.4vh}
+.ho.qh h1{font-size:min(8vw,16vh);line-height:.98;letter-spacing:-.04em;color:#fff}
+.ho.qh .qh-w .qh-0,.ho.qh .qh-w .qh-z{width:min(46em,62vw)}
+.ho.qh .qh-g{font-size:min(var(--big),6.4vh);line-height:1.12;color:#fff}
+.ho.qh .qh-g span{display:block}.ho.qh .qh-g span+span{color:#e9c9cf}
+.ho.qh .qh-c{margin-top:5vh}
+.ho.qh .qh-n{position:absolute;right:2.2vw;top:50%;transform:translateY(-50%);font-size:clamp(10px,.8vw,14px);color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+/* Le portrait d'Edouard (ordinateur) : entier, à ses proportions, sans voile, avec sa légende */
+.ho.qh .qh-p{position:absolute;right:max(9vw,90px);top:calc(50% + max(3.9vh,26px) - 26px);width:min(50vh,30vw);margin:0;opacity:0;visibility:hidden;transform:translate3d(0,-50%,0);will-change:opacity,transform}
+.ho.qh .qh-p img{display:block;width:100%;height:auto}
+.ho.qh .qh-p figcaption{padding-top:.9em;font-size:clamp(12px,.9vw,15px);color:rgba(255,255,255,.82)}
+.ho.ho.qh .cta.away{opacity:0;pointer-events:none}
+
+/* Animations désactivées : les étapes l'une sous l'autre, chacune sur sa photo */
+.ho.qh .qh-b{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;color:#fff;padding:max(11vh,90px) var(--qh-m) 110px}
+.ho.qh .qh-b .qh-t{position:relative;width:min(36em,46vw)}
+.ho.qh .qh-b.qh-0 .qh-t,.ho.qh .qh-b.qh-z .qh-t{width:min(46em,62vw)}
+.ho.qh .qh-b .qh-p{opacity:1;visibility:visible}
+.ho.qh .qh-b .qh-f picture{position:absolute;inset:0}
+
+@media (max-width:760px){
+  .ho.qh{--qh-d:.7;--qh-m:6vw}
+  .ho.qh .qh-f img{object-position:var(--qh-ot,50% 50%)}
+  .ho.qh .qh-f .qh-e img{visibility:visible;object-position:44% 50%}
+  .ho.qh .qh-v{background:rgba(1,20,42,.72)}
+  .ho.qh .qh-w .qh-t,.ho.qh .qh-w .qh-0,.ho.qh .qh-w .qh-z{left:6vw;right:6vw;width:auto;top:64px;bottom:96px}
+  .ho.qh .qh-t{font-size:17px}.ho.qh .qh-x{line-height:1.55}
+  .ho.qh h1{font-size:clamp(46px,14.5vw,64px)}
+  .ho.qh .qh-g{font-size:clamp(28px,8vw,36px)}
+  .ho.qh .qh-c{margin-top:30px}
+  .ho.qh .qh-n{right:auto;left:6vw;top:auto;bottom:22px;transform:none;font-size:12px;display:none}
+  /* Edouard en fond : le texte se pose en bas, son visage reste dégagé ; voile plus dense vers le bas */
+  .ho.qh .qh-p{display:none}
+  .ho.qh .qh-w .qh-ed{justify-content:flex-end}
+  .ho.qh .qh-b{padding:96px 6vw 104px}.ho.qh .qh-b .qh-t,.ho.qh .qh-b.qh-0 .qh-t,.ho.qh .qh-b.qh-z .qh-t{width:auto}
+  .ho.qh .qh-b.qh-ed{align-items:flex-end}
+}

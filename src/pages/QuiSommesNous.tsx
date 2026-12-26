@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, type ReactNode } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
 import { HomeNewsletterPopup } from './home/HomeNewsletter';
@@ -12,12 +12,13 @@ import { creerColonne, type Colonne, type Vue } from './lieux/colonne';
 import type { LieuPhoto } from './lieux/photos';
 import { Pic } from './lieux/Pic';
 import { usePage } from './lieux/usePage';
+import { Histoire } from './quisommesnous/Histoire';
 
 // Les six photos d'Emma, dans son ordre (2026-12-26) : ne pas en ajouter sans les lui montrer avant.
 const PHOTOS: readonly LieuPhoto[] = ['qs-1', 'qs-2', 'qs-3', 'qs-4', 'qs-5', 'qs-6'];
 
 // Les noms des lieux, dans le texte, renvoient vers leurs fiches (le plus long d'abord).
-const FICHES: readonly [string, string][] = [
+export const FICHES: readonly [string, string][] = [
   ['Duplex Haussmannien', '/spaces/duplex-osmoz'],
   ['Bonne Nouvelle', '/spaces/bonne-nouvelle-osmoz'],
   ['La Place', '/spaces/la-place-osmoz'],
@@ -25,7 +26,7 @@ const FICHES: readonly [string, string][] = [
   ['Duplex', '/spaces/duplex-osmoz'],
   ['Loft', '/spaces/loft-osmoz'],
 ];
-const NOMS = new RegExp(`((?:Le |The )?(?:${FICHES.map(([n]) => n).join('|')}))`, 'g');
+export const NOMS = new RegExp(`((?:Le |The )?(?:${FICHES.map(([n]) => n).join('|')}))`, 'g');
 
 // Le bouton fixe ne recouvre jamais un texte ou un lien de la page.
 const GUARD = '.ho.qsn :is(h1,h2,.q-tx p,.q-tx a,figcaption,.pill,.k), .ho-pied :is(a,p)';
@@ -195,7 +196,12 @@ function useColonne(scene: React.RefObject<HTMLElement>, key: string) {
   }, [scene, key]);
 }
 
+/** Deux versions à comparer : la colonne de photos (par défaut) et, avec ?v=2, l'histoire racontée photo par photo. */
 export default function QuiSommesNous() {
+  return useSearchParams()[0].get('v') === '2' ? <Histoire /> : <Colonne1 />;
+}
+
+function Colonne1() {
   const { lang, t, p } = useLocale();
   const a = t.about;
   const h = t.home;

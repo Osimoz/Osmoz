@@ -271,6 +271,13 @@ export const LIEUX = {
   'rz-hube-01': { w: 1080, h: 1350, widths: [480, 960, 1080] },
   'rz-paul': { w: 1572, h: 878, widths: [480, 960, 1572] },
   'rz-judor': { w: 600, h: 332, widths: [480, 600] },
+  // « Qui sommes-nous ? », version « histoire » (?v=2) : les six photos d'Emma recadrées en large pour le fond plein écran sur ordinateur.
+  'qh-1': { w: 1920, h: 1200, widths: [1280, 1920] },
+  'qh-2': { w: 1920, h: 1200, widths: [1280, 1920] },
+  'qh-3': { w: 1920, h: 1200, widths: [1280, 1920] },
+  'qh-4': { w: 1920, h: 1200, widths: [1280, 1920] },
+  'qh-5': { w: 1920, h: 1200, widths: [1280, 1920] },
+  'qh-6': { w: 1920, h: 1200, widths: [1280, 1920] },
 } as const;
 
 export type LieuPhoto = keyof typeof LIEUX;
