@@ -1,13 +1,17 @@
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useState, useRef, useEffect } from 'react';
 import NewsletterForm from '../components/NewsletterForm';
+import { Arrow, Photo } from './home/Photo';
+import './home/home.css';
+import './lieux/lieux.css';
+import './apropos.css';
+import { usePage } from './lieux/usePage';
 
-const base = import.meta.env.BASE_URL;
-const u = (p: string) => encodeURI(`${base}${p.replace(/^\//, '')}`);
-
-const articlesHeroImg = u('images/articles/articles-hero.JPG');
+// Photo d'ouverture : mêmes proportions que l'original (6192 × 4128), en WebP à plusieurs largeurs.
+const HERO_WIDTHS = [640, 1000, 1600, 2400];
+const heroSrcSet = HERO_WIDTHS.map((w) => `/images/articles/articles-hero-${w}.webp ${w}w`).join(', ');
 
 // Fallback statique : si l'API BabyLoveGrowth est down ou vide, on garde
 // les 3 publications LinkedIn historiques pour que la page reste vivante.
@@ -109,24 +113,13 @@ function mapToCard(article: ApiArticle, index: number): Card | null {
 
 export default function Articles() {
   const navigate = useNavigate();
-  const { p } = useLocale();
-  const immersiveRef = useRef<HTMLDivElement>(null);
-  const [immersiveProgress, setImmersiveProgress] = useState(0);
+  const { p, t, lang } = useLocale();
+  const h = t.home;
+  const page = useRef<HTMLDivElement>(null);
+  usePage(page, lang);
 
   const [cards, setCards] = useState<Card[]>(fallbackArticles);
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const onScroll = () => {
-      if (!immersiveRef.current) return;
-      const rect = immersiveRef.current.getBoundingClientRect();
-      const total = immersiveRef.current.offsetHeight - window.innerHeight;
-      const progress = Math.max(0, Math.min(1, -rect.top / total));
-      setImmersiveProgress(progress);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -165,380 +158,85 @@ export default function Articles() {
     <>
       <SEO route="articles" />
 
-      {/* ── HERO ── */}
-      <section
-        className="flex items-center justify-center"
-        style={{ paddingTop: '72px', paddingBottom: '40px', background: '#fafaf8', minHeight: 'auto' }}
-      >
-        <div className="max-w-4xl mx-auto px-8 sm:px-14 lg:px-16 xl:px-20 py-16 text-center">
-          <p
-            style={{
-              fontSize: '10px',
-              letterSpacing: '0.3em',
-              color: '#862637',
-              fontWeight: 500,
-              marginBottom: '40px',
-              textTransform: 'uppercase',
-            }}
-          >
-            L'actualité OSMOZ
-          </p>
-
-          <h1 className="t-h1"
-            style={{
-              fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
-              color: '#01142a',
-              marginBottom: '36px',
-            }}
-          >
-            Newsletter
-          </h1>
-
-          <p
-            style={{
-              fontSize: 'var(--text-body)',
-              lineHeight: 1.8,
-              color: '#6b6860',
-              maxWidth: '520px',
-              fontWeight: 300,
-              marginBottom: '0',
-              margin: '0 auto',
-            }}
-          >
-            Découvrez nos articles directement sur LinkedIn : Les leviers d'un événement réussi, l'importance du contexte en formation, comment justifier votre budget ?          </p>
-        </div>
-      </section>
-
-      <section className="bg-[#01142a] py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[2rem] border border-white/10 bg-[#01142a]/95 p-8 sm:p-12">
-            <NewsletterForm source="articles" submitLabel="Je m’inscris" />
-          </div>
-        </div>
-      </section>
-
-      {/* ── PARALLAX SECTION ── */}
-      <div ref={immersiveRef} style={{ position: 'relative', height: '200vh' }}>
-        <div
-          style={{
-            position: 'sticky',
-            top: 0,
-            height: '100vh',
-            overflow: 'hidden',
-          }}
-        >
-          <img
-            src={articlesHeroImg}
-            alt="Articles OSMOZ"
-            style={{
-              position: 'absolute',
-              top: '-10%',
-              left: 0,
-              width: '100%',
-              height: '120%',
-              objectFit: 'cover',
-              objectPosition: 'center',
-              transform: `translateY(${immersiveProgress * 12}%)`,
-              willChange: 'transform',
-            }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: `rgba(1,20,42,${0.15 + immersiveProgress * 0.55})`,
-              transition: 'background 0.05s',
-            }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              padding: '0 clamp(24px, 5vw, 80px)',
-              textAlign: 'center',
-              opacity: immersiveProgress > 0.12 ? 1 : 0,
-              transform: `translateY(${Math.max(0, (0.12 - immersiveProgress)) * 200}px)`,
-              transition: 'opacity 0.5s ease, transform 0.5s ease',
-            }}
-          >
-            <p style={{
-              fontSize: '10px',
-              letterSpacing: '0.35em',
-              textTransform: 'uppercase',
-              color: 'rgba(254,225,212,0.7)',
-              marginBottom: '32px',
-              fontWeight: 400,
-            }}>
-              L'actualité OSMOZ
+      <div className="ho edt art" ref={page}>
+        {/* ── Ouverture ── */}
+        <section className="ah dsec">
+          <img src="/images/articles/articles-hero-1600.webp" srcSet={heroSrcSet} sizes="max(100vw, 150vh)" width={6192} height={4128} alt="Articles OSMOZ" fetchPriority="high" />
+          <div className="aht">
+            <p className="k">L'actualité OSMOZ</p>
+            <h1 className="t">Newsletter</h1>
+            <p className="ahi">
+              Découvrez nos articles directement sur LinkedIn : Les leviers d'un événement réussi, l'importance du contexte en formation, comment justifier votre budget ?
             </p>
-            <h2 className="t-h2"
-              style={{
-                fontSize: 'clamp(2.2rem, 5vw, 5rem)',
-                color: '#ffffff',
-                maxWidth: '800px',
-                marginBottom: '40px',
-              }}
-            >
-              Nos articles sur <em style={{ color: '#fee1d4' }}>l'événementiel corporate</em>
-            </h2>
-            <div style={{ width: '40px', height: '1px', background: 'rgba(254,225,212,0.4)', margin: '0 auto' }} />
           </div>
-          <div
-            style={{
-              position: 'absolute',
-              bottom: '40px',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '8px',
-              opacity: 1 - immersiveProgress * 4,
-              transition: 'opacity 0.3s',
-            }}
-          >
-            <span style={{ fontSize: '9px', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)' }}>Défiler</span>
-            <div style={{ width: '1px', height: '32px', background: 'rgba(255,255,255,0.25)' }} />
-          </div>
-        </div>
-      </div>
+          <p className="ahs"><span>Défiler</span></p>
+        </section>
 
-      {/* ── ARTICLES ── */}
-      <section style={{ background: '#ffffff', borderTop: '1px solid rgba(28,28,26,0.08)' }}>
-        <div className="max-w-7xl mx-auto" style={{ padding: 'clamp(80px, 10vw, 140px) clamp(24px, 5vw, 60px)' }}>
+        {/* ── Inscription à la newsletter ── */}
+        <section className="enl dsec">
+          <NewsletterForm source="articles" submitLabel="Je m’inscris" />
+        </section>
+
+        {/* ── Les articles ── */}
+        <section className="al">
+          <div className="alh">
+            <p className="k">L'actualité OSMOZ</p>
+            <h2 className="t rv">Nos articles sur <em>l'événementiel corporate</em></h2>
+          </div>
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-3" style={{ gap: 'clamp(32px, 4vw, 48px)' }}>
-              {[0, 1, 2].map((i) => (
-                <div
-                  key={i}
-                  aria-hidden="true"
-                  style={{
-                    padding: 'clamp(32px, 4vw, 48px)',
-                    background: '#fafaf8',
-                    border: '1px solid rgba(28,28,26,0.08)',
-                    minHeight: '320px',
-                    opacity: 0.6,
-                    animation: 'osmoz-pulse 1.6s ease-in-out infinite',
-                  }}
-                />
-              ))}
-              <style>
-                {`@keyframes osmoz-pulse {0%,100%{opacity:.6}50%{opacity:.9}}`}
-              </style>
+            <div className="alg">
+              {[0, 1, 2].map((i) => <div key={i} aria-hidden="true" className="alw" />)}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3" style={{ gap: 'clamp(32px, 4vw, 48px)' }}>
+            <div className="alg">
               {cards.map((article) => (
-                <div
-                  key={`${article.num}-${article.lien}`}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '24px',
-                    padding: 'clamp(32px, 4vw, 48px)',
-                    background: '#fafaf8',
-                    border: '1px solid rgba(28,28,26,0.08)',
-                    transition: 'all 0.3s ease',
-                  }}
-                  className="hover:shadow-lg hover:bg-white"
-                >
-                  {/* Numéro */}
-                  <span className="tnum"
-                    style={{
-                      fontSize: '0.9rem',
-                      fontWeight: 300,
-                      color: '#c8c4bc',
-                      letterSpacing: '0.1em',
-                    }}
-                  >
-                    {article.num}
-                  </span>
-
-                  {/* Titre */}
-                  <h3 className="t-h3"
-                    style={{
-                      fontSize: 'clamp(1.2rem, 2vw, 1.5rem)',
-                      color: '#01142a',
-                      margin: 0,
-                    }}
-                  >
-                    {article.titre}
-                  </h3>
-
-                  {/* Date */}
-                  <p
-                    style={{
-                      fontSize: '9px',
-                      letterSpacing: '0.2em',
-                      textTransform: 'uppercase',
-                      color: '#862637',
-                      fontWeight: 500,
-                      margin: 0,
-                    }}
-                  >
-                    {article.date}
-                  </p>
-
-                  {/* Description */}
-                  <p
-                    style={{
-                      fontSize: 'var(--text-small)',
-                      lineHeight: 1.8,
-                      color: '#6b6860',
-                      fontWeight: 300,
-                      margin: 0,
-                      flex: 1,
-                    }}
-                  >
-                    {article.description}
-                  </p>
-
-                  {/* Contenu */}
-                  <p
-                    style={{
-                      fontSize: 'var(--text-small)',
-                      lineHeight: 1.7,
-                      color: '#9b9690',
-                      fontWeight: 300,
-                      margin: 0,
-                    }}
-                  >
-                    {article.contenu}
-                  </p>
-
-                  {/* Bouton */}
+                <article key={`${article.num}-${article.lien}`} className="alc">
+                  <p className="alm"><span className="enu">{article.num}</span><span className="ald">{article.date}</span></p>
+                  <h3 className="t">{article.titre}</h3>
+                  <p className="txt2 ale">{article.description}</p>
+                  <p className="txt2 alx">{article.contenu}</p>
                   {article.external ? (
-                    <a
-                      href={article.lien}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        fontSize: '11px',
-                        textTransform: 'uppercase',
-                        color: '#862637',
-                        textDecoration: 'none',
-                        marginTop: 'auto',
-                        transition: 'gap 0.3s ease',
-                      }}
-                      className="btn-label group"
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.gap = '12px';
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.gap = '8px';
-                      }}
-                    >
+                    <a href={article.lien} target="_blank" rel="noopener noreferrer" className="pill">
                       Lire sur LinkedIn →
                     </a>
                   ) : (
-                    <button
-                      onClick={() => navigate(article.lien)}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        fontSize: '11px',
-                        textTransform: 'uppercase',
-                        color: '#862637',
-                        background: 'none',
-                        border: 'none',
-                        padding: 0,
-                        cursor: 'pointer',
-                        marginTop: 'auto',
-                        transition: 'gap 0.3s ease',
-                        textAlign: 'left',
-                      }}
-                      className="btn-label group"
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.gap = '12px';
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.gap = '8px';
-                      }}
-                    >
+                    <button type="button" onClick={() => navigate(article.lien)} className="pill">
                       Lire l'article →
                     </button>
                   )}
-                </div>
+                </article>
               ))}
             </div>
           )}
-        </div>
-      </section>
+        </section>
 
-      {/* ── CTA ── */}
-      <section
-        style={{
-          borderTop: '1px solid rgba(28,28,26,0.08)',
-          padding: 'clamp(80px, 10vw, 140px) clamp(24px, 5vw, 60px)',
-          background: '#01142a',
-          textAlign: 'center',
-        }}
-      >
-        <div className="max-w-2xl mx-auto">
-          <p
-            style={{
-              fontSize: '10px',
-              letterSpacing: '0.35em',
-              textTransform: 'uppercase',
-              color: 'rgba(254,225,212,0.6)',
-              marginBottom: '24px',
-            }}
-          >
-            Prêt à organiser votre événement ?
-          </p>
-          <h2 className="t-h2 text-h2"
-            style={{
-              color: '#ffffff',
-              marginBottom: '36px',
-            }}
-          >
+        {/* ── Organiser un événement ── */}
+        <section className="ac">
+          <p className="k">Prêt à organiser votre événement ?</p>
+          <h2 className="t rv">
             Transformez vos idées<br />
-            <em style={{ color: '#fee1d4' }}>en événements mémorables.</em>
+            <em>en événements mémorables.</em>
           </h2>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '24px', flexWrap: 'wrap' }}>
-            <button
-              onClick={() => navigate(p('/reservation'))}
-              className="btn-label hover:bg-[#fee1d4] transition-colors duration-300"
-              style={{
-                padding: '14px 36px',
-                background: '#fee1d4',
-                color: '#01142a',
-                fontSize: '11px',
-                textTransform: 'uppercase',
-                border: 'none',
-                cursor: 'pointer',
-              }}
-            >
-              Faire une demande
+          <div className="eac">
+            <button type="button" className="pill" onClick={() => navigate(p('/reservation'))}>
+              Faire une demande<Arrow />
             </button>
-            <button
-              onClick={() => navigate(p('/contact'))}
-              className="btn-label hover:text-[#fee1d4] transition-colors"
-              style={{
-                fontSize: '11px',
-                textTransform: 'uppercase',
-                color: '#fafaf8',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-              }}
-            >
+            <button type="button" className="pill" onClick={() => navigate(p('/contact'))}>
               Nous contacter →
             </button>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section className="fn dsec">
+          <p className="k">{h.finalCta.kicker}</p>
+          <h2 className="t rv">{h.finalCta.title}</h2>
+          <Link className="pill w" to={p('/reservation')}>{h.finalCta.cta}<Arrow /></Link>
+          <div className="fr">
+            <Photo name="jardin-penthouse" sizes="(max-width:760px) max(100vw, 117vh), max(100vw, 155vh)" loading="lazy" alt={h.photos.garden} />
+          </div>
+        </section>
+        <div className="tband" />
+      </div>
     </>
   );
 }

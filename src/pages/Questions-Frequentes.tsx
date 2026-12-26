@@ -1,11 +1,15 @@
-import { useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
 import { Link } from 'react-router';
-import AProposTabs from '../components/AProposTabs';
 import type { RichSegment } from '../locales/fr/faq';
+import { HomeNewsletterPopup } from './home/HomeNewsletter';
+import { Arrow, Photo } from './home/Photo';
+import './home/home.css';
+import './lieux/lieux.css';
+import './apropos.css';
+import { usePage } from './lieux/usePage';
 
 // Rend une réponse avec liens internes : segments texte + { text, to } (voir
 // src/locales/fr/faq.ts), le chemin FR étant traduit par p().
@@ -16,7 +20,7 @@ function RichAnswer({ segments, p }: { segments: RichSegment[]; p: (frPath: stri
         typeof seg === 'string' ? (
           seg
         ) : (
-          <Link key={i} to={p(seg.to)} className="text-[#862637] underline underline-offset-2">
+          <Link key={i} to={p(seg.to)} className="eln">
             {seg.text}
           </Link>
         ),
@@ -26,8 +30,11 @@ function RichAnswer({ segments, p }: { segments: RichSegment[]; p: (frPath: stri
 }
 
 export default function QuestionsFrequentes() {
-  const { t, p } = useLocale();
+  const { t, p, lang } = useLocale();
   const f = t.faq;
+  const h = t.home;
+  const page = useRef<HTMLDivElement>(null);
+  usePage(page, lang);
   const faqCategories = f.categories;
   const allItems = faqCategories.flatMap((c) => c.items);
   const [openKey, setOpenKey] = useState<string | null>(null);
@@ -52,61 +59,50 @@ export default function QuestionsFrequentes() {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <AProposTabs />
+      <div className="ho edt faq" ref={page}>
+        <div className="fq">
+          <header className="fqg">
+            <p className="k">{f.kicker}</p>
+            <h1 className="t">{f.title}</h1>
+            <p className="txt2">{f.intro}</p>
+          </header>
 
-      <div className="pt-0 pb-24 bg-[#fbfbf3]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-
-          <div className="mb-14">
-            <p className="text-xs font-normal uppercase tracking-[0.3em] text-[#862637] mb-4">{f.kicker}</p>
-            <h1
-              className="t-h1 text-h1 text-[#01142a] mb-5"
-            >
-              {f.title}
-            </h1>
-            <p className="text-base font-light text-gray-500 leading-relaxed max-w-2xl">
-              {f.intro}
-            </p>
-          </div>
-
-          <div className="space-y-12">
+          <div className="fqd">
             {faqCategories.map((cat) => (
-              <div key={cat.label}>
-                <p className="text-xs font-normal uppercase tracking-[0.3em] text-gray-400 mb-5">
-                  {cat.label}
-                </p>
-                <div className="space-y-3">
-                  {cat.items.map((item) => {
-                    const key = `${cat.label}-${item.question}`;
-                    const isOpen = openKey === key;
-                    return (
-                      <div key={key} className="border border-[#e5e5e5] rounded-xl overflow-hidden bg-white">
-                        <button
-                          className="w-full flex justify-between items-center p-5 text-left hover:bg-[#fafaf8] transition-colors"
-                          onClick={() => setOpenKey(isOpen ? null : key)}
-                        >
-                          <span className="text-[#01142a] text-base font-normal pr-4">{item.question}</span>
-                          {isOpen
-                            ? <ChevronUp className="text-[#862637] flex-shrink-0" />
-                            : <ChevronDown className="text-gray-400 flex-shrink-0" />
-                          }
-                        </button>
-                        {isOpen && (
-                          <div className="px-5 pb-5 text-gray-600 text-sm leading-relaxed border-t border-[#f0f0e8]">
-                            <div className="pt-4">
-                              {item.rich ? <RichAnswer segments={item.rich} p={p} /> : item.answer}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+              <section className="fqc" key={cat.label}>
+                <p className="fql t">{cat.label}</p>
+                {cat.items.map((item) => {
+                  const key = `${cat.label}-${item.question}`;
+                  const isOpen = openKey === key;
+                  return (
+                    <div key={key} className={isOpen ? 'fqi on' : 'fqi'}>
+                      <button type="button" aria-expanded={isOpen} onClick={() => setOpenKey(isOpen ? null : key)}>
+                        <span>{item.question}</span>
+                        <i className="pm" aria-hidden="true" />
+                      </button>
+                      {isOpen && (
+                        <div className="fqr txt2">
+                          {item.rich ? <RichAnswer segments={item.rich} p={p} /> : item.answer}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </section>
             ))}
           </div>
-
         </div>
+
+        <section className="fn dsec">
+          <p className="k">{h.finalCta.kicker}</p>
+          <h2 className="t rv">{h.finalCta.title}</h2>
+          <Link className="pill w" to={p('/reservation')}>{h.finalCta.cta}<Arrow /></Link>
+          <div className="fr">
+            <Photo name="jardin-penthouse" sizes="(max-width:760px) max(100vw, 117vh), max(100vw, 155vh)" loading="lazy" alt={h.photos.garden} />
+          </div>
+        </section>
+        <div className="tband" />
+        <HomeNewsletterPopup />
       </div>
     </>
   );
