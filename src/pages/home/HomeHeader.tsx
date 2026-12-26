@@ -47,6 +47,7 @@ export function HomeHeader({ belowBanner = false }: { belowBanner?: boolean }) {
     { to: '/articles', label: t.nav.articles },
   ];
   const about = [
+    { to: '/qui-sommes-nous', label: t.nav.whoWeAre },
     { to: '/rse', label: t.nav.commitments },
     { to: '/questions-frequentes', label: t.nav.faq },
   ];
@@ -87,7 +88,7 @@ export function HomeHeader({ belowBanner = false }: { belowBanner?: boolean }) {
         <nav>
           {tabs.map((x) => tab(x))}
           <div className="ap">
-            {tab({ to: '/rse', label: t.nav.about })}
+            {tab({ to: '/qui-sommes-nous', label: t.nav.about })}
             <div className="sub">{about.map((x) => tab(x))}</div>
           </div>
         </nav>
@@ -102,7 +103,7 @@ export function HomeHeader({ belowBanner = false }: { belowBanner?: boolean }) {
       <div className="full" id="full" ref={menu}>
         <nav>
           {tabs.map((x) => tab(x))}
-          {tab({ to: '/rse', label: t.nav.about })}
+          {tab({ to: '/qui-sommes-nous', label: t.nav.about })}
           {about.map((x) => tab(x, 'lk s'))}
           {tab({ to: '/contact', label: t.nav.contact })}
         </nav>

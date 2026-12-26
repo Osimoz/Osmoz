@@ -14,6 +14,7 @@ import { penthouse } from './penthouse';
 import { bonneNouvelle } from './bonneNouvelle';
 import { laPlace } from './laPlace';
 import { realisations } from './realisations';
+import { about } from './about';
 import { experience } from './experience';
 import { bonneNouvellePresentation } from './bonneNouvellePresentation';
 
@@ -34,6 +35,7 @@ export const en: Dictionary = {
   bonneNouvelle,
   laPlace,
   realisations,
+  about,
   experience,
   bonneNouvellePresentation,
   brand: {
@@ -58,6 +60,7 @@ export const en: Dictionary = {
     realisations: 'Projects',
     articles: 'Articles',
     about: 'About',
+    whoWeAre: 'About us',
     commitments: 'Our commitments',
     faq: 'FAQ',
     contact: 'Contact',

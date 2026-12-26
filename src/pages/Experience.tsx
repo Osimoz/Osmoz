@@ -291,7 +291,7 @@ export default function Experience() {
                 <div className="visu">
                   {f.photos.length ? (
                     <div className={`phs n${f.photos.length}${f.items ? ' pt' : ''}`} style={{ gridTemplateColumns: f.photos.map((n) => `${Math.round((LIEUX[n].w / LIEUX[n].h) * 1000)}fr`).join(' ') }}>
-                      {f.photos.map((name, k) => <Pic key={name} name={name} sizes={f.items ? '364px' : '(max-width:760px) 84vw, 30vw'} alt={f.alts[k] ?? f.titre} loading="lazy" />)}
+                      {f.photos.map((name, k) => <Pic key={name} name={name} sizes={f.items ? '364px' : f.photos.length > 1 ? '(max-width:760px) 45vw, 22vw' : '(max-width:760px) 84vw, 30vw'} alt={f.alts[k] ?? f.titre} loading="lazy" />)}
                     </div>
                   ) : liste(f.items)}
                 </div>

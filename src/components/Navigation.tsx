@@ -101,7 +101,7 @@ export const Navigation = ({ belowBanner = false, minimal = false }: { belowBann
                     onMouseEnter={() => setAproposOpen(true)}
                     onMouseLeave={() => setAproposOpen(false)}
                   >
-                    <Link to={p('/rse')} className="relative group flex items-center gap-1">
+                    <Link to={p('/qui-sommes-nous')} className="relative group flex items-center gap-1">
                       <span className="text-[#01142a] font-normal text-xs tracking-[0.15em] uppercase transition-colors duration-200 group-hover:text-[#862637]">
                         {t.nav.about}
                       </span>
@@ -115,6 +115,14 @@ export const Navigation = ({ belowBanner = false, minimal = false }: { belowBann
                     <div className={`absolute top-[calc(100%+8px)] left-1/2 -translate-x-1/2 w-52 bg-[#fbfbf3] border border-[#e5e5e5] shadow-lg rounded-xl overflow-hidden transition-all duration-200 origin-top z-50 ${
                       aproposOpen ? 'opacity-100 scale-y-100 pointer-events-auto' : 'opacity-0 scale-y-95 pointer-events-none'
                     }`}>
+                      <Link
+                        to={p('/qui-sommes-nous')}
+                        className="block px-5 py-3 text-xs tracking-[0.12em] uppercase text-[#01142a] hover:text-[#862637] hover:bg-white transition-colors duration-150"
+                        onClick={() => setAproposOpen(false)}
+                      >
+                        {t.nav.whoWeAre}
+                      </Link>
+                      <div className="mx-4 h-px bg-[#e5e5e5]" />
                       <Link
                         to={p('/rse')}
                         className="block px-5 py-3 text-xs tracking-[0.12em] uppercase text-[#01142a] hover:text-[#862637] hover:bg-white transition-colors duration-150"
@@ -202,6 +210,9 @@ export const Navigation = ({ belowBanner = false, minimal = false }: { belowBann
                   </Link>
                 ))}
                 <div className="px-4 py-2 text-xs tracking-[0.15em] uppercase text-[#9b9690]">{t.nav.about}</div>
+                <Link to={p('/qui-sommes-nous')} onClick={() => setOpen(false)} className="block pl-8 pr-4 py-2.5 rounded-xl text-[#01142a] font-normal text-sm tracking-[0.12em] uppercase hover:bg-white transition-colors duration-150">
+                  {t.nav.whoWeAre}
+                </Link>
                 <Link to={p('/rse')} onClick={() => setOpen(false)} className="block pl-8 pr-4 py-2.5 rounded-xl text-[#01142a] font-normal text-sm tracking-[0.12em] uppercase hover:bg-white transition-colors duration-150">
                   {t.nav.commitments}
                 </Link>

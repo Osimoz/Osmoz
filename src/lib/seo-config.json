@@ -196,6 +196,21 @@
         "description": "Conseils et inspirations OSMOZ pour réussir vos réunions, séminaires et événements d'entreprise à Paris : lieux, organisation, restauration, team building."
       }
     },
+    "about": {
+      "path": {
+        "fr": "/qui-sommes-nous",
+        "en": "/en/about-us"
+      },
+      "fr": {
+        "title": "Qui sommes-nous ? L'histoire et l'esprit d'OSMOZ",
+        "description": "OSMOZ, ce sont des lieux de caractère à Paris pour sortir du bureau et mieux se retrouver. Découvrez l'histoire du projet et son fondateur, Edouard."
+      },
+      "en": {
+        "title": "About us: the story and spirit of OSMOZ",
+        "description": "OSMOZ is a collection of characterful venues in Paris to get out of the office and reconnect. Discover the story of the project and its founder, Edouard."
+      },
+      "image": "https://osmoz-space.com/images/lieux/qs-edouard-1200.webp"
+    },
     "rse": {
       "path": {
         "fr": "/rse",

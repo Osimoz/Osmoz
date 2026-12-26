@@ -17,6 +17,7 @@ import { penthouse } from './penthouse';
 import { bonneNouvelle } from './bonneNouvelle';
 import { laPlace } from './laPlace';
 import { realisations } from './realisations';
+import { about } from './about';
 import { experience } from './experience';
 import { bonneNouvellePresentation } from './bonneNouvellePresentation';
 
@@ -37,6 +38,7 @@ export const fr = {
   bonneNouvelle,
   laPlace,
   realisations,
+  about,
   experience,
   bonneNouvellePresentation,
   // Signature de marque : en anglais dans les deux langues, à deux endroits
@@ -67,6 +69,7 @@ export const fr = {
     realisations: 'Réalisations',
     articles: 'Articles',
     about: 'À propos',
+    whoWeAre: 'Qui sommes-nous ?',
     commitments: 'Nos engagements',
     faq: 'FAQ',
     contact: 'Contact',

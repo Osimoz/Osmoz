@@ -223,8 +223,8 @@ export const LIEUX = {
   'xp-flou-3': { w: 1536, h: 2304, widths: [480, 800, 1200, 1536] },
   'xp-flou-4': { w: 1932, h: 2576, widths: [480, 800, 1200] },
   'xp-flou-5': { w: 1932, h: 2576, widths: [480, 800, 1200] },
-  'xp-dolanor-1': { w: 938, h: 1146, widths: [480, 800, 938] },
-  'xp-dolanor-2': { w: 1236, h: 1242, widths: [480, 800, 1200] },
+  'xp-dolanor-1': { w: 938, h: 1146, widths: [360, 480, 720, 938] },
+  'xp-dolanor-2': { w: 1236, h: 1242, widths: [360, 480, 720, 1200] },
   'xp-fleur': { w: 4000, h: 2250, widths: [480, 800, 1200] },
   'xp-petit-dej': { w: 1280, h: 1920, widths: [480, 800, 1200] },
   'xp-dejeuner': { w: 1280, h: 1920, widths: [480, 800, 1200] },
@@ -264,6 +264,13 @@ export const LIEUX = {
   'rz-mcm-18': { w: 586, h: 390, widths: [480, 586] },
   'rz-mcm-19': { w: 586, h: 390, widths: [480, 586] },
   'rz-mcm-20': { w: 586, h: 390, widths: [480, 586] },
+  'qs-1': { w: 4128, h: 6192, widths: [480, 800, 1200] },
+  'qs-2': { w: 4128, h: 6192, widths: [480, 800, 1200] },
+  'qs-3': { w: 4128, h: 6192, widths: [480, 800, 1200] },
+  'qs-4': { w: 4128, h: 6192, widths: [480, 800, 1200] },
+  'qs-5': { w: 5504, h: 8256, widths: [480, 800, 1200] },
+  'qs-6': { w: 4128, h: 6192, widths: [480, 800, 1200] },
+  'qs-edouard': { w: 4128, h: 6192, widths: [480, 800, 1200, 1800] },
 } as const;
 
 export type LieuPhoto = keyof typeof LIEUX;
