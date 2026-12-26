@@ -69,44 +69,57 @@
 .ho.rse .rcr .rpt{margin-bottom:1vh}
 
 /* ───────── Articles ───────── */
-.ho.art .ah{position:relative;height:86vh;height:86svh;min-height:480px;overflow:hidden}
-.ho.art .ah img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
-.ho.art .ah:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 48% at 50% 52%,rgba(1,20,42,.42),rgba(1,20,42,0) 100%),linear-gradient(rgba(1,20,42,.52),rgba(1,20,42,.38) 40%,rgba(1,20,42,.66))}
-.ho.art .aht{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 5vw 60px;color:#fff}
-.ho.art .aht>*{animation:monte 1s var(--e) .15s both}.ho.art .aht>.ahi{animation-delay:.28s}
-.ho.art .ah .k{color:rgba(255,255,255,.85);margin-bottom:14px}
-.ho.art h1{font-size:min(var(--hero),10vh);line-height:1.05}
-.ho.art .ahi{max-width:34em;margin-top:2.6vh;font-size:clamp(16px,1.3vw,22px);line-height:1.5;text-wrap:balance}
+/* Ouverture : celle des pages Expérience et des lieux (.ouv de lieux.css), mêmes hauteurs, même voile, même taille de titre */
+.ho.art .ouv img{object-position:50% 38%}
+.ho.art .ouv:after{background:radial-gradient(ellipse 62% 46% at 50% 50%,rgba(1,20,42,.5),rgba(1,20,42,0) 100%),linear-gradient(rgba(1,20,42,.46),rgba(1,20,42,.3) 30%,rgba(1,20,42,.34) 70%,rgba(1,20,42,.62))}
+.ho.art .ouv .tt{padding:70px var(--m) 70px}.ho.art .ouv :is(h1,.ou,.k){text-shadow:0 1px 22px rgba(1,20,42,.45)}
+.ho.art .ouv .k{color:rgba(255,255,255,.82);margin-bottom:14px}
+.ho.art .ouv h1{font-size:min(var(--hero),8vh);line-height:1.08}
+.ho.art .ouv .ou{max-width:30em;line-height:1.5;text-wrap:balance}
 .ho.art .ahs{position:absolute;z-index:1;left:0;right:0;bottom:max(2.6vh,18px);display:flex;justify-content:center;font-size:var(--tiny);color:rgba(255,255,255,.75)}
 .ho.art .ahs span{display:flex;flex-direction:column;align-items:center;gap:10px}.ho.art .ahs span:after{content:"";height:28px;border-left:1px solid currentColor}
-/* Inscription : le formulaire existant, habillé comme le reste */
-.ho.art .enl{padding:12vh var(--m);border-top:1px solid rgba(255,255,255,.14)}
-.ho.art .enl>div{max-width:780px;margin:0 auto}
-.ho.art .enl p:first-child{color:var(--beige);letter-spacing:0;text-transform:none;font-size:var(--tiny)}
-.ho.art .enl h2{font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:-.025em;line-height:1.1;font-size:clamp(26px,2.7vw,44px);color:#fff}
-.ho.art .enl h2+p{font-size:var(--txt);line-height:1.6;color:rgba(255,255,255,.82)}
-.ho.art .enl input{border-radius:999px;font-size:16px;font-family:inherit}
-.ho.art .enl button[type=submit]{border-radius:999px;padding:0 2em;min-height:54px;background:#fff;color:var(--navy);font:inherit;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;text-align:center;transition:background .3s,color .3s}
-.ho.art .enl button[type=submit]:hover:not(:disabled){background:var(--accent);color:#fff}
-.ho.art .enl form>p{font-size:13px;font-weight:400}
-/* La liste */
-.ho.art .al{padding:15vh var(--m) 15vh}
-.ho.art .alh{max-width:46em;margin-bottom:8vh}.ho.art .alh h2{font-size:var(--big);line-height:1.1;margin-top:2vh}
-.ho.art .alg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9vh clamp(22px,3vw,56px)}
-.ho.art .alc{display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid var(--navy);padding-top:clamp(16px,1.4vw,24px)}
-.ho.art .alm{display:flex;justify-content:space-between;width:100%;font-size:var(--tiny);color:var(--beige)}
-.ho.art .ald{color:var(--accent)}
-.ho.art .alc h3{font-size:clamp(20px,1.75vw,29px);line-height:1.16;margin:3.4vh 0 2.4vh;text-wrap:balance}
-.ho.art .ale{color:var(--navy)}
-.ho.art .alx{margin-top:1.6vh;font-size:clamp(14px,1.02vw,17px);}
-.ho.art .alc .pill{margin-top:auto}.ho.art .alx{margin-bottom:2vh}.ho.art .ale:has(+.alx:empty){margin-bottom:2vh}
+/* Inscription : le formulaire existant, habillé comme celui de l'accueil (champ souligné, bouton fin) */
+.ho.art .enl{padding:16vh var(--m) 18vh}
+.ho.art .enl>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:8vw;align-items:end}
+.ho.art .enl>div>div{margin:0}
+.ho.art .enl p:first-child{color:var(--beige);letter-spacing:0;text-transform:none;font-size:var(--tiny);margin-bottom:3vh}
+.ho.art .enl h2{font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:-.025em;line-height:1.08;font-size:min(var(--big),56px);color:#fff;margin-bottom:3vh;text-wrap:balance}
+.ho.art .enl h2+p{font-size:var(--txt);line-height:1.5;color:rgba(255,255,255,.75);max-width:30em}
+.ho.art .enl form>div{display:flex;align-items:center;gap:18px;border-bottom:1px solid rgba(255,255,255,.55)}
+.ho.art .enl form>div:focus-within{border-color:#fff}
+.ho.art .enl input{flex:1;min-width:0;width:auto;border:0;border-radius:0;background:none;box-shadow:none;outline:0;padding:.8em 0;color:#fff;font-family:inherit;font-size:clamp(16px,1.3vw,22px)}
+.ho.art .enl input::placeholder{color:rgba(255,255,255,.68)}
+.ho.art .enl button[type=submit]{position:relative;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0;border-radius:0;background:none;color:#fff;font:400 clamp(14px,1.08vw,18px)/1 var(--f-text);letter-spacing:0;text-transform:none;white-space:nowrap}
+.ho.art .enl button[type=submit]:before,.ho.art .enl button[type=submit]:after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;opacity:.45}
+.ho.art .enl button[type=submit]:after{background:var(--accent);opacity:1;height:2px;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--e)}
+.ho.art .enl button[type=submit]:is(:hover,:focus-visible):not(:disabled):after{transform:scaleX(1);transform-origin:left}
+.ho.art .enl form>p{margin-top:2.4vh;font-size:13px;font-weight:400;line-height:1.5}
+/* La liste : mêmes cartes que la page Espaces (photo, titre, lignes d'information, bouton fin) */
+.ho.art .al{padding:16vh var(--m) 18vh}
+.ho.art .alh{max-width:46em;margin-bottom:8vh}.ho.art .alh .k{color:var(--taupe-dark)}.ho.art .alh h2{font-size:min(var(--big),56px);line-height:1.1;margin-top:2.6vh;text-wrap:balance}
+.ho.art .alg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10vh clamp(20px,2vw,36px)}
+.ho.art .alc{display:flex;flex-direction:column;align-items:flex-start;min-width:0;color:var(--navy)}
+.ho.art .alp{display:block;width:100%;overflow:hidden;aspect-ratio:3/2;background:#ece8e3;margin-bottom:18px;transition:box-shadow .3s ease}
+.ho.art .alp img{width:100%;height:100%;object-fit:cover;transition:transform .45s var(--e)}
+.ho.art .alc:hover .alp{box-shadow:0 34px 44px -30px rgba(1,20,42,.45)}
+.ho.art .alc:hover .alp img{transform:scale(1.04)}
+.ho.ho.ho.ho.ho.art .alc:hover .pill{color:var(--accent)}
+.ho.ho.ho.ho.ho.art .alc:hover .pill:after{transform:scaleX(1);transform-origin:left}
+.ho.art .alm{display:flex;gap:12px;width:100%;font-size:clamp(14px,1vw,16.5px);line-height:1.5;color:var(--taupe-dark)}
+.ho.art .alm .enu{font-size:inherit;color:var(--beige)}.ho.art .ald{color:var(--taupe-dark)}
+.ho.art .alc:not(:has(.alp)){border-top:1px solid var(--navy);padding-top:clamp(16px,1.4vw,24px)}
+.ho.art .alc h3{font-size:clamp(20px,1.6vw,28px);line-height:1.15;margin:8px 0 14px}
+.ho.art .ale{color:var(--navy);font-size:clamp(14px,1vw,16.5px);line-height:1.5}
+.ho.art .alx{margin-top:10px;margin-bottom:14px;font-size:clamp(14px,1vw,16.5px);line-height:1.5;color:var(--taupe-dark)}
+.ho.art .alc .pill{margin-top:auto}.ho.art .ale:has(+.alx:empty){margin-bottom:14px}
 .ho.art .alc .txt2:empty{display:none}
-.ho.art .alw{min-height:320px;background:var(--lin);animation:edt-pulse 1.6s ease-in-out infinite}
+.ho.art .alw{aspect-ratio:3/2.6;background:var(--lin);animation:edt-pulse 1.6s ease-in-out infinite}
 @keyframes edt-pulse{0%,100%{opacity:.6}50%{opacity:.9}}
-/* Organiser un événement */
-.ho.art .ac{background:var(--lin);padding:17vh var(--m);text-align:center}
-.ho.art .ac h2{font-size:var(--big);line-height:1.1;margin-top:2.4vh}
-.ho.art .ac .eac{justify-content:center}
+/* Organiser un événement : le bloc « Vous hésitez ? » de la page Espaces */
+.ho.art .ac{display:flex;flex-direction:column;align-items:center;background:var(--lin);padding:16vh var(--m) 18vh;text-align:center}
+.ho.art .ac .k{color:var(--taupe-dark);margin-bottom:2.6vh}
+.ho.art .ac h2{font-size:min(var(--big),56px);line-height:1.12;text-wrap:balance}
+.ho.art .ac .eac{justify-content:center;margin-top:5vh}
 
 @media (max-width:980px){
   .ho.rse .rpg{grid-template-columns:1fr 1fr;row-gap:7vh}
@@ -138,12 +151,15 @@
   .ho.rse .rc{display:block;padding:64px 5vw}
   .ho.rse .rcl h2{font-size:clamp(27px,7.6vw,34px);margin:12px 0 18px}
   .ho.rse .rcr{margin-top:48px}.ho.rse .rcr li{padding:20px 0}
-  .ho.art .ah{height:78vh;height:78svh}
-  .ho.art h1{font-size:clamp(38px,11vw,50px)}.ho.art .ahi{font-size:16px;margin-top:14px}
-  .ho.art .enl{padding:60px 5vw}.ho.art .enl form>p{font-size:14px}.ho.art .enl h2{font-size:28px}
-  .ho.art .al{padding:64px 5vw}.ho.art .alh{margin-bottom:36px}.ho.art .alh h2{font-size:clamp(27px,7.6vw,34px);margin-top:12px}
-  .ho.art .alg{display:block}.ho.art .alc{padding:18px 0 44px}
-  .ho.art .alc h3{font-size:24px;margin:20px 0 14px}.ho.art .alx{font-size:16px;margin-top:10px}.ho.art .alx{margin-bottom:8px}
-  .ho.art .ac{padding:72px 5vw}.ho.art .ac h2{font-size:clamp(27px,7.6vw,34px);margin-top:12px}
+  .ho.art .ouv{height:72vh;height:72svh}
+  .ho.art .ouv .tt{padding:60px 5vw 56px}
+  .ho.art .ouv h1{font-size:clamp(38px,11vw,50px)}.ho.art .ouv .ou{font-size:16px;margin-top:10px}
+  .ho.art .enl{padding:10vh 5vw 12vh}.ho.art .enl>div{display:block}.ho.art .enl p:first-child{font-size:14px;margin-bottom:14px}
+  .ho.art .enl h2{font-size:clamp(27px,7.8vw,36px);line-height:1.12;margin-bottom:14px}.ho.art .enl form{margin-top:34px}
+  .ho.art .enl input{font-size:16px}.ho.art .enl button[type=submit]{font-size:16px}.ho.art .enl form>p{font-size:14px;margin-top:16px}
+  .ho.art .al{padding:64px 5vw 72px}.ho.art .alh{margin-bottom:36px}.ho.art .alh .k{font-size:14px}.ho.art .alh h2{font-size:clamp(27px,7.8vw,36px);line-height:1.12;margin-top:12px}
+  .ho.art .alg{display:block}.ho.art .alc{padding:0 0 52px}.ho.art .alc:not(:has(.alp)){padding-top:18px}.ho.art .alp{margin-bottom:16px}
+  .ho.art .alm{font-size:16px}.ho.art .alc h3{font-size:23px}.ho.art .ale,.ho.art .alx{font-size:16px}
+  .ho.art .ac{padding:14vh 6vw 16vh}.ho.art .ac .k{font-size:14px}.ho.art .ac h2{font-size:clamp(27px,7.8vw,36px)}
 }
 @media (prefers-reduced-motion:reduce){.ho.edt *{animation:none!important}}

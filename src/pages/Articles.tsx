@@ -23,6 +23,7 @@ type Card = {
   contenu: string;
   lien: string;
   external: boolean;
+  image?: string;
 };
 
 const fallbackArticles: Card[] = [
@@ -108,6 +109,7 @@ function mapToCard(article: ApiArticle, index: number): Card | null {
     contenu: article.excerpt ?? '',
     lien: `/articles/${article.slug}`,
     external: false,
+    image: article.hero_image_url || undefined,
   };
 }
 
@@ -160,12 +162,12 @@ export default function Articles() {
 
       <div className="ho edt art" ref={page}>
         {/* ── Ouverture ── */}
-        <section className="ah dsec">
+        <section className="ouv dsec">
           <img src="/images/articles/articles-hero-1600.webp" srcSet={heroSrcSet} sizes="max(100vw, 150vh)" width={6192} height={4128} alt="Articles OSMOZ" fetchPriority="high" />
-          <div className="aht">
+          <div className="tt">
             <p className="k">L'actualité OSMOZ</p>
             <h1 className="t">Newsletter</h1>
-            <p className="ahi">
+            <p className="ou">
               Découvrez nos articles directement sur LinkedIn : Les leviers d'un événement réussi, l'importance du contexte en formation, comment justifier votre budget ?
             </p>
           </div>
@@ -191,17 +193,22 @@ export default function Articles() {
             <div className="alg">
               {cards.map((article) => (
                 <article key={`${article.num}-${article.lien}`} className="alc">
+                  {article.image && !article.external && (
+                    <Link to={article.lien} className="alp" tabIndex={-1} aria-hidden="true">
+                      <img src={article.image} alt="" loading="lazy" decoding="async" width={1280} height={720} />
+                    </Link>
+                  )}
                   <p className="alm"><span className="enu">{article.num}</span><span className="ald">{article.date}</span></p>
                   <h3 className="t">{article.titre}</h3>
                   <p className="txt2 ale">{article.description}</p>
                   <p className="txt2 alx">{article.contenu}</p>
                   {article.external ? (
                     <a href={article.lien} target="_blank" rel="noopener noreferrer" className="pill">
-                      Lire sur LinkedIn →
+                      Lire sur LinkedIn<Arrow />
                     </a>
                   ) : (
                     <button type="button" onClick={() => navigate(article.lien)} className="pill">
-                      Lire l'article →
+                      Lire l'article<Arrow />
                     </button>
                   )}
                 </article>
@@ -222,7 +229,7 @@ export default function Articles() {
               Faire une demande<Arrow />
             </button>
             <button type="button" className="pill" onClick={() => navigate(p('/contact'))}>
-              Nous contacter →
+              Nous contacter<Arrow />
             </button>
           </div>
         </section>
