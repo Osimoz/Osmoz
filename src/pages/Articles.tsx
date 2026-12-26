@@ -7,11 +7,16 @@ import { Arrow, Photo } from './home/Photo';
 import './home/home.css';
 import './lieux/lieux.css';
 import './apropos.css';
+import { Pic } from './lieux/Pic';
+import type { LieuPhoto } from './lieux/photos';
 import { usePage } from './lieux/usePage';
 
-// Photo d'ouverture : mêmes proportions que l'original (6192 × 4128), en WebP à plusieurs largeurs.
-const HERO_WIDTHS = [640, 1000, 1600, 2400];
-const heroSrcSet = HERO_WIDTHS.map((w) => `/images/articles/articles-hero-${w}.webp ${w}w`).join(', ');
+// Photos des cartes : des photos OSMOZ (tables dressées, cuisines, moments partagés), attribuées par rang.
+// Douze photos, donc jamais la même sur deux cartes voisines (ni côte à côte, ni l'une sous l'autre).
+const CARTES: readonly LieuPhoto[] = [
+  'dx-cuisine-4', 'lf-09', 'dx-diner-1', 'xp-fleur', 'dx-cuisine-6', 'pt-rooftop-30',
+  'dx-diner-3', 'lp-g13', 'dx-salon-8', 'bn-g04', 'dx-cuisine-2', 'xp-flou-7',
+];
 
 // Fallback statique : si l'API BabyLoveGrowth est down ou vide, on garde
 // les 3 publications LinkedIn historiques pour que la page reste vivante.
@@ -163,7 +168,7 @@ export default function Articles() {
       <div className="ho edt art" ref={page}>
         {/* ── Ouverture ── */}
         <section className="ouv dsec">
-          <img src="/images/articles/articles-hero-1600.webp" srcSet={heroSrcSet} sizes="max(100vw, 150vh)" width={6192} height={4128} alt="Articles OSMOZ" fetchPriority="high" />
+          <Pic name="dx-diner-3" sizes="max(100vw, 141vh)" alt="Articles OSMOZ" loading="eager" fetchPriority="high" />
           <div className="tt">
             <p className="k">L'actualité OSMOZ</p>
             <h1 className="t">Newsletter</h1>
@@ -175,8 +180,13 @@ export default function Articles() {
         </section>
 
         {/* ── Inscription à la newsletter ── */}
-        <section className="enl dsec">
-          <NewsletterForm source="articles" submitLabel="Je m’inscris" />
+        <section className="nw enl dsec">
+          <div className="fr rv nlimg">
+            <Photo name="actualite-osmoz" sizes="(max-width:760px) 90vw, 39vw" loading="lazy" alt={h.photos.newsletter} />
+          </div>
+          <div className="tx">
+            <NewsletterForm source="articles" submitLabel="Je m’inscris" />
+          </div>
         </section>
 
         {/* ── Les articles ── */}
@@ -191,11 +201,11 @@ export default function Articles() {
             </div>
           ) : (
             <div className="alg">
-              {cards.map((article) => (
+              {cards.map((article, rang) => (
                 <article key={`${article.num}-${article.lien}`} className="alc">
-                  {article.image && !article.external && (
+                  {!article.external && (
                     <Link to={article.lien} className="alp" tabIndex={-1} aria-hidden="true">
-                      <img src={article.image} alt="" loading="lazy" decoding="async" width={1280} height={720} />
+                      <Pic name={CARTES[rang % CARTES.length]} sizes="(max-width:760px) 90vw, (max-width:1100px) 46vw, 30vw" alt="" loading="lazy" />
                     </Link>
                   )}
                   <p className="alm"><span className="enu">{article.num}</span><span className="ald">{article.date}</span></p>

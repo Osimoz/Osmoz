@@ -70,7 +70,7 @@
 
 /* ───────── Articles ───────── */
 /* Ouverture : celle des pages Expérience et des lieux (.ouv de lieux.css), mêmes hauteurs, même voile, même taille de titre */
-.ho.art .ouv img{object-position:50% 38%}
+.ho.art .ouv img{object-position:50% 50%}
 .ho.art .ouv:after{background:radial-gradient(ellipse 62% 46% at 50% 50%,rgba(1,20,42,.5),rgba(1,20,42,0) 100%),linear-gradient(rgba(1,20,42,.46),rgba(1,20,42,.3) 30%,rgba(1,20,42,.34) 70%,rgba(1,20,42,.62))}
 .ho.art .ouv .tt{padding:70px var(--m) 70px}.ho.art .ouv :is(h1,.ou,.k){text-shadow:0 1px 22px rgba(1,20,42,.45)}
 .ho.art .ouv .k{color:rgba(255,255,255,.82);margin-bottom:14px}
@@ -79,12 +79,13 @@
 .ho.art .ahs{position:absolute;z-index:1;left:0;right:0;bottom:max(2.6vh,18px);display:flex;justify-content:center;font-size:var(--tiny);color:rgba(255,255,255,.75)}
 .ho.art .ahs span{display:flex;flex-direction:column;align-items:center;gap:10px}.ho.art .ahs span:after{content:"";height:28px;border-left:1px solid currentColor}
 /* Inscription : le formulaire existant, habillé comme celui de l'accueil (champ souligné, bouton fin) */
-.ho.art .enl{padding:16vh var(--m) 18vh}
-.ho.art .enl>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:8vw;align-items:end}
-.ho.art .enl>div>div{margin:0}
-.ho.art .enl p:first-child{color:var(--beige);letter-spacing:0;text-transform:none;font-size:var(--tiny);margin-bottom:3vh}
-.ho.art .enl h2{font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:-.025em;line-height:1.08;font-size:min(var(--big),56px);color:#fff;margin-bottom:3vh;text-wrap:balance}
-.ho.art .enl h2+p{font-size:var(--txt);line-height:1.5;color:rgba(255,255,255,.75);max-width:30em}
+/* Même bloc que la newsletter de l'accueil (.nw de home.css : photo du journal à gauche, texte et champ à droite).
+   Les règles ci-dessous habillent seulement le formulaire partagé <NewsletterForm> comme celui de l'accueil. */
+.ho.art .enl .tx>div>div{margin:0}
+.ho.art .enl .tx p:first-child{color:var(--beige);letter-spacing:0;text-transform:none;font-size:var(--tiny);line-height:inherit;margin-bottom:5vh}
+.ho.art .enl h2{font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:-.025em;line-height:1.05;font-size:var(--hero);color:#fff;margin:0}
+.ho.art .enl h2+p{font-size:var(--body);line-height:1.4;color:rgba(255,255,255,.75);max-width:30vw;margin-top:3vh}
+.ho.ho.art .enl form{display:block;margin-top:7vh;border:0;background:none;padding:0}
 .ho.art .enl form>div{display:flex;align-items:center;gap:18px;border-bottom:1px solid rgba(255,255,255,.55)}
 .ho.art .enl form>div:focus-within{border-color:#fff}
 .ho.art .enl input{flex:1;min-width:0;width:auto;border:0;border-radius:0;background:none;box-shadow:none;outline:0;padding:.8em 0;color:#fff;font-family:inherit;font-size:clamp(16px,1.3vw,22px)}
@@ -154,8 +155,7 @@
   .ho.art .ouv{height:72vh;height:72svh}
   .ho.art .ouv .tt{padding:60px 5vw 56px}
   .ho.art .ouv h1{font-size:clamp(38px,11vw,50px)}.ho.art .ouv .ou{font-size:16px;margin-top:10px}
-  .ho.art .enl{padding:10vh 5vw 12vh}.ho.art .enl>div{display:block}.ho.art .enl p:first-child{font-size:14px;margin-bottom:14px}
-  .ho.art .enl h2{font-size:clamp(27px,7.8vw,36px);line-height:1.12;margin-bottom:14px}.ho.art .enl form{margin-top:34px}
+  .ho.art .enl h2+p{max-width:none}
   .ho.art .enl input{font-size:16px}.ho.art .enl button[type=submit]{font-size:16px}.ho.art .enl form>p{font-size:14px;margin-top:16px}
   .ho.art .al{padding:64px 5vw 72px}.ho.art .alh{margin-bottom:36px}.ho.art .alh .k{font-size:14px}.ho.art .alh h2{font-size:clamp(27px,7.8vw,36px);line-height:1.12;margin-top:12px}
   .ho.art .alg{display:block}.ho.art .alc{padding:0 0 52px}.ho.art .alc:not(:has(.alp)){padding-top:18px}.ho.art .alp{margin-bottom:16px}
