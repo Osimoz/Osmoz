@@ -41,7 +41,6 @@
 .ho.rea .rzm[data-vise=margiela] .rzt:not([data-p=margiela]) .rzf,
 .ho.rea .rzm[data-vise=mcm] .rzt:not([data-p=mcm]) .rzf,
 .ho.rea .rzm[data-vise=paul] .rzt:not([data-p=paul]) .rzf,
-.ho.rea .rzm[data-vise=judor] .rzt:not([data-p=judor]) .rzf,
 .ho.rea .rzm[data-vise=hube] .rzt:not([data-p=hube]) .rzf{opacity:.28}
 /* Survol : l'image grossit un peu, les autres s'estompent, le nom du projet et du lieu s'affichent */
 @media (hover:hover){
@@ -56,11 +55,24 @@
 
 .ho.rea .ou2{margin-top:clamp(44px,9vh,110px)}
 
-/* En grand : jamais plus large que l'image réelle */
-.ho.rea .vis .scn img[width="586"]{max-width:min(586px,calc(100vw - 150px))}
+/* En grand : jamais plus large que l'image réelle (une règle par largeur de fichier) */
+.ho.rea .vis .scn img[width="634"]{max-width:min(634px,calc(100vw - 150px))}
+.ho.rea .vis .scn img[width="651"]{max-width:min(651px,calc(100vw - 150px))}
+.ho.rea .vis .scn img[width="946"]{max-width:min(946px,calc(100vw - 150px))}
+.ho.rea .vis .scn img[width="1012"]{max-width:min(1012px,calc(100vw - 150px))}
+.ho.rea .vis .scn img[width="1016"]{max-width:min(1016px,calc(100vw - 150px))}
+.ho.rea .vis .scn img[width="1026"]{max-width:min(1026px,calc(100vw - 150px))}
+.ho.rea .vis .scn img[width="1030"]{max-width:min(1030px,calc(100vw - 150px))}
+.ho.rea .vis .scn img[width="1080"]{max-width:min(1080px,calc(100vw - 150px))}
+.ho.rea .vis .scn img[width="1172"]{max-width:min(1172px,calc(100vw - 150px))}
+.ho.rea .vis .scn img[width="1176"]{max-width:min(1176px,calc(100vw - 150px))}
 .ho.rea .vis .scn img[width="1179"]{max-width:min(1179px,calc(100vw - 150px))}
+.ho.rea .vis .scn img[width="1222"]{max-width:min(1222px,calc(100vw - 150px))}
+.ho.rea .vis .scn img[width="1286"]{max-width:min(1286px,calc(100vw - 150px))}
 .ho.rea .vis .scn img[width="1572"]{max-width:min(1572px,calc(100vw - 150px))}
 .ho.rea .vis .scn img[width="1600"]{max-width:min(1600px,calc(100vw - 150px))}
+.ho.rea .vis.film .scn video{max-width:min(888px,calc(100vw - 150px))}
+.ho.rea .vis.film .scn video[src*="judor"]{max-width:min(600px,calc(100vw - 150px))}
 
 @media (max-width:760px){
   .ho.rea{--g:5px}
@@ -75,7 +87,8 @@
   .ho.rea .rzn.vu{opacity:1}
   .ho.rea .rzf .lect{font-size:17px}
   .ho.rea .ou2{margin-top:44px}
-  .ho.rea .vis .scn img[width="586"]{max-width:min(586px,100vw)}
+  .ho.rea .vis .scn img[width="634"]{max-width:min(634px,100vw)}.ho.rea .vis .scn img[width="651"]{max-width:min(651px,100vw)}
+  .ho.rea .vis.film .scn video{max-width:min(888px,100vw)}.ho.rea .vis.film .scn video[src*="judor"]{max-width:min(600px,100vw)}
   .ho.rea .vis .scn img[width="1179"]{max-width:min(1179px,100vw)}
   .ho.rea .vis .scn img[width="1572"]{max-width:min(1572px,100vw)}
   .ho.rea .vis .scn img[width="1600"]{max-width:min(1600px,100vw)}
@@ -85,7 +98,7 @@
 /* ── Variante B (?v=b) : la colonne d'images, comme sur « Qui sommes-nous ? » (classes rzb-) ──
    Ordinateur : une scène qui reste à l'écran ; à gauche le titre fixe et le nom du projet en cours, à droite la
    colonne dessinée dans le canevas (du bord haut au bord bas). --cw : largeur de la colonne, jamais plus large que
-   les plus petites images (photos MCM : 586 px). */
+   les plus petites images (boucle : 600 px ; Hube : 634 px). */
 .ho.rea.vb{background:#fff}
 .ho.rea .rzc{--cw:min(30vw,58vh,560px);position:relative}
 .ho.rea .rzb-s{display:none}

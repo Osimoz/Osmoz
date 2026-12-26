@@ -12,11 +12,8 @@ export const realisations: RealisationsDictionary = {
   projects: {
     margiela: { name: 'Maison Margiela', where: 'Le Penthouse · Photo shoot', credit: '', text: '' },
     mcm: { name: 'MCM', where: 'Le Penthouse · Brand production', credit: '“The MCM’s – Domestic Geometry”, a film by Lucio Castro, shot at the OSMOZ Penthouse.', text: '' },
-    // En attente des photos originales : le projet est prévu mais masqué (voir projets.ts).
     hube: { name: 'Hube Magazine', where: 'Le Penthouse', credit: '', text: '' },
     paul: { name: '“Paul”, a Prime Video series', where: 'Le Duplex · Filming', credit: '', text: '' },
-    // Le titre du projet sera donné plus tard : seuls le lieu et le crédit s'affichent.
-    judor: { name: '', where: 'Le Duplex · Filming', credit: '', text: '' },
   },
   venues: 'The venues behind these projects',
   link: 'See our projects',

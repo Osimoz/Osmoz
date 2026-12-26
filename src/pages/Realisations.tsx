@@ -39,8 +39,8 @@ export default function Realisations() {
     const x = r.projects[tu.p];
     const m = media(tu);
     const titre = [x.name, x.where].filter(Boolean).join(' · ');
-    if (m.film && pr.film) {
-      setFilm({ src: pr.film.src, poster: pr.film.poster, title: x.name, credit: x.credit || titre, link: pr.film.reel ? { label: r.reel, url: pr.film.reel } : undefined });
+    if (m.film) {
+      setFilm({ src: m.film.src, poster: m.film.poster, title: x.name, credit: x.credit || titre, link: m.film.reel ? { label: r.reel, url: m.film.reel } : undefined });
       return;
     }
     if (m.video) {

@@ -5,23 +5,25 @@ import { LIEUX, type LieuPhoto } from '../lieux/photos';
  * Les noms, lieux et crédits sont dans les textes (t.realisations.projects[id]).
  * Chaque image garde ses dimensions réelles : elle n'est jamais affichée plus large.
  */
-export type ProjetId = 'margiela' | 'mcm' | 'hube' | 'paul' | 'judor';
+export type ProjetId = 'margiela' | 'mcm' | 'hube' | 'paul';
 
-/** Une image (name) ; `video` : courte boucle muette dont `name` est l'image fixe ; `film` : l'image ouvre le film du projet. */
-export interface Media { name: LieuPhoto; w: number; h: number; video?: string; film?: true }
+/** Un film ouvert dans une fenêtre, au clic, sans le son au démarrage. */
+export interface FilmSrc { src: string; poster: string; reel?: string }
+
+/** Une image (name) ; `video` : courte boucle muette dont `name` est l'image fixe ; `film` : l'image ouvre ce film. */
+export interface Media { name: LieuPhoto; w: number; h: number; video?: string; film?: FilmSrc }
 
 export interface Projet {
   id: ProjetId;
   lieu: 'penthouse' | 'duplex';
   /** Page du lieu (à passer dans p()). */
   lien: string;
-  /** Film du projet, ouvert dans une fenêtre. */
-  film?: { src: string; poster: string; reel?: string };
   /** Projet prévu mais pas encore montré : rien n'est affiché ni chargé. */
   masque?: true;
   medias: readonly Media[];
 }
 
+/** Le film MCM de la fiche du Penthouse (Penthouse.tsx). */
 export const FILM_MCM = {
   src: '/videos/mcm-domestic-geometry.mp4',
   poster: '/videos/mcm-domestic-geometry.jpg',
@@ -30,16 +32,21 @@ export const FILM_MCM = {
 
 const m = (name: LieuPhoto, plus: Pick<Media, 'video' | 'film'> = {}): Media => ({ name, w: LIEUX[name].w, h: LIEUX[name].h, ...plus });
 const serie = (base: string, n: number) => Array.from({ length: n }, (_, i) => m(`${base}-${String(i + 1).padStart(2, '0')}` as LieuPhoto));
+const film = (name: LieuPhoto, src: string, reel?: string): Media => m(name, { film: { src, poster: `/images/lieux/${name}-${LIEUX[name].w}.webp`, reel } });
 
+// Source des images : le dossier « Shooting OSMOZ » d'Emma (2026-12-26).
 export const PROJETS: readonly Projet[] = [
-  // 1 à 5 : images finales ; 6 à 11 : coulisses.
-  { id: 'margiela', lieu: 'penthouse', lien: '/spaces/penthouse-osmoz', medias: serie('rz-mg', 11) },
-  // 1 à 20 : photos (captures de 586 px de large) ; 21 : l'image qui ouvre le film.
-  { id: 'mcm', lieu: 'penthouse', lien: '/spaces/penthouse-osmoz', film: FILM_MCM, medias: [...serie('rz-mcm', 20), m('rz-mcm-film', { film: true })] },
-  // En attente des photos originales.
-  { id: 'hube', lieu: 'penthouse', lien: '/spaces/penthouse-osmoz', masque: true, medias: [] },
-  { id: 'paul', lieu: 'duplex', lien: '/spaces/duplex-osmoz', medias: [m('rz-paul')] },
-  { id: 'judor', lieu: 'duplex', lien: '/spaces/duplex-osmoz', medias: [m('rz-judor', { video: '/videos/judor-duplex.mp4' })] },
+  // 1 à 5 : photos finales ; 6 à 14 : coulisses (une seule photo par scène).
+  { id: 'margiela', lieu: 'penthouse', lien: '/spaces/penthouse-osmoz', medias: serie('rz-mg', 14) },
+  // 1 à 9 : photos du shooting ; 10 : le film ; 11 : le générique.
+  {
+    id: 'mcm', lieu: 'penthouse', lien: '/spaces/penthouse-osmoz',
+    medias: [...serie('rz-mcm', 9), film('rz-mcm-v2', '/videos/mcm-film.mp4', FILM_MCM.reel), film('rz-mcm-v1', '/videos/mcm-generique.mp4')],
+  },
+  // Petites images (voir leurs tailles dans photos.ts) : jamais affichées plus grandes.
+  { id: 'hube', lieu: 'penthouse', lien: '/spaces/penthouse-osmoz', medias: [m('rz-hube-01'), m('pt-ref-08'), m('pt-ref-07')] },
+  // La photo de la cuisine et la boucle avec Eric Judor : le même tournage.
+  { id: 'paul', lieu: 'duplex', lien: '/spaces/duplex-osmoz', medias: [m('rz-paul'), m('rz-judor', { video: '/videos/judor-duplex.mp4' })] },
 ];
 
 /** Les projets montrés (sans les projets masqués). */
@@ -54,39 +61,42 @@ export type Bande = readonly (readonly Tuile[])[];
 
 const mg = (n: number): Tuile => ({ p: 'margiela', k: n - 1 });
 const mc = (n: number): Tuile => ({ p: 'mcm', k: n - 1 });
-const film: Tuile = { p: 'mcm', k: 20 };
+const hu = (n: number): Tuile => ({ p: 'hube', k: n - 1 });
+const leFilm = mc(10);
+const generique = mc(11);
 const paul: Tuile = { p: 'paul', k: 0 };
-const judor: Tuile = { p: 'judor', k: 0 };
+const judor: Tuile = { p: 'paul', k: 1 };
 
 export const MUR: { large: readonly Bande[]; etroit: readonly Bande[] } = {
   // Ordinateur : trois colonnes, la grande change de côté d'une bande à l'autre.
-  // Les photos MCM (586 px) et la boucle (600 px) restent dans les colonnes étroites.
+  // Les petites images (Hube, boucle, images des films) restent dans les colonnes étroites.
   large: [
     [
-      [mg(1), film, mg(3)],
-      [mc(1), mg(6), mc(2), mc(6), mg(4), mc(7), mg(9)],
-      [mg(2), mc(3), mc(4), mg(8), mc(5), mc(9)],
+      [mg(1), mc(8), mg(3)],
+      [mc(1), mg(6), leFilm, mg(4), mc(2), hu(2)],
+      [mg(2), mc(3), hu(1), mg(11), mc(4)],
     ],
     [
-      [mc(14), mc(15), judor, mc(16), mg(11), mc(17), mc(18)],
+      [mc(5), hu(3), mg(7), judor, mc(9), mg(14)],
       [mg(5), paul, mg(10)],
-      [mc(8), mc(10), mc(11), mc(12), mc(13), mc(19), mc(20)],
+      [mc(6), mg(8), generique, mg(9), mc(7), mg(12), mg(13)],
     ],
   ],
   // Téléphone : deux colonnes, et quelques images sur toute la largeur.
   etroit: [
     [[mg(1)]],
     [
-      [mc(1), mg(6), mc(2), mc(6), mg(3), mc(5), mc(7)],
-      [mg(2), mc(3), mc(4), mg(9), mc(9), mg(4), mg(8)],
+      [mc(1), mg(6), mc(8), mg(3), hu(2), mg(7)],
+      [mg(2), mc(3), mg(4), hu(1), mc(9), mg(11)],
     ],
-    [[film]],
+    [[leFilm]],
     [
-      [mg(5), mc(8), mc(10), mg(11), mc(14), mc(18), mc(20)],
-      [mc(11), mc(12), mg(10), mc(13), mc(15), mc(16), mc(17), mc(19)],
+      [mg(5), mc(5), mg(8), hu(3), mc(6), mg(12)],
+      [mc(2), mg(10), mc(4), mg(9), generique, mc(7), mg(13)],
     ],
     [[paul]],
     [[judor]],
+    [[mg(14)]],
   ],
 };
 

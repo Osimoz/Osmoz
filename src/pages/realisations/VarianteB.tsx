@@ -8,18 +8,20 @@ import { media, type Tuile, type VarianteProps } from './projets';
 
 const mg = (n: number): Tuile => ({ p: 'margiela', k: n - 1 });
 const mc = (n: number): Tuile => ({ p: 'mcm', k: n - 1 });
+const hu = (n: number): Tuile => ({ p: 'hube', k: n - 1 });
 
 /**
  * L'ordre de la colonne : les projets alternent pour que le nom change au fil du défilement.
- * Images finales Margiela, film et photos MCM, « Paul », coulisses Margiela, boucle Judor, suite MCM.
+ * Photos finales Margiela, MCM (photos puis film), Hube, « Paul » (cuisine et boucle), coulisses Margiela, suite MCM.
  */
 const SUITE: readonly Tuile[] = [
   mg(1), mg(2), mg(3), mg(4), mg(5),
-  mc(21), mc(1), mc(2), mc(3), mc(4), mc(5), mc(6), mc(7),
-  { p: 'paul', k: 0 },
-  mg(6), mg(8), mg(9), mg(10), mg(11),
-  { p: 'judor', k: 0 },
-  mc(8), mc(9), mc(10), mc(11), mc(12), mc(13), mc(14), mc(15), mc(16), mc(17), mc(18), mc(19), mc(20),
+  mc(1), mc(2), mc(3), mc(10), mc(4), mc(5),
+  hu(1), hu(2), hu(3),
+  { p: 'paul', k: 0 }, { p: 'paul', k: 1 },
+  mg(6), mg(7), mg(8), mg(9), mg(10),
+  mc(6), mc(7), mc(8), mc(9), mc(11),
+  mg(11), mg(12), mg(13), mg(14),
 ];
 const MEDIAS = SUITE.map(media);
 const GAP = 10; // le fin espace blanc entre deux images
