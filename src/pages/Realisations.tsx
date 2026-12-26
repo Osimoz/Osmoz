@@ -17,7 +17,7 @@ import { media, projet, type Tuile } from './realisations/projets';
 import { VarianteB } from './realisations/VarianteB';
 
 // Le bouton fixe ne recouvre jamais un titre ou un lien de la page.
-const GUARD = '.ho.rea :is(.rzo h1,.rzo p,.rzi button,.ou2 a,.fn h2,.fn .k,.fn .pill), .ho-pied :is(a,p)';
+const GUARD = '.ho.rea :is(.rzo h1,.rzo p,.rzi button,.rzb-g :is(h1,p,button),.rzb-f button,.ou2 a,.fn h2,.fn .k,.fn .pill), .ho-pied :is(a,p)';
 
 /**
  * « Réalisations » : la vitrine des projets accueillis dans nos lieux.
@@ -56,13 +56,15 @@ export default function Realisations() {
     <>
       <SEO route="realisations" />
       <div className={`ho rea v${variante}`} ref={page}>
-        <section className="rzo">
-          <h1 className="t">{t.nav.realisations}</h1>
-          <div>
-            <p className="k">{r.kicker}</p>
-            <p className="in">{r.intro}</p>
-          </div>
-        </section>
+        {variante === 'a' && (
+          <section className="rzo">
+            <h1 className="t">{t.nav.realisations}</h1>
+            <div>
+              <p className="k">{r.kicker}</p>
+              <p className="in">{r.intro}</p>
+            </div>
+          </section>
+        )}
 
         {variante === 'a' ? <Mur ouvrir={ouvrir} /> : <VarianteB ouvrir={ouvrir} />}
 

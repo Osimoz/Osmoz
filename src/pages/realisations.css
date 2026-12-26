@@ -81,3 +81,44 @@
   .ho.rea .vis .scn img[width="1600"]{max-width:min(1600px,100vw)}
 }
 @media (prefers-reduced-motion:reduce){.ho.rea .rzt{opacity:1;transform:none;transition:none}.ho.rea .rzf,.ho.rea .rzn{transition:none}.ho.rea .rzo>*{animation:none}}
+
+/* ── Variante B (?v=b) : la colonne d'images, comme sur « Qui sommes-nous ? » (classes rzb-) ──
+   Ordinateur : une scène qui reste à l'écran ; à gauche le titre fixe et le nom du projet en cours, à droite la
+   colonne dessinée dans le canevas (du bord haut au bord bas). --cw : largeur de la colonne, jamais plus large que
+   les plus petites images (photos MCM : 586 px). */
+.ho.rea.vb{background:#fff}
+.ho.rea .rzc{--cw:min(30vw,58vh,560px);position:relative}
+.ho.rea .rzb-s{display:none}
+.ho.rea .rzb-ok .rzb-s{display:grid;grid-template-columns:48% 52%;position:sticky;top:0;height:100vh}
+.ho.rea .rzb-ok .rzb-f{display:none}
+.ho.rea .rzb-g{padding:max(17vh,120px) 2vw 0 var(--m);display:flex;flex-direction:column;align-items:flex-start}
+.ho.rea .rzc h1{font-size:min(7vw,14vh);line-height:.96;letter-spacing:-.04em;margin-top:2.2vh}
+.ho.rea .rzb-p{margin-top:auto;padding-bottom:max(14vh,110px);animation:rzbin .5s cubic-bezier(.2,.7,.2,1) both}
+.ho.rea .rzb-n{font-size:var(--big);line-height:1.08;color:var(--accent)}
+.ho.rea .rzb-l{margin-top:.7em;font-size:var(--txt);color:var(--navy)}
+.ho.rea .rzb-c{margin-top:.5em;max-width:30em;font-size:calc(var(--txt) * .82);line-height:1.5;color:var(--taupe-dark)}
+.ho.rea .rzb-p .pill{margin-top:1.6em}
+@keyframes rzbin{from{opacity:0;transform:translateY(10px)}}
+.ho.rea .rzb-d{position:relative;overflow:hidden}
+.ho.rea .rzb-gl{position:absolute;inset:0;width:100%;height:100%}
+.ho.rea .rzb-w{position:absolute;left:0;top:0;width:var(--cw);height:0}
+/* Sans la scène : titre puis images l'une sous l'autre, à leur format, jamais plus larges que leur taille réelle. */
+.ho.rea .rzc:not(.rzb-ok) .rzb-s{display:block}
+.ho.rea .rzc:not(.rzb-ok) .rzb-d{display:none}
+.ho.rea .rzc:not(.rzb-ok) .rzb-g{padding:max(21vh,150px) var(--m) 40px}
+.ho.rea .rzc:not(.rzb-ok) .rzb-p{display:none}
+.ho.rea .rzb-f{list-style:none;margin:0 auto;padding:0 var(--m) 12vh;width:min(100%,46vw + 2 * var(--m));display:flex;flex-direction:column;align-items:center;gap:10px}
+.ho.rea .rzb-f li{width:100%}
+.ho.rea .rzb-f button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.ho.rea .rzb-f img{display:block;width:100%;height:auto}
+.ho.rea .rzb-e{display:flex;flex-direction:column;gap:.3em;margin:46px 0 16px}
+.ho.rea .rzb-f li:first-child .rzb-e{margin-top:0}
+.ho.rea .rzb-e b{font-size:var(--big);font-weight:500;line-height:1.1;color:var(--accent)}
+.ho.rea .rzb-e span{font-size:var(--txt);color:var(--navy)}
+@media (max-width:760px){
+  .ho.rea .rzc:not(.rzb-ok) .rzb-g{padding:132px 4vw 26px}
+  .ho.rea .rzc h1{font-size:var(--hero);letter-spacing:normal;line-height:1.05}
+  .ho.rea .rzb-f{width:100%;padding:0 4vw 80px;gap:5px}
+  .ho.rea .rzb-e{margin:34px 0 12px}
+}
+@media (prefers-reduced-motion:reduce){.ho.rea .rzb-p{animation:none}}
