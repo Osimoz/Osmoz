@@ -95,13 +95,13 @@ function useColonne(scene: React.RefObject<HTMLElement>, key: string) {
         const d = y / H;
         el.style.visibility = 'visible';
         el.style.opacity = opacity.toFixed(3);
-        el.style.transform = `translate3d(-50%,calc(-50% + ${y.toFixed(1)}px),${(-d * d * curv * 240).toFixed(1)}px) rotateX(${(-d * curv * 34).toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        el.style.transform = `translate3d(-50%,calc(-50% + ${y.toFixed(1)}px),${(-d * d * curv * 190).toFixed(1)}px) rotateX(${(-d * curv * 25).toFixed(2)}deg) scale(${scale.toFixed(4)})`;
       };
       items.forEach((el, i) => {
         const n = i + N * Math.round((off / step - i) / N);
         place(el, n * step - off, 1, n >= land ? 0 : 1 - g);
       });
-      const big = ed.dataset.big ? Number(ed.dataset.big) : 1.45;
+      const big = 1 / 0.72; // rapport entre --fw et --iw (quisommesnous.css)
       place(ed, land * step - off, 1 + g * (big - 1), 1);
       cap.style.opacity = g.toFixed(3);
     };

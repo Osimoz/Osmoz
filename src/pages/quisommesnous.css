@@ -1,7 +1,7 @@
 /* Page « Qui sommes-nous ? » (tout sous .ho.qsn, classes en q-).
    Ordinateur : à gauche le titre, qui reste en place pendant l'ouverture, puis le texte ; à droite, une scène qui reste
    à l'écran sur toute la hauteur de la page : la colonne de photos, puis la photo d'Edouard. */
-.ho.qsn{--lin:#f4f1ed;--m:4.4vw;--fw:min(52vh,36vw);--iw:calc(var(--fw) * .69);background:var(--lin)}
+.ho.qsn{--lin:#f4f1ed;--m:4.4vw;--fw:min(54vh,37vw);--iw:calc(var(--fw) * .72);background:var(--lin)}
 .ho.qsn .q-w{display:grid;grid-template-columns:1fr 1fr}
 .ho.qsn .q-ti{height:330vh}
 .ho.qsn .q-st{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 2vw 0 var(--m)}
@@ -10,13 +10,13 @@
 .ho.qsn .q-tx>p{font-size:clamp(18px,1.5vw,25px);line-height:1.5;color:var(--navy);margin-bottom:11vh;text-wrap:pretty}
 .ho.qsn .q-tx .q-fin{font-size:var(--big);line-height:1.12;margin:16vh 0 8vh}
 .ho.qsn .q-fin span{display:block}.ho.qsn .q-fin span+span{color:var(--accent)}
-.ho.qsn .q-d{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1500px}
+.ho.qsn .q-d{position:sticky;top:0;align-self:start;height:100vh;overflow:hidden;perspective:1500px}
 .ho.qsn .q-cy{position:absolute;inset:0;transform-style:preserve-3d}
 .ho.qsn .q-cy>img,.ho.qsn .q-ed{position:absolute;left:50%;top:50%;width:var(--iw);height:auto;visibility:hidden;will-change:transform,opacity;backface-visibility:hidden}
 .ho.qsn .q-cy>.q-bis{display:none}
 .ho.qsn .q-ed{margin:0;transform-origin:50% 50%}
 .ho.qsn .q-ed img{display:block;width:100%;height:auto}
-.ho.qsn .q-ed figcaption{position:absolute;left:0;top:100%;padding-top:.9em;font-size:calc(var(--tiny) * .69);white-space:nowrap;color:var(--taupe-dark);opacity:0}
+.ho.qsn .q-ed figcaption{position:absolute;left:0;top:100%;padding-top:.9em;font-size:calc(var(--tiny) * .72);white-space:nowrap;color:var(--taupe-dark);opacity:0}
 .ho.qsn .fn{background:#fff}
 .ho.ho.qsn .cta.away{opacity:0;pointer-events:none}
 
@@ -24,7 +24,7 @@
 @media (prefers-reduced-motion:reduce) and (min-width:761px){
   .ho.qsn .q-w{display:flex;flex-direction:column}.ho.qsn .q-g{display:contents}
   .ho.qsn .q-ti{height:auto;order:1;padding:150px var(--m) 60px}.ho.qsn .q-st{position:static;height:auto;padding:0}
-  .ho.qsn .q-d{order:2;position:static;height:auto;overflow:visible;perspective:none;padding:0 var(--m)}
+  .ho.qsn .q-d{order:2;position:static;height:auto;overflow:visible;perspective:none;padding:0 var(--m);width:100%;min-width:0}
   .ho.qsn .q-cy{position:static;display:grid;grid-template-columns:repeat(6,1fr);gap:1vw}
   .ho.qsn .q-cy>img,.ho.qsn .q-ed{position:static;width:100%;visibility:visible}
   .ho.qsn .q-ed{width:min(46vh,34vw);margin:9vh auto 0}.ho.qsn .q-ed figcaption{position:static;opacity:1;font-size:var(--tiny)}
@@ -37,7 +37,7 @@
   .ho.qsn .q-w{display:flex;flex-direction:column}.ho.qsn .q-g{display:contents}
   .ho.qsn .q-ti{height:auto;order:1;padding:118px 5vw 30px}.ho.qsn .q-st{position:static;height:auto;padding:0}
   .ho.qsn h1{font-size:clamp(46px,14.5vw,64px);margin-top:12px}
-  .ho.qsn .q-d{order:2;position:static;height:auto;overflow:visible;perspective:none}
+  .ho.qsn .q-d{order:2;position:static;height:auto;overflow:visible;perspective:none;width:100%;min-width:0}
   .ho.qsn .q-cy{position:static;display:flex;gap:10px;padding:0 5vw;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;transform-style:flat}.ho.qsn .q-cy::-webkit-scrollbar{display:none}
   .ho.qsn .q-cy>img,.ho.qsn .q-cy>.q-bis{position:static;display:block;flex:0 0 62vw;width:62vw;visibility:visible}
   .ho.qsn .q-ed{position:static;visibility:visible;width:90vw;margin:56px auto 0}
