@@ -31,7 +31,7 @@
   .ho.qsn .q-gl{display:none!important}
   .ho.qsn .q-ti{height:auto;order:1;padding:150px var(--m) 60px}.ho.qsn .q-st{position:static;height:auto;padding:0}
   .ho.qsn .q-d{order:2;position:static;height:auto;overflow:visible;perspective:none;padding:0 var(--m);width:100%;min-width:0}
-  .ho.qsn .q-cy{position:static;display:grid;grid-template-columns:repeat(5,1fr);gap:1vw}
+  .ho.qsn .q-cy{position:static;display:grid;grid-template-columns:repeat(6,1fr);gap:1vw}
   .ho.qsn .q-cy>img,.ho.qsn .q-ed{position:static;width:100%;visibility:visible}
   .ho.qsn .q-ed{width:min(46vh,34vw);margin:9vh auto 0}.ho.qsn .q-ed figcaption{position:static;opacity:1;font-size:var(--tiny)}
   .ho.qsn .q-tx{order:3;padding:9vh var(--m) 16vh;margin:0 auto}.ho.qsn .q-tx>p{margin-bottom:5vh}

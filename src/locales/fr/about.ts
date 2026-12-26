@@ -8,15 +8,11 @@ export const about = {
   // Une description par photo de la colonne, dans l'ordre de PHOTOS (QuiSommesNous.tsx).
   alts: [
     "Deux collaboratrices sur un canapé du Duplex Haussmannien",
-    "Le salon et la cuisine du Loft",
-    "La cuisine de Bonne Nouvelle",
     "Une équipe au travail autour d'une grande table",
-    "La Place, sous ses poutres anciennes",
-    "Table dressée pour un dîner au Duplex Haussmannien",
     "Trois personnes devant un ordinateur, au Duplex Haussmannien",
-    "Le salon du Duplex Haussmannien et son escalier",
+    "Table dressée sous l'escalier du Duplex Haussmannien",
+    "La cuisine de Bonne Nouvelle",
     "Le salon du Penthouse",
-    "Le salon de Bonne Nouvelle, vu depuis la porte",
   ],
   edouardAlt: "Edouard, fondateur d'OSMOZ, assis dans le salon du Duplex Haussmannien",
   // Le texte d'Emma, mot pour mot (2026-12-26) : ne pas le réécrire.

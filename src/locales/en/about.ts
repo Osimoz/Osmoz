@@ -8,15 +8,11 @@ export const about: AboutDictionary = {
   // Une description par photo de la colonne, dans l'ordre de PHOTOS (QuiSommesNous.tsx).
   alts: [
     "Two colleagues on a sofa at Le Duplex Haussmannien",
-    "The living room and kitchen of Le Loft",
-    "The kitchen at Bonne Nouvelle",
     "A team at work around a large table",
-    "La Place, under its old beams",
-    "Table laid for dinner at Le Duplex Haussmannien",
     "Three people around a laptop at Le Duplex Haussmannien",
-    "The living room of Le Duplex Haussmannien and its staircase",
+    "Table laid under the staircase at Le Duplex Haussmannien",
+    "The kitchen at Bonne Nouvelle",
     "The living room of Le Penthouse",
-    "The living room at Bonne Nouvelle, seen from the door",
   ],
   edouardAlt: "Edouard, founder of OSMOZ, sitting in the living room of Le Duplex Haussmannien",
   // Translation of Emma's French text (to be validated by her).

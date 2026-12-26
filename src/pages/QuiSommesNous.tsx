@@ -13,8 +13,8 @@ import type { LieuPhoto } from './lieux/photos';
 import { Pic } from './lieux/Pic';
 import { usePage } from './lieux/usePage';
 
-// La colonne, en alternant des personnes et des lieux (les trois derniers recadrages viennent des photos d'ouverture des fiches).
-const PHOTOS: readonly LieuPhoto[] = ['qs-1', 'qs-loft', 'qs-5', 'qs-2', 'qs-place', 'qs-4', 'qs-3', 'qs-duplex', 'qs-6', 'bn-salon-porte'];
+// Les six photos d'Emma, dans son ordre (2026-12-26) : ne pas en ajouter sans les lui montrer avant.
+const PHOTOS: readonly LieuPhoto[] = ['qs-1', 'qs-2', 'qs-3', 'qs-4', 'qs-5', 'qs-6'];
 
 // Les noms des lieux, dans le texte, renvoient vers leurs fiches (le plus long d'abord).
 const FICHES: readonly [string, string][] = [

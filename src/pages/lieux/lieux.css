@@ -33,7 +33,8 @@
 @keyframes monte{from{opacity:0;transform:translateY(26px)}}
 /* Une seule ligne : trois filtres de même largeur à gauche, compteur et flèches à droite */
 .ho .cat{--o:1;position:relative;overflow-x:clip;padding-top:2vh}
-.ho .outils{position:sticky;top:max(7.8vh,52px);z-index:3;background:#fff;padding-block:10px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding-inline:var(--m);opacity:var(--o)}
+/* z-index au-dessus de la fiche survolée (3) : pendant le défilement, les fiches passent sous la ligne des filtres */
+.ho .outils{position:sticky;top:max(7.8vh,52px);z-index:6;background:#fff;padding-block:10px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding-inline:var(--m);opacity:var(--o)}
 .ho .cat:not(.vu) .outils{pointer-events:none}
 .ho .fil{display:flex;align-items:flex-end;gap:clamp(20px,2.2vw,40px);min-width:0}
 .ho .fil label{position:relative;flex:none;width:clamp(150px,15.5vw,250px);font-size:13px;line-height:16px;color:var(--taupe-dark);border-bottom:1px solid var(--trait);transition:border-color .3s}
