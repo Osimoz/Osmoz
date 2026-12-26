@@ -274,6 +274,9 @@ export const LIEUX = {
   'qs-loft': { w: 1067, h: 1600, widths: [480, 800, 1067] },
   'qs-place': { w: 1067, h: 1601, widths: [480, 800, 1067] },
   'qs-duplex': { w: 1066, h: 1599, widths: [480, 800, 1066] },
+  'rz-paul': { w: 1572, h: 878, widths: [480, 960, 1572] },
+  'rz-judor': { w: 600, h: 332, widths: [480, 600] },
+  'rz-mcm-film': { w: 960, h: 760, widths: [480, 960] },
 } as const;
 
 export type LieuPhoto = keyof typeof LIEUX;

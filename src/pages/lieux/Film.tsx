@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocale } from '../../i18n/context';
 
-export interface FilmData { src: string; poster: string; title: string; credit: string; link: { label: string; url: string } }
+export interface FilmData { src: string; poster: string; title: string; credit: string; link?: { label: string; url: string } }
 
 /** Le symbole « lecture » posé sur un visuel qui ouvre un film. */
 export const Lecture = () => (
@@ -41,7 +41,7 @@ export function Film({ film, onClose }: { film: FilmData; onClose: () => void })
       <div className="scn" onClick={(e) => e.target === e.currentTarget && onClose()}>
         <video src={film.src} poster={film.poster} controls autoPlay muted playsInline preload="auto" />
       </div>
-      <p className="leg"><span>{film.credit}</span><a href={film.link.url} target="_blank" rel="noopener noreferrer">{film.link.label}</a></p>
+      <p className="leg"><span>{film.credit}</span>{film.link && <a href={film.link.url} target="_blank" rel="noopener noreferrer">{film.link.label}</a>}</p>
       <button type="button" className="x" aria-label={t.shared.gallery.close} onClick={onClose}>
         <svg viewBox="0 0 14 14" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13" /></svg>
       </button>
