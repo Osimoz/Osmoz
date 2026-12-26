@@ -278,6 +278,7 @@ export const LIEUX = {
   'qh-4': { w: 1920, h: 1200, widths: [1280, 1920] },
   'qh-5': { w: 1920, h: 1200, widths: [1280, 1920] },
   'qh-6': { w: 1920, h: 1200, widths: [1280, 1920] },
+  'qh-e': { w: 1920, h: 1200, widths: [1280, 1920] },
 } as const;
 
 export type LieuPhoto = keyof typeof LIEUX;

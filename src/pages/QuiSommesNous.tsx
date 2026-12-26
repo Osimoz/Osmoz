@@ -196,9 +196,9 @@ function useColonne(scene: React.RefObject<HTMLElement>, key: string) {
   }, [scene, key]);
 }
 
-/** Deux versions à comparer : la colonne de photos (par défaut) et, avec ?v=2, l'histoire racontée photo par photo. */
+/** La page : l'histoire racontée photo par photo (version choisie par Emma le 2026-12-26). L'ancienne colonne de photos reste visible avec ?v=1. */
 export default function QuiSommesNous() {
-  return useSearchParams()[0].get('v') === '2' ? <Histoire /> : <Colonne1 />;
+  return useSearchParams()[0].get('v') === '1' ? <Colonne1 /> : <Histoire />;
 }
 
 function Colonne1() {

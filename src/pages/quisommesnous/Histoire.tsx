@@ -19,17 +19,18 @@ import { FICHES, NOMS } from '../QuiSommesNous';
  * le précédent. Le défilement est natif : sa position est seulement lue.
  *
  * Neuf étapes : l'ouverture (le titre), les sept paragraphes, la fin (les deux dernières phrases).
- * Fond de chaque étape : une des six photos d'Emma (1 à 6, son ordre), ou « E » pour Edouard.
- *   ouverture : 1 (canapé) · § 1 : 2 (l'équipe à table) · § 2 : 3 (devant l'ordinateur) · § 3 et 4 : Edouard
- *   § 5 : 6 (Penthouse) · § 6 : 5 (Bonne Nouvelle) · § 7 : 4 (table dressée) · fin : 1
- * Edouard : sur ordinateur, son portrait entier sur le côté, sans voile, sur fond bleu nuit ; sur téléphone,
- * sa photo en fond plein écran, le texte posé en bas pour laisser voir son visage.
+ * Uniquement des photos en fond plein écran, avec le voile et le texte par-dessus (choix d'Emma, 2026-12-26) :
+ * Edouard d'abord (ouverture et § 1), puis ses six photos dans son ordre (§ 2 à § 7) ; la fin reste sur la dernière.
+ * Edouard est à droite de sa photo : le texte de ces deux étapes est plus étroit pour ne jamais toucher son visage.
  */
-const FONDS = [1, 2, 3, 'E', 'E', 6, 5, 4, 1] as const;
+type Fond = 'e' | 1 | 2 | 3 | 4 | 5 | 6;
+/** Les fonds, empilés dans cet ordre, et l'étape où chacun arrive. */
+const COUCHES: readonly (readonly [Fond, number])[] = [['e', 0], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7]];
+const FONDS: readonly Fond[] = ['e', 'e', 1, 2, 3, 4, 5, 6, 6];
 /** Cadrage du fond sur ordinateur (les recadrages gardent les visages ; on cale le haut quand ils en sont proches). */
-const CADRE: Record<number, string> = { 1: '50% 0%', 2: '50% 30%', 3: '50% 0%', 4: '50% 50%', 5: '50% 50%', 6: '50% 60%' };
+const CADRE: Record<Fond, string> = { e: '50% 30%', 1: '50% 0%', 2: '50% 30%', 3: '50% 0%', 4: '50% 50%', 5: '50% 50%', 6: '50% 60%' };
 /** Cadrage du fond sur téléphone (photos verticales d'origine). */
-const CADRE_TEL: Record<number, string> = { 1: '50% 50%', 2: '78% 50%', 3: '62% 50%', 4: '50% 50%', 5: '50% 50%', 6: '55% 50%' };
+const CADRE_TEL: Record<Fond, string> = { e: '44% 50%', 1: '50% 50%', 2: '78% 50%', 3: '62% 50%', 4: '50% 50%', 5: '50% 50%', 6: '55% 50%' };
 const N = FONDS.length;
 const TR = 0.55; // part d'une étape pendant laquelle le fondu se fait (comme sur l'accueil)
 const TENUE = 0.5; // la dernière étape reste en place encore une demi-étape avant que la page reparte
@@ -53,20 +54,10 @@ const useMedia = (query: string) => useSyncExternalStore(
   () => false,
 );
 
-/** Tous les fonds sont chargés dès l'arrivée (le premier d'abord) : aucun ne manque au moment de son fondu. */
-/** Le fond d'une étape : la photo en large sur ordinateur, la photo verticale d'origine sur téléphone. */
-function Fond({ f, first }: { f: (typeof FONDS)[number]; first: boolean }) {
-  if (f === 'E') {
-    // Ordinateur : fond bleu nuit uni (le portrait est à côté). Téléphone : sa photo en fond.
-    return (
-      <picture className="qh-e">
-        <source media="(max-width:760px)" srcSet={srcset('qs-edouard')} sizes="100vw" />
-        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async" fetchPriority="low" />
-      </picture>
-    );
-  }
+/** Le fond : la photo en large sur ordinateur, la photo verticale d'origine sur téléphone. Tous sont chargés dès l'arrivée. */
+function Fond({ f, first }: { f: Fond; first: boolean }) {
   const large = `qh-${f}` as LieuPhoto;
-  const haut = `qs-${f}` as LieuPhoto;
+  const haut = (f === 'e' ? 'qs-edouard' : `qs-${f}`) as LieuPhoto;
   return (
     <picture style={{ '--qh-o': CADRE[f], '--qh-ot': CADRE_TEL[f] } as React.CSSProperties}>
       <source media="(max-width:760px)" srcSet={srcset(haut)} sizes="100vw" />
@@ -90,58 +81,77 @@ export function Histoire() {
     const stage = root.querySelector<HTMLElement>('.qh-s')!;
     const fonds = [...root.querySelectorAll<HTMLElement>('.qh-f > *')];
     const textes = [...root.querySelectorAll<HTMLElement>('.qh-t')];
-    const portrait = root.querySelector<HTMLElement>('.qh-p')!;
-    const num = root.querySelector<HTMLElement>('.qh-n')!;
+    // Fluidité : chaque photo est décodée dès son chargement, bien avant son fondu (pas de saccade ni d'écran vide
+    // au changement) ; le défilement est seulement lu ; on n'écrit un style que lorsqu'il change vraiment ; seules
+    // l'opacité et une petite translation du texte bougent (tout se passe sur la carte graphique, sans recalcul de page).
+    for (const im of root.querySelectorAll<HTMLImageElement>('.qh-f img')) {
+      const pret = () => { im.decode?.().catch(() => {}); };
+      if (im.complete) pret();
+      else im.addEventListener('load', pret, { once: true });
+    }
+    const vu: Record<string, string> = {};
+    const pose = (el: HTMLElement, cle: string, prop: 'opacity' | 'transform' | 'visibility', v: string) => {
+      if (vu[cle] === v) return;
+      vu[cle] = v;
+      el.style[prop] = v;
+    };
     let raf = 0;
-    let vu = -1;
+    let H = 0;
+    let haut = 0;
+    let top = 0;
+    const mesure = () => {
+      H = stage.offsetHeight;
+      haut = root.offsetHeight;
+      top = root.getBoundingClientRect().top + window.scrollY;
+    };
     const paint = () => {
       raf = 0;
-      const H = stage.offsetHeight;
-      const box = root.getBoundingClientRect();
-      if (box.bottom < -H || box.top > 2 * H) return;
+      const y = window.scrollY - top;
+      if (y < -2 * H || y > haut + H) return;
       // Une étape = la même longueur de défilement pour chacune (réglée par la hauteur de la section, en CSS).
-      const pas = (box.height - H) / (N - 1 + TENUE);
-      const pos = -box.top / pas;
+      const pas = (haut - H) / (N - 1 + TENUE);
+      const pos = y / pas;
       // Poids de l'étape k : 0 avant, 1 une fois en place ; le passage est centré sur le changement d'étape.
       const trv = (k: number) => (k < 1 ? 1 : k >= N ? 0 : smooth((pos - k) / TR + 0.5));
-      let actif = 0;
+      // Les fonds sont empilés : chacun apparaît par-dessus le précédent, et se retire une fois recouvert.
+      COUCHES.forEach(([, debut], j) => {
+        const suivant = j + 1 < COUCHES.length ? trv(COUCHES[j + 1][1]) : 0;
+        const o = smooth((suivant - 0.2) / 0.7) >= 0.999 ? 0 : smooth((trv(debut) - 0.2) / 0.7);
+        pose(fonds[j], `fo${j}`, 'opacity', o.toFixed(3));
+        pose(fonds[j], `fv${j}`, 'visibility', o > 0 ? 'visible' : 'hidden');
+      });
       for (let k = 0; k < N; k++) {
         const c = trv(k);
         const n = trv(k + 1);
-        // Les fonds sont empilés : chacun apparaît par-dessus le précédent, et se retire une fois recouvert.
-        const o = n >= 0.999 ? 0 : smooth((c - 0.2) / 0.7);
-        fonds[k].style.opacity = o.toFixed(3);
-        fonds[k].style.visibility = o > 0 ? 'visible' : 'hidden';
-        // La photo avance très lentement pendant qu'elle est à l'écran.
-        fonds[k].style.transform = o > 0 ? `scale(${(1.07 - 0.07 * clamp((pos - k + 1) / 2)).toFixed(4)})` : '';
         // Le texte s'allume une fois sa photo arrivée, s'éteint dès que la suivante s'annonce.
         const q = clamp((c - 0.6) / 0.35) * (1 - clamp((n - 0.08) / 0.32));
-        textes[k].style.opacity = q.toFixed(3);
-        textes[k].style.transform = `translate3d(0,${((1 - clamp((c - 0.6) / 0.35)) * 22 - clamp((n - 0.08) / 0.32) * 14).toFixed(1)}px,0)`;
-        textes[k].classList.toggle('qh-on', q > 0.02);
-        if (q > 0.5) actif = k;
+        pose(textes[k], `to${k}`, 'opacity', q.toFixed(3));
+        pose(textes[k], `tt${k}`, 'transform', `translate3d(0,${((1 - clamp((c - 0.6) / 0.35)) * 22 - clamp((n - 0.08) / 0.32) * 14).toFixed(1)}px,0)`);
+        const on = q > 0.02 ? '1' : '';
+        if (vu[`tc${k}`] !== on) {
+          vu[`tc${k}`] = on;
+          textes[k].classList.toggle('qh-on', !!on);
+        }
       }
-      // Le portrait d'Edouard (ordinateur) reste pendant les deux paragraphes qui parlent de lui (étapes 3 et 4).
-      const e = smooth((trv(3) - 0.2) / 0.7) * (1 - smooth((trv(5) - 0.08) / 0.5));
-      portrait.style.opacity = e.toFixed(3);
-      portrait.style.visibility = e > 0 ? 'visible' : 'hidden';
-      portrait.style.transform = `translate3d(0,calc(-50% + ${((1 - smooth((trv(3) - 0.2) / 0.7)) * 26).toFixed(1)}px),0)`;
-      if (actif !== vu) {
-        vu = actif;
-        num.textContent = `${String(actif + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
-      }
-      root.style.setProperty('--qh-pos', pos.toFixed(3)); // lu par les contrôles automatiques
+      root.dataset.pos = pos.toFixed(2); // lu par les contrôles automatiques
     };
     const ask = () => {
       raf ||= requestAnimationFrame(paint);
     };
+    const taille = () => {
+      mesure();
+      ask();
+    };
+    mesure();
     paint();
     window.addEventListener('scroll', ask, { passive: true });
-    window.addEventListener('resize', ask);
+    window.addEventListener('resize', taille);
+    window.addEventListener('load', taille);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', ask);
-      window.removeEventListener('resize', ask);
+      window.removeEventListener('resize', taille);
+      window.removeEventListener('load', taille);
     };
   }, [still, lang]);
 
@@ -163,14 +173,7 @@ export function Histoire() {
       <Link className="pill w big qh-c" to={p('/spaces')}>{a.cta}<Arrow /></Link>
     </>,
   ];
-  const sorte = (k: number) => `${k === 0 ? ' qh-0' : k === N - 1 ? ' qh-z' : ''}${FONDS[k] === 'E' ? ' qh-ed' : ''}`;
-  const portrait = (
-    <>
-      <img srcSet={srcset('qs-edouard')} src="/images/lieux/qs-edouard-800.webp" sizes="(max-width:760px) 1px, 40vw" width={LIEUX['qs-edouard'].w} height={LIEUX['qs-edouard'].h} alt={a.edouardAlt} decoding="async" loading="lazy" />
-      <figcaption>{a.caption}</figcaption>
-    </>
-  );
-
+  const sorte = (k: number) => `${k === 0 ? ' qh-0' : k === N - 1 ? ' qh-z' : ''}${FONDS[k] === 'e' ? ' qh-ed' : ''}`;
   return (
     <>
       <SEO route="about" />
@@ -182,7 +185,6 @@ export function Histoire() {
               <div className={`qh-b${sorte(k)}`} key={k}>
                 <div className="qh-f"><Fond f={FONDS[k]} first={k === 0} /></div>
                 <div className="qh-v" />
-                {FONDS[k] === 'E' && <figure className="qh-p">{portrait}</figure>}
                 <div className="qh-t">{x}</div>
               </div>
             ))}
@@ -190,11 +192,9 @@ export function Histoire() {
         ) : (
           <section className="qh-w dsec" ref={scene}>
             <div className="qh-s">
-              <div className="qh-f">{FONDS.map((f, k) => <Fond f={f} first={k === 0} key={k} />)}</div>
+              <div className="qh-f">{COUCHES.map(([f], j) => <Fond f={f} first={j === 0} key={f} />)}</div>
               <div className="qh-v" />
-              <figure className="qh-p">{portrait}</figure>
               {etapes.map((x, k) => <div className={`qh-t${sorte(k)}`} key={k}>{x}</div>)}
-              <p className="qh-n" aria-hidden="true">01 / 09</p>
             </div>
           </section>
         )}
