@@ -4,7 +4,6 @@ import { Helmet } from 'react-helmet-async';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
 import { Arrow, Photo } from './home/Photo';
-import { Pic } from './lieux/Pic';
 import { MOMENTS } from './home/moments';
 import { framing, frameSizes, type Size } from './home/mosaic';
 import { PhoneHero } from './home/PhoneHero';
@@ -195,9 +194,7 @@ export default function HomeV2() {
             return (
               <article className={i % 2 ? 'vr r' : 'vr'} key={space.key}>
                 <Link to={p(space.link)} className="fr clipin" aria-label={s.title}>
-                  {space.lieu
-                    ? <Pic name={space.photo} sizes={space.sizes} loading="lazy" alt={s.alt} data-par=".09" />
-                    : <Photo name={space.photo} sizes={space.sizes} loading="lazy" alt={s.alt} data-par=".09" />}
+                  <Photo name={space.photo} sizes={space.sizes} loading="lazy" alt={s.alt} data-par=".09" />
                 </Link>
                 <div className="tx rv">
                   <h3 className="t">
@@ -209,9 +206,7 @@ export default function HomeV2() {
                   <ul className="pl">{s.pills.map((pill) => <li key={pill}>{pill}</li>)}</ul>
                   <Link className="more ul" to={p(space.link)}>{h.spacesSection.view}<Arrow /></Link>
                 </div>
-                {space.lieu
-                  ? <Pic name={space.small} className={phone ? 'sm clipin' : 'sm'} sizes="(max-width:760px) 58vw, 27vw" loading="lazy" data-par="-.22" />
-                  : <Photo name={space.small} className={phone ? 'sm clipin' : 'sm'} sizes="(max-width:760px) 58vw, 27vw" loading="lazy" data-par="-.22" />}
+                <Photo name={space.small} className={phone ? 'sm clipin' : 'sm'} sizes="(max-width:760px) 58vw, 27vw" loading="lazy" data-par="-.22" />
               </article>
             );
           })}
