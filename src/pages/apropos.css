@@ -98,7 +98,7 @@
 .ho.art .ald{color:var(--accent)}
 .ho.art .alc h3{font-size:clamp(20px,1.75vw,29px);line-height:1.16;margin:3.4vh 0 2.4vh;text-wrap:balance}
 .ho.art .ale{color:var(--navy)}
-.ho.art .alx{margin-top:1.6vh;font-size:clamp(14px,1.02vw,17px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}   /* l'extrait, long et proche du résumé : quatre lignes visibles, texte complet dans la page */
+.ho.art .alx{margin-top:1.6vh;font-size:clamp(14px,1.02vw,17px);}
 .ho.art .alc .pill{margin-top:auto}.ho.art .alx{margin-bottom:2vh}.ho.art .ale:has(+.alx:empty){margin-bottom:2vh}
 .ho.art .alc .txt2:empty{display:none}
 .ho.art .alw{min-height:320px;background:var(--lin);animation:edt-pulse 1.6s ease-in-out infinite}
@@ -143,7 +143,7 @@
   .ho.art .enl{padding:60px 5vw}.ho.art .enl form>p{font-size:14px}.ho.art .enl h2{font-size:28px}
   .ho.art .al{padding:64px 5vw}.ho.art .alh{margin-bottom:36px}.ho.art .alh h2{font-size:clamp(27px,7.6vw,34px);margin-top:12px}
   .ho.art .alg{display:block}.ho.art .alc{padding:18px 0 44px}
-  .ho.art .alc h3{font-size:24px;margin:20px 0 14px}.ho.art .alx{font-size:16px;margin-top:10px}.ho.art .alx{-webkit-line-clamp:3;margin-bottom:8px}
+  .ho.art .alc h3{font-size:24px;margin:20px 0 14px}.ho.art .alx{font-size:16px;margin-top:10px}.ho.art .alx{margin-bottom:8px}
   .ho.art .ac{padding:72px 5vw}.ho.art .ac h2{font-size:clamp(27px,7.6vw,34px);margin-top:12px}
 }
 @media (prefers-reduced-motion:reduce){.ho.edt *{animation:none!important}}
