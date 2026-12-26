@@ -13,6 +13,7 @@ export const realisations = {
     hube: { name: 'Hube Magazine', where: 'Le Penthouse · Shooting', credit: '', text: '' },
     paul: { name: '« Paul », série Prime Video', where: 'Le Duplex · Tournage', credit: '', text: '' },
   },
+  venue: 'Voir le lieu',
   venues: 'Les lieux de ces projets',
   link: 'Voir les réalisations',
 };

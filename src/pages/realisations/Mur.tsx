@@ -1,8 +1,10 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { Link } from 'react-router';
 import { useLocale } from '../../i18n/context';
+import { Arrow } from '../home/Photo';
 import { Lecture } from '../lieux/Film';
 import { Pic } from '../lieux/Pic';
-import { MUR, largeurs, media, type Media, type VarianteProps } from './projets';
+import { SECTIONS, media, projet, type Media, type VarianteProps } from './projets';
 
 const useMedia = (query: string) => useSyncExternalStore(
   (cb) => {
@@ -13,11 +15,6 @@ const useMedia = (query: string) => useSyncExternalStore(
   () => window.matchMedia(query).matches,
   () => false,
 );
-
-/** Largeur maximale du mur : au-delà, une photo MCM dépasserait sa taille réelle. */
-const MAX = 1880;
-/** Vitesse de chaque colonne par rapport à la page (part du défilement). */
-const VITESSES = [0.07, -0.06, 0.025];
 
 /** Courte boucle muette : elle ne joue que lorsqu'elle est à l'écran. */
 function Boucle({ m, sizes }: { m: Media; sizes: string }) {
@@ -33,96 +30,79 @@ function Boucle({ m, sizes }: { m: Media; sizes: string }) {
     seen.observe(v);
     return () => seen.disconnect();
   }, [still]);
-  if (still) return <Pic name={m.name} sizes={sizes} alt="" loading="lazy" style={{ aspectRatio: `${m.w}/${m.h}` }} />;
-  return <video ref={ref} src={m.video} poster={`/images/lieux/${m.name}-${m.w}.webp`} width={m.w} height={m.h} style={{ aspectRatio: `${m.w}/${m.h}` }} loop muted playsInline preload="none" disablePictureInPicture />;
+  if (still) return <Pic name={m.name} sizes={sizes} alt="" loading="lazy" />;
+  return <video ref={ref} src={m.video} poster={`/images/lieux/${m.name}-${m.w}.webp`} width={m.w} height={m.h} loop muted playsInline preload="none" disablePictureInPicture />;
 }
 
+const VIGNETTES = '(max-width:760px) 48vw, (max-width:1100px) 32vw, min(24vw, 460px)';
+
 /**
- * Le mur d'images, un bloc par projet ; le nom du projet et le lieu sont écrits sur chaque image. Des colonnes collées, dont les largeurs sont calculées pour que
- * chaque bande soit un rectangle parfait sans recadrer aucune image. Les colonnes glissent à des
- * vitesses légèrement différentes au milieu de chaque bande et se réalignent à ses deux bouts :
- * les gouttières ne bougent jamais à l'écran. Le défilement est seulement lu.
+ * La page « Réalisations » d'après la maquette d'Emma.
+ * 1. La grille des projets : une tuile par projet, son nom et son lieu écrits dessus ; au clic on descend à sa section.
+ * 2. Une section par projet : en-tête (nom, lieu, crédit, lien vers le lieu) puis ses photos et vidéos en vignettes serrées.
+ *    Les vignettes sont recadrées (jamais déformées) ; au clic l'image s'ouvre en grand, entière, et on passe à la suivante.
  */
 export function Mur({ ouvrir }: VarianteProps) {
-  const { t } = useLocale();
+  const { t, p } = useLocale();
   const r = t.realisations;
-  const etroit = useMedia('(max-width:760px)');
-  const bandes = etroit ? MUR.etroit : MUR.large;
-  const mur = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const root = mur.current;
-    if (!root) return;
-    // Apparition douce de chaque image à son entrée à l'écran.
-    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('on');
-      seen.unobserve(e.target);
-    }), { threshold: 0.06 });
-    root.querySelectorAll('.rzt').forEach((el) => seen.observe(el));
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => seen.disconnect();
-    const rows = [...root.querySelectorAll<HTMLElement>('.rzb')].map((el) => ({ el, cols: [...el.children] as HTMLElement[] })).filter((x) => x.cols.length > 1);
-    let raf = 0;
-    const paint = () => {
-      raf = 0;
-      const H = window.innerHeight;
-      for (const { el, cols } of rows) {
-        const box = el.getBoundingClientRect();
-        if (box.bottom < -H || box.top > 2 * H) continue;
-        // Nul tant qu'un bout de la bande est à l'écran : le décalage n'est jamais visible aux jonctions.
-        const d = Math.min(Math.max(0, -box.top), Math.max(0, box.bottom - H));
-        for (const c of cols) c.style.transform = `translate3d(0,${(d * Number(c.dataset.v)).toFixed(1)}px,0)`;
-      }
-    };
-    const ask = () => {
-      raf ||= requestAnimationFrame(paint);
-    };
-    paint();
-    window.addEventListener('scroll', ask, { passive: true });
-    window.addEventListener('resize', ask);
-    return () => {
-      seen.disconnect();
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', ask);
-      window.removeEventListener('resize', ask);
-    };
-  }, [etroit]);
+  const aller = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    const el = document.getElementById(`projet-${id}`);
+    if (!el) return;
+    const doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: doux ? 'smooth' : 'auto', block: 'start' });
+    history.replaceState(null, '', `#projet-${id}`);
+  };
 
   return (
     <>
-      <div className="rzm" ref={mur} key={etroit ? 'e' : 'l'}>
-        {bandes.map((bande, bi) => {
-          const ws = largeurs(bande);
-          // Jamais plus large que ce que permet la plus petite image de la bande (taille réelle).
-          const cap = Math.floor(Math.min(MAX, ...bande.flatMap((col, ci) => col.map((tu) => media(tu).w / ws[ci].a))));
+      <nav className="rzg" aria-label={r.kicker}>
+        {SECTIONS.map(({ id, une, cadre }, i) => {
+          const x = r.projects[id];
+          const m = media(une);
           return (
-            <div className="rzb" key={bi} style={{ maxWidth: cap }}>
-              {bande.map((col, ci) => {
-                const { a, b } = ws[ci];
-                const sizes = `(max-width:760px) ${Math.ceil(a * 100)}vw, min(${Math.ceil(a * 100)}vw, ${Math.ceil(a * cap)}px)`;
-                return (
-                  <div className="rzc" key={ci} data-v={VITESSES[(ci + bi) % 3]} style={{ width: `calc(${(a * 100).toFixed(4)}% + ${b.toFixed(4)} * var(--g))` }}>
-                    {col.map((tu, ti) => {
-                      const m = media(tu);
-                      const x = r.projects[tu.p];
-                      const label = [x.name, x.where, m.film ? r.film : `${r.image} ${tu.k + 1}`].filter(Boolean).join(', ');
-                      return (
-                        <button type="button" className="rzt" key={`${tu.p}${tu.k}`} data-p={tu.p} aria-label={label} onClick={() => ouvrir(tu)}>
-                          <span className="rzf">
-                            {m.video ? <Boucle m={m} sizes={sizes} /> : <Pic name={m.name} sizes={sizes} alt="" loading={bi === 0 && ti === 0 ? 'eager' : 'lazy'} style={{ aspectRatio: `${m.w}/${m.h}` }} />}
-                            {m.film && <Lecture />}
-                            <span className="rzn">{x.name && <b>{x.name}</b>}<i>{x.where}</i></span>
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                );
-              })}
-            </div>
+            <a className="rzt" key={id} href={`#projet-${id}`} data-p={id} onClick={aller(id)}>
+              <span className="rzf">
+                <Pic name={m.name} sizes={i === 0 ? '(max-width:760px) 100vw, 40vw' : '(max-width:760px) 50vw, 24vw'} alt="" loading="eager" style={{ objectPosition: cadre }} />
+                <span className="rzn"><b>{x.name}</b><i>{x.where}</i></span>
+              </span>
+            </a>
           );
         })}
-      </div>
+      </nav>
+
+      {SECTIONS.map(({ id, tuiles }) => {
+        const x = r.projects[id];
+        const pr = projet(id);
+        return (
+          <section className="rzs" id={`projet-${id}`} key={id} aria-labelledby={`titre-${id}`}>
+            <header className="rzh">
+              <div>
+                <h2 className="t" id={`titre-${id}`}>{x.name}</h2>
+                <p className="ou">{x.where}</p>
+                {x.credit && <p className="cr">{x.credit}</p>}
+                {x.text && <p className="pr">{x.text}</p>}
+              </div>
+              <Link className="pill" to={p(pr.lien)}>{r.venue}<Arrow /></Link>
+            </header>
+            <ul className="rzq">
+              {tuiles.map((tu, k) => {
+                const m = media(tu);
+                const label = [x.name, m.film || m.video ? r.film : `${r.image} ${k + 1}`].join(', ');
+                return (
+                  <li key={tu.k}>
+                    <button type="button" className="rzv" aria-label={label} onClick={() => ouvrir(tu)}>
+                      {m.video ? <Boucle m={m} sizes={VIGNETTES} /> : <Pic name={m.name} sizes={VIGNETTES} alt="" loading="lazy" />}
+                      {(m.film || m.video) && <Lecture />}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
     </>
   );
 }

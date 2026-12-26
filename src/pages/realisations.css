@@ -14,25 +14,34 @@
 .ho.rea .rzl{display:block;width:44px;height:1.5px;background:var(--navy);margin:clamp(18px,2.6vh,30px) 0 clamp(14px,2vh,22px)}
 .ho.rea .rzo .in{max-width:34em;font-size:var(--txt);line-height:1.55;color:var(--taupe-dark);text-wrap:pretty}
 
-/* Le mur : des bandes de colonnes collées. Les largeurs (posées par Mur.tsx) font de chaque bande un rectangle. */
-.ho.rea .rzm{display:flex;flex-direction:column;gap:var(--g);max-width:calc(1880px + 2*var(--g));margin:0 auto;padding:0 var(--g)}
-.ho.rea .rzb{display:flex;align-items:flex-start;gap:var(--g);width:100%;align-self:center}
-.ho.rea .rzc{position:relative;flex:none;min-width:0;display:flex;flex-direction:column;gap:var(--g);will-change:transform}
-.ho.rea .rzt{position:relative;display:block;width:100%;opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.ho.rea .rzt.on{opacity:1;transform:none}
-.ho.rea .rzf{position:relative;display:block;background:var(--lin);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
-.ho.rea .rzf :is(img,video){display:block;width:100%;height:auto;object-fit:cover}   /* proportions réelles, posées par Mur.tsx : les fichiers réduits ont un pixel d'arrondi */
-.ho.rea .rzf .lect{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(15px,1.5vw,22px);transition:background-color .3s}
-.ho.rea .rzn{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:3.2em clamp(10px,1vw,18px) clamp(9px,.9vw,16px);text-align:left;color:#fff;background:linear-gradient(rgba(1,20,42,0),rgba(1,20,42,.62));pointer-events:none}
-.ho.rea .rzn b{font:var(--w-title) clamp(14px,1.2vw,21px)/1.15 var(--f-title);letter-spacing:-.02em}
-.ho.rea .rzn i{font-style:normal;font-size:clamp(11px,.85vw,14px);line-height:1.35;opacity:.9}
-.ho.rea .rzt:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;z-index:3}
-/* Survol : l'image grossit un peu, les autres s'estompent, le nom du projet et du lieu s'affichent */
-@media (hover:hover){
-  .ho.rea .rzm:has(.rzt:hover) .rzt:not(:hover) .rzf{opacity:.3}
-  .ho.rea .rzt:hover{z-index:2}.ho.rea .rzc:has(.rzt:hover){z-index:2}
-  .ho.rea .rzt:hover .rzf{transform:scale(1.035)}
-  .ho.rea .rzt:hover .lect{background:var(--accent)}
-}
+/* La grille des projets (maquette d'Emma) : une tuile par projet, la première sur toute la largeur.
+   Les photos y sont recadrées (object-fit:cover), jamais déformées ; le nom et le lieu sont écrits dessus, en blanc. */
+.ho.rea .rzg{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;gap:var(--g);max-width:calc(1880px + 2*var(--g));margin:0 auto;padding:0 var(--g)}
+.ho.rea .rzt{position:relative;display:block;overflow:hidden;color:#fff;background:var(--lin);height:clamp(320px,58vh,640px)}
+.ho.rea .rzf{position:absolute;inset:0;display:block}
+.ho.rea .rzf img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.ho.rea .rzn{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:3px;padding:4.5em clamp(12px,1.3vw,24px) clamp(12px,1.2vw,22px);text-align:left;color:#fff;background:linear-gradient(rgba(1,20,42,0),rgba(1,20,42,.7));pointer-events:none}
+.ho.rea .rzn b{font:var(--w-title) clamp(18px,1.55vw,28px)/1.12 var(--f-title);letter-spacing:-.02em}
+.ho.rea .rzn i{font-style:normal;font-size:clamp(12.5px,.95vw,16px);line-height:1.35;opacity:.92}
+.ho.rea .rzt:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (hover:hover){.ho.rea .rzt:hover .rzf img{transform:scale(1.04)}}
+
+/* Une section par réalisation : un espace net et un fin trait la séparent de la précédente */
+.ho.rea .rzs{max-width:calc(1880px + 2*var(--g));margin:clamp(40px,8vh,96px) auto 0;padding:0 var(--g);scroll-margin-top:max(7.8vh,52px)}
+.ho.rea .rzh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 calc(var(--m) - var(--g));padding:clamp(22px,3.4vh,40px) 0 clamp(16px,2.4vh,28px);border-top:1px solid var(--trait)}
+.ho.ho.rea .rzh h2{font-size:clamp(26px,2.5vw,44px);line-height:1.08}
+.ho.rea .rzh .ou{margin-top:.5em;font-size:var(--txt);color:var(--navy)}
+.ho.rea .rzh :is(.cr,.pr){margin-top:.45em;max-width:44em;font-size:calc(var(--txt)*.86);line-height:1.5;color:var(--taupe-dark)}
+.ho.rea .rzh .pill{flex:none}
+.ho.rea .rzq{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g)}
+.ho.rea .rzv{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--lin);font:inherit;color:inherit;border:0;border-radius:0;padding:0;cursor:pointer}
+.ho.rea .rzv :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ho.rea .rzv .lect{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(15px,1.4vw,21px);transition:background-color .3s}
+.ho.rea .rzv:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (hover:hover){.ho.rea .rzv:hover :is(img,video){transform:scale(1.045)}.ho.rea .rzv:hover .lect{background:var(--accent)}}
+.ho.rea .rzs:last-of-type{margin-bottom:clamp(48px,9vh,110px)}
+@media (max-width:1100px){.ho.rea .rzq{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.ho.rea :is(.rzf img,.rzv img,.rzv video){transition:none}}
 
 .ho.rea .ou2{margin-top:clamp(44px,9vh,110px)}
 
@@ -59,8 +68,19 @@
   .ho.rea{--g:5px}
   .ho.rea .rzo{padding:118px var(--m) 22px}
   .ho.rea .rzl{width:34px;margin:16px 0 14px}
-  .ho.rea .rzn{padding:3em 10px 9px}.ho.rea .rzn b{font-size:15px}.ho.rea .rzn i{font-size:12px}
-  .ho.rea .rzf .lect{font-size:17px}
+  .ho.rea .rzg{grid-template-columns:1fr 1fr}
+  .ho.rea .rzt{height:auto;aspect-ratio:4/5}
+  .ho.rea .rzt:first-child{grid-column:1/3;aspect-ratio:16/10}
+  .ho.rea .rzt:last-child:nth-child(even){grid-column:1/3;aspect-ratio:16/9}
+  .ho.rea .rzn{padding:3.4em 12px 11px}.ho.rea .rzn b{font-size:18px}.ho.rea .rzn i{font-size:13px}
+  .ho.rea .rzs{margin-top:34px}
+  .ho.rea .rzh{display:block;margin:0 calc(var(--m) - var(--g));padding:20px 0 14px}
+  .ho.ho.rea .rzh h2{font-size:25px}
+  .ho.rea .rzh .ou{font-size:15px;margin-top:5px}.ho.rea .rzh :is(.cr,.pr){font-size:13.5px}
+  .ho.rea .rzh .pill{margin-top:8px}
+  .ho.rea .rzq{grid-template-columns:1fr 1fr}
+  .ho.rea .rzv .lect{font-size:16px}
+  .ho.rea .rzs:last-of-type{margin-bottom:44px}
   .ho.rea .ou2{margin-top:44px}
   .ho.rea .vis .scn img[width="634"]{max-width:min(634px,100vw)}.ho.rea .vis .scn img[width="651"]{max-width:min(651px,100vw)}
   .ho.rea .vis.film .scn video{max-width:min(888px,100vw)}.ho.rea .vis.film .scn video[src*="judor"]{max-width:min(600px,100vw)}

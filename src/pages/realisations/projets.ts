@@ -53,56 +53,25 @@ export const PROJETS: readonly Projet[] = [
 export const VISIBLES = PROJETS.filter((x) => !x.masque);
 export const projet = (id: ProjetId) => PROJETS.find((x) => x.id === id)!;
 
-/* ── Variante A : le mur d'images ──
-   Le mur est une suite de bandes. Une bande est faite de colonnes collées ; la largeur de chaque
-   colonne est calculée pour que toutes finissent à la même hauteur : aucune image n'est recadrée. */
 export interface Tuile { p: ProjetId; k: number }
-export type Bande = readonly (readonly Tuile[])[];
-
-/** L'ordre des projets dans la page, et celui de leurs images (les vidéos MCM sont glissées parmi les photos). */
-const ORDRE: readonly (readonly [ProjetId, readonly number[]])[] = [
-  ['margiela', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]],
-  ['mcm', [1, 10, 2, 3, 4, 11, 5, 6, 7, 8, 9]],
-  ['paul', [1, 2]],
-  ['hube', [1, 2, 3]],
-];
-const haut = (t: Tuile) => projet(t.p).medias[t.k].h / projet(t.p).medias[t.k].w;
-/** Range des images dans n colonnes, chacune dans la colonne la moins haute : les colonnes restent équilibrées. */
-function repartir(tuiles: readonly Tuile[], n: number): Bande {
-  const cols: Tuile[][] = Array.from({ length: n }, () => []);
-  const h = cols.map(() => 0);
-  for (const t of tuiles) {
-    const i = h.indexOf(Math.min(...h));
-    cols[i].push(t);
-    h[i] += haut(t);
-  }
-  return cols;
-}
-const blocs = ORDRE.map(([p, ks]) => ks.map((k): Tuile => ({ p, k: k - 1 })));
-
-/** Un bloc par projet, jamais mélangé avec un autre : chaque image vient du dossier de son projet. */
-export const MUR: { large: readonly Bande[]; etroit: readonly Bande[] } = {
-  // Ordinateur : jusqu'à trois colonnes par projet.
-  large: blocs.map((b) => repartir(b, Math.min(3, b.length))),
-  // Téléphone (maquette d'Emma) : une grande image sur toute la largeur, puis les autres deux par deux.
-  etroit: blocs.flatMap(([une, ...reste]) => [[[une]], ...(reste.length > 1 ? [repartir(reste, 2)] : reste.map((x): Bande => [[x]]))]),
-};
-
-export const media = (t: Tuile) => projet(t.p).medias[t.k];
 
 /**
- * Largeur de chaque colonne d'une bande : `a` (part de la largeur du mur) et `b` (en nombre de
- * gouttières), à écrire `calc(a * 100% + b * gouttière)`. Toutes les colonnes ont alors la même hauteur.
+ * La page, d'après la maquette d'Emma : en haut une tuile par projet (sa plus belle photo), puis une section par projet.
+ * `une` : la photo de la tuile et son cadrage (object-position) ; `ordre` : ses images dans la galerie, chacune une seule
+ * fois (les vidéos sont glissées parmi les photos). Jamais d'image d'un autre projet.
  */
-export function largeurs(bande: Bande): { a: number; b: number }[] {
-  const s = bande.map((col) => col.reduce((v, t) => v + media(t).h / media(t).w, 0));
-  const somme = s.reduce((v, x) => v + 1 / x, 0);
-  const trous = bande.reduce((v, col, i) => v + (col.length - 1) / s[i], 0) - (bande.length - 1);
-  return bande.map((col, i) => {
-    const a = 1 / s[i] / somme;
-    return { a, b: a * trous - (col.length - 1) / s[i] };
-  });
-}
+export interface Section { id: ProjetId; une: Tuile; cadre: string; tuiles: readonly Tuile[] }
+const section = (id: ProjetId, une: number, cadre: string, ordre: readonly number[]): Section => ({
+  id, cadre, une: { p: id, k: une - 1 }, tuiles: ordre.map((k) => ({ p: id, k: k - 1 })),
+});
+export const SECTIONS: readonly Section[] = [
+  section('margiela', 1, '50% 22%', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]),
+  section('mcm', 1, '50% 55%', [1, 10, 2, 3, 4, 11, 5, 6, 7, 8, 9]),
+  section('paul', 1, '50% 50%', [1, 2]),
+  section('hube', 1, '50% 30%', [1, 2, 3]),
+];
+
+export const media = (t: Tuile) => projet(t.p).medias[t.k];
 
 /** Ce que reçoit chaque variante : `ouvrir` montre l'image en grand (galerie du projet), le film ou la boucle. */
 export interface VarianteProps { ouvrir: (t: Tuile) => void }

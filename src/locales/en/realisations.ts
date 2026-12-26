@@ -15,6 +15,7 @@ export const realisations: RealisationsDictionary = {
     hube: { name: 'Hube Magazine', where: 'Le Penthouse · Photo shoot', credit: '', text: '' },
     paul: { name: '“Paul”, a Prime Video series', where: 'Le Duplex · Filming', credit: '', text: '' },
   },
+  venue: 'See the venue',
   venues: 'The venues behind these projects',
   link: 'See our projects',
 };

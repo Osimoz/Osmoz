@@ -17,7 +17,7 @@ import { media, projet, type Tuile } from './realisations/projets';
 import { VarianteB } from './realisations/VarianteB';
 
 // Le bouton fixe ne recouvre jamais un titre ou un lien de la page.
-const GUARD = '.ho.rea :is(.rzo h1,.rzo p,.rzn :is(b,i),.rzb-g :is(h1,p,button),.rzb-f button,.ou2 a,.fn h2,.fn .k,.fn .pill), .ho-pied :is(a,p)';
+const GUARD = '.ho.rea :is(.rzo h1,.rzo p,.rzn :is(b,i),.rzh :is(h2,p,a),.rzb-g :is(h1,p,button),.rzb-f button,.ou2 a,.fn h2,.fn .k,.fn .pill), .ho-pied :is(a,p)';
 
 /**
  * « Réalisations » : la vitrine des projets accueillis dans nos lieux.
@@ -66,6 +66,8 @@ export default function Realisations() {
 
         {variante === 'a' ? <Mur ouvrir={ouvrir} /> : <VarianteB ouvrir={ouvrir} />}
 
+        {variante === 'b' && (
+          <>
         {/* ── Les lieux de ces projets ── */}
         <section className="ou2">
           <p className="k">{r.venues}</p>
@@ -74,6 +76,8 @@ export default function Realisations() {
             <li><Link to={p('/spaces/duplex-osmoz')}><Pic name="carte-duplex" sizes="(max-width:760px) 45vw, 30vw" alt="" loading="lazy" /><b className="t">{t.duplex.name}</b><span className="pill">{t.spaces.open}<Arrow /></span></Link></li>
           </ul>
         </section>
+          </>
+        )}
 
         {/* ── Prêt à sortir du bureau ? (la fin de l'accueil) ── */}
         <section className="fn dsec">
