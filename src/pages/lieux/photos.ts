@@ -271,6 +271,9 @@ export const LIEUX = {
   'qs-5': { w: 5504, h: 8256, widths: [480, 800, 1200] },
   'qs-6': { w: 4128, h: 6192, widths: [480, 800, 1200] },
   'qs-edouard': { w: 4128, h: 6192, widths: [480, 800, 1200, 1800] },
+  'qs-loft': { w: 1067, h: 1600, widths: [480, 800, 1067] },
+  'qs-place': { w: 1067, h: 1601, widths: [480, 800, 1067] },
+  'qs-duplex': { w: 1066, h: 1599, widths: [480, 800, 1066] },
 } as const;
 
 export type LieuPhoto = keyof typeof LIEUX;
