@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link } from 'react-router';
 import SEO from '../components/SEO';
 import { useLocale } from '../i18n/context';
 import { HomeNewsletterPopup } from './home/HomeNewsletter';
@@ -112,8 +112,6 @@ export default function Experience() {
   const page = useRef<HTMLDivElement>(null);
   const phrase = useRef<HTMLElement>(null);
   const flou = useRef<HTMLElement>(null);
-  // Deux présentations de flou. à comparer : le grand mot (défaut) ou le collage (?f=2).
-  const collage = useSearchParams()[0].get('f') === '2';
   const pile = useRef<HTMLDivElement>(null);
   const equipe = useRef<HTMLElement>(null);
   const [format, setFormat] = useState(0);
@@ -195,36 +193,20 @@ export default function Experience() {
         </section>
 
         {/* ══ La cuisine ══ */}
-        {collage ? (
-          <section className="xfl f2" id={ANCHORS[0]} ref={flou}>
-            <div className="clg">
-              <Pic className="c0" name="xp-flou-1" sizes="(max-width:760px) 76vw, 27vw" alt={e.hero.foundersAlt} loading="lazy" />
-              <Pic className="c1" name="xp-flou-2" sizes="(max-width:760px) 36vw, 15vw" alt="" loading="lazy" />
-              <Pic className="c2" name="xp-flou-4" sizes="(max-width:760px) 32vw, 14vw" alt="" loading="lazy" />
-              <Pic className="c3" name="xp-flou-5" sizes="(max-width:760px) 28vw, 11vw" alt="" loading="lazy" />
-            </div>
-            <div className="tx">
-              <Temps i={0} />
-              <h2 className="t rv">{e.flou.title}</h2>
-              <p className="txt2">{e.flou.text}</p>
-              <a className="pill" href={FLOU} target="_blank" rel="noopener noreferrer">{e.flou.link}<Arrow /></a>
-            </div>
-          </section>
-        ) : (
-          <section className="xfl f1" id={ANCHORS[0]} ref={flou}>
-            <h2 className="t mot">{e.flou.title}</h2>
-            <div className="im">
-              <Pic name="xp-flou-1" sizes="(max-width:760px) 90vw, 30vw" alt={e.hero.foundersAlt} loading="lazy" />
-              {/* le même mot, en blanc, visible seulement là où il passe sur la photo */}
-              <span className="t mot" aria-hidden="true">{e.flou.title}</span>
-            </div>
-            <div className="tx">
-              <Temps i={0} />
-              <p className="txt2">{e.flou.text}</p>
-              <a className="pill" href={FLOU} target="_blank" rel="noopener noreferrer">{e.flou.link}<Arrow /></a>
-            </div>
-          </section>
-        )}
+        <section className="xfl f2" id={ANCHORS[0]} ref={flou}>
+          <div className="clg">
+            <Pic className="c0" name="xp-flou-1" sizes="(max-width:760px) 76vw, 27vw" alt={e.hero.foundersAlt} loading="lazy" />
+            <Pic className="c1" name="xp-flou-2" sizes="(max-width:760px) 36vw, 15vw" alt="" loading="lazy" />
+            <Pic className="c2" name="xp-flou-4" sizes="(max-width:760px) 32vw, 14vw" alt="" loading="lazy" />
+            <Pic className="c3" name="xp-flou-5" sizes="(max-width:760px) 28vw, 11vw" alt="" loading="lazy" />
+          </div>
+          <div className="tx">
+            <Temps i={0} />
+            <h2 className="t rv">{e.flou.title}</h2>
+            <p className="txt2">{e.flou.text}</p>
+            <a className="pill" href={FLOU} target="_blank" rel="noopener noreferrer">{e.flou.link}<Arrow /></a>
+          </div>
+        </section>
 
         {/* ── La phrase, composée au défilement ── */}
         <section className="phr dsec" ref={phrase}>

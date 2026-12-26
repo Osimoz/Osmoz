@@ -25,21 +25,11 @@
 .ho .xin h2{font-size:var(--big);line-height:1.12;max-width:17em}
 .ho .xin .txt2{max-width:44em;margin-top:3.4vh}
 
-/* flou., la section la plus travaillée. Deux présentations ; --q (de -1 à 1) suit le défilement.
-   .f1 : le mot en très grand derrière la photo des fondatrices (entière, 2:3), qui passe en partie dessus.
-         Il est écrit deux fois au même endroit : bleu nuit derrière, blanc et rogné par la photo dessus. */
+/* flou., la section la plus travaillée ; --q (de -1 à 1) suit le défilement. */
 .ho .xfl{position:relative;background:var(--lin);--q:0;overflow:hidden}
 .ho .xfl .txt2{font-size:clamp(17px,1.35vw,23px);line-height:1.5;color:var(--navy)}
 .ho .xfl .pill{margin-top:4vh}
-.ho .xfl.f1{--fs:36vw;--wx:3.2vw;--px:46vw;--pw:min(30vw,60vh);--ov:6.5vw;--top:8vh;--dw:calc(var(--q) * -2.4vw);--dp:calc(var(--q) * 1vw);
-  --py:calc(var(--fs) * .8635 - var(--ov));padding:var(--top) var(--m) 10vh;min-height:calc(var(--top) + var(--py) + var(--pw) * 1.5 + 10vh)}
-.ho .xfl.f1 .mot{display:block;width:max-content;font-size:var(--fs);line-height:1;letter-spacing:-.045em;white-space:nowrap;margin:0 0 0 calc(var(--wx) - var(--m));color:var(--navy);transform:translate3d(0,var(--dw),0);will-change:transform}
-.ho .xfl.f1 .im{position:absolute;left:var(--px);top:calc(var(--top) + var(--py));width:var(--pw);overflow:hidden;transform:translate3d(0,var(--dp),0);will-change:transform}
-.ho .xfl.f1 .im img{display:block;width:100%;height:auto}
-.ho .xfl.f1 .im .mot{position:absolute;left:calc(var(--wx) - var(--px));top:calc(var(--py) * -1);margin:0;color:#fff;transform:translate3d(0,calc(var(--dw) - var(--dp)),0)}
-.ho .xfl.f1 .tx{width:min(31vw,31em);margin-top:7vh}
-.ho .xfl.f1 .txt2{margin-top:3vh}
-/* .f2 : un collage. La photo des fondatrices en grand, trois petites photos de leur cuisine qui la chevauchent. */
+/* Un collage. La photo des fondatrices en grand, trois petites photos de leur cuisine qui la chevauchent. */
 .ho .xfl.f2{display:grid;grid-template-columns:57vw 1fr;align-items:center;column-gap:5vw;padding:12vh var(--m) 13vh 0}
 .ho .xfl.f2 .clg{position:relative;height:48vw}
 .ho .xfl.f2 .clg img{position:absolute;display:block;height:auto;will-change:transform}
@@ -148,9 +138,6 @@
   .ho .som{bottom:14px;font-size:13.5px}.ho .som a,.ho .som a:first-child{padding:6px 3.2vw;white-space:nowrap}
   .ho .xin{display:block;padding:60px 5vw 60px}.ho .xin h2{font-size:clamp(27px,7.6vw,34px);margin-top:12px}.ho .xin .txt2{margin-top:20px}
   .ho .xfl .txt2{font-size:18px}.ho .xfl .pill{margin-top:22px}
-  .ho .xfl.f1{--fs:43vw;--wx:3vw;--px:5vw;--pw:90vw;--ov:9vw;--top:40px;--dw:calc(var(--q) * -3vw);--dp:calc(var(--q) * 1.2vw);padding:var(--top) 5vw 56px;min-height:0}
-  .ho .xfl.f1 .im{position:relative;left:auto;top:auto;margin-top:calc(var(--py) - var(--fs))}
-  .ho .xfl.f1 .tx{width:auto;margin-top:30px}.ho .xfl.f1 .txt2{margin-top:16px}
   .ho .xfl.f2{display:block;padding:44px 0 56px}
   .ho .xfl.f2 .clg{height:162vw}
   .ho .xfl.f2 .c0{left:12vw;top:0;width:76vw}
