@@ -8,11 +8,13 @@ import './home/home.css';
 import './lieux/lieux.css';
 import './quisommesnous.css';
 import { BookButton } from './lieux/BookButton';
+import { creerColonne, type Colonne, type Vue } from './lieux/colonne';
 import type { LieuPhoto } from './lieux/photos';
 import { Pic } from './lieux/Pic';
 import { usePage } from './lieux/usePage';
 
-const PHOTOS: readonly LieuPhoto[] = ['qs-1', 'qs-2', 'qs-3', 'qs-4', 'qs-5', 'qs-6'];
+// La colonne, en alternant des personnes et des lieux (les trois derniers recadrages viennent des photos d'ouverture des fiches).
+const PHOTOS: readonly LieuPhoto[] = ['qs-1', 'qs-loft', 'qs-5', 'qs-2', 'qs-place', 'qs-4', 'qs-3', 'qs-duplex', 'qs-6', 'bn-salon-porte'];
 
 // Les noms des lieux, dans le texte, renvoient vers leurs fiches (le plus long d'abord).
 const FICHES: readonly [string, string][] = [
@@ -31,11 +33,15 @@ const GUARD = '.ho.qsn :is(h1,h2,.q-tx p,.q-tx a,figcaption,.pill,.k), .ho-pied 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 
 /**
- * L'ouverture sur ordinateur : la colonne de photos tourne en boucle (toute
- * seule, doucement, et avec le défilement), puis ralentit et s'arrête sur la
- * photo d'Edouard, qui s'agrandit. Les photos ne se courbent que pendant le
- * mouvement (plus on défile vite, plus la courbure se voit ; à l'arrêt elles
- * sont à plat). Le défilement de la page est seulement lu, jamais modifié.
+ * L'ouverture sur ordinateur, d'après l'inspiration d'Emma : une colonne
+ * étroite de photos, sur toute la hauteur de l'écran, qui tourne en boucle
+ * (toute seule, doucement, et avec le défilement). Tant qu'elle bouge vite, ses
+ * bords se cintrent (sablier dans un sens, tonneau dans l'autre) ; à l'arrêt
+ * tout est droit. Puis elle ralentit et s'arrête sur la photo d'Edouard, qui
+ * s'agrandit.
+ *
+ * Le dessin est fait en WebGL (lieux/colonne.ts). Sans WebGL, la colonne
+ * défile quand même, à plat. Le défilement de la page est seulement lu.
  */
 function useColonne(scene: React.RefObject<HTMLElement>, key: string) {
   useEffect(() => {
@@ -44,77 +50,131 @@ function useColonne(scene: React.RefObject<HTMLElement>, key: string) {
     const wide = window.matchMedia('(min-width:761px)');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     const stage = root.querySelector<HTMLElement>('.q-d')!;
-    const items = [...root.querySelectorAll<HTMLElement>('.q-cy > img')];
+    const canvas = root.querySelector<HTMLCanvasElement>('.q-gl')!;
+    const items = [...root.querySelectorAll<HTMLImageElement>('.q-cy > img:not(.q-bis)')];
     const ed = root.querySelector<HTMLElement>('.q-ed')!;
+    const edImg = ed.querySelector<HTMLImageElement>('img')!;
     const cap = ed.querySelector<HTMLElement>('figcaption')!;
     const N = items.length;
     const A = 0.4; // jusque-là la colonne tourne librement
     const S = 0.8; // là elle est arrêtée sur Edouard ; ensuite sa photo s'agrandit
+    const GAP = 10; // le fin espace blanc entre deux photos
+    const active = () => wide.matches && !still.matches;
+    let col: Colonne | null = null;
     let raf = 0;
     let drift = 0;
     let last = 0;
     let prev = NaN;
-    let curv = 0;
+    let speed = 0;
+    let pointer: [number, number] | null = null;
+    const dim = items.map(() => 1);
     const clear = () => {
       for (const el of [...items, ed]) el.style.cssText = '';
       cap.style.cssText = '';
+      root.classList.remove('q-ok');
     };
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
-      if (!wide.matches || still.matches) return;
+      if (!active()) return;
+      // Le canevas n'est créé qu'une fois les photos choisies par le navigateur (même fichier, déjà en cache).
+      if (!col && !root.classList.contains('q-plat')) {
+        col = creerColonne(canvas, [...items, edImg].map((im) => ({ src: im.currentSrc || im.src })), [0.955, 0.945, 0.93]);
+        root.classList.add(col ? 'q-ok' : 'q-plat');
+      }
+      if (col) root.classList.add('q-ok');
       const dt = Math.min(64, last ? now - last : 16);
       last = now;
-      const H = window.innerHeight;
+      const H = stage.clientHeight;
+      const cx = stage.clientWidth / 2;
       const box = root.getBoundingClientRect();
       if (box.bottom < -H || box.top > 2 * H) return;
-      const w = items[0].offsetWidth;
+      const w = ed.offsetWidth;
       const h = w * 1.5;
-      const step = h * 1.14;
+      const step = h + GAP;
       const T = 2.3 * H; // longueur de défilement de l'ouverture (voir .q-ti en CSS)
       const p = clamp(-box.top / T);
-      if (p < A) drift += dt * 0.028; // 28 px par seconde, toute seule
+      if (p < A) drift += dt * 0.026; // 26 px par seconde, toute seule
       const c = 1.55;
       const base = drift + c * T * A;
       const land = Math.ceil(base / step) + 1; // la place d'Edouard dans la colonne
-      let off = drift + c * T * Math.min(p, A);
+      let run = c * T * Math.min(p, A);
       if (p > A) {
         const dist = land * step - base;
         const k = Math.max(1, (c * T * (S - A)) / dist); // même vitesse au départ, puis ralentit
-        off = base + dist * (1 - (1 - clamp((p - A) / (S - A))) ** k);
+        run = c * T * A + dist * (1 - (1 - clamp((p - A) / (S - A))) ** k);
       }
-      const v = Number.isNaN(prev) ? 0 : Math.abs(off - prev) / dt;
-      prev = off;
-      curv += (clamp(v / 1.5) - curv) * Math.min(1, dt / 140);
+      const off = drift + run;
+      // La courbure suit la vitesse donnée par le défilement (pas l'avance lente toute seule) : nulle à l'arrêt.
+      const v = Number.isNaN(prev) ? 0 : (run - prev) / dt;
+      prev = run;
+      speed += (v - speed) * Math.min(1, dt / 110);
+      const bend = -Math.max(-1, Math.min(1, speed / 2.4)) * 0.42;
       const grow = clamp((p - S) / (1 - S));
       const g = grow * grow * (3 - 2 * grow);
-      const place = (el: HTMLElement, y: number, scale: number, opacity: number) => {
-        if (Math.abs(y) > H * 0.5 + h * scale * 0.5 + 40 || opacity <= 0.001) {
-          el.style.visibility = 'hidden';
-          return;
-        }
-        const d = y / H;
-        el.style.visibility = 'visible';
-        el.style.opacity = opacity.toFixed(3);
-        el.style.transform = `translate3d(-50%,calc(-50% + ${y.toFixed(1)}px),${(-d * d * curv * 190).toFixed(1)}px) rotateX(${(-d * curv * 25).toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-      };
-      items.forEach((el, i) => {
+      const big = 1 / 0.6; // rapport entre --fw et --iw (quisommesnous.css)
+
+      const vues: Vue[] = [];
+      let over = -1;
+      const ys = items.map((_, i) => {
         const n = i + N * Math.round((off / step - i) / N);
-        place(el, n * step - off, 1, n >= land ? 0 : 1 - g);
+        const y = H / 2 + n * step - off;
+        if (n < land && g < 0.01 && pointer && Math.abs(pointer[0] - cx) <= w / 2 && Math.abs(pointer[1] - y) <= h / 2) over = i;
+        return n >= land ? NaN : y;
       });
-      const big = 1 / 0.72; // rapport entre --fw et --iw (quisommesnous.css)
-      place(ed, land * step - off, 1 + g * (big - 1), 1);
+      items.forEach((el, i) => {
+        const y = ys[i];
+        // Au survol, la photo se détache : les autres s'estompent, elle grossit un peu.
+        dim[i] += ((over < 0 || over === i ? 1 : 0.38) - dim[i]) * Math.min(1, dt / 160);
+        const seen = !Number.isNaN(y) && Math.abs(y - H / 2) < H / 2 + h / 2 + 60 && g < 0.999;
+        if (col) {
+          const z = 1 + (over === i ? 0.035 : 0) * (1 - Math.abs(dim[i] - 1));
+          if (seen) vues.push({ i, x: cx, y, w: w * z, h: h * z, alpha: (1 - g) * dim[i] });
+        } else if (seen) {
+          el.style.visibility = 'visible';
+          el.style.opacity = ((1 - g) * dim[i]).toFixed(3);
+          el.style.transform = `translate3d(-50%,calc(-50% + ${(y - H / 2).toFixed(1)}px),0)`;
+        } else el.style.visibility = 'hidden';
+      });
+      const ey = H / 2 + land * step - off;
+      const es = 1 + g * (big - 1);
+      const eSeen = Math.abs(ey - H / 2) < H / 2 + (h * es) / 2 + 60;
+      if (col && eSeen) vues.push({ i: N, x: cx, y: ey, w: w * es, h: h * es, alpha: 1 });
+      ed.style.visibility = eSeen ? 'visible' : 'hidden';
+      ed.style.transform = `translate3d(-50%,calc(-50% + ${(ey - H / 2).toFixed(1)}px),0) scale(${es.toFixed(4)})`;
       cap.style.opacity = g.toFixed(3);
+      stage.style.cursor = over >= 0 ? 'pointer' : '';
+      if (col) {
+        col.taille();
+        col.dessiner(vues, bend);
+      }
+      // Lu par les contrôles automatiques (aucun effet à l'écran).
+      root.style.setProperty('--q-bend', bend.toFixed(4));
+      root.style.setProperty('--q-off', off.toFixed(1));
+      root.style.setProperty('--q-over', String(over));
+      root.style.setProperty('--q-vis', String(vues.length));
     };
     const onMode = () => {
-      if (!wide.matches || still.matches) clear();
+      if (!active()) clear();
     };
-    wide.addEventListener('change', onMode);
-    still.addEventListener('change', onMode);
+    const move = (e: PointerEvent) => {
+      const r = stage.getBoundingClientRect();
+      pointer = e.pointerType === 'mouse' ? [e.clientX - r.left, e.clientY - r.top] : null;
+    };
+    const leave = () => {
+      pointer = null;
+    };
+    const stop = new AbortController();
+    stage.addEventListener('pointermove', move, { passive: true, signal: stop.signal });
+    stage.addEventListener('pointerleave', leave, { signal: stop.signal });
+    wide.addEventListener('change', onMode, { signal: stop.signal });
+    still.addEventListener('change', onMode, { signal: stop.signal });
     raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf);
-      wide.removeEventListener('change', onMode);
-      still.removeEventListener('change', onMode);
+      stop.abort();
+      col?.detruire();
+      root.classList.remove('q-plat');
+      stage.style.cursor = '';
       clear();
     };
   }, [scene, key]);
@@ -189,6 +249,7 @@ export default function QuiSommesNous() {
               <div className="q-st">
                 <p className="k">{a.kicker}</p>
                 <h1 className="t">{a.title}</h1>
+                <p className="q-li">{t.brand.motto}</p>
               </div>
             </header>
             <div className="q-tx">
@@ -198,8 +259,9 @@ export default function QuiSommesNous() {
             </div>
           </div>
           <div className="q-d">
+            <canvas className="q-gl" aria-hidden="true" />
             <div className="q-cy" role="group" aria-label={a.photosLabel}>
-              {PHOTOS.map((name, i) => <Pic key={name} name={name} sizes="(max-width:760px) 62vw, 26vw" alt={a.alts[i]} loading="eager" />)}
+              {PHOTOS.map((name, i) => <Pic key={name} name={name} sizes="(max-width:760px) 62vw, 24vw" alt={a.alts[i]} loading="eager" />)}
               {/* la même suite une seconde fois : sur téléphone la bande tourne en boucle */}
               {PHOTOS.map((name) => <Pic key={name} className="q-bis" name={name} sizes="62vw" alt="" aria-hidden="true" loading="lazy" />)}
             </div>
